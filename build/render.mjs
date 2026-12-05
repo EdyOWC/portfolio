@@ -445,70 +445,94 @@ export function renderSection(data, section) {
    animated with a class, and every part that moves is driven by a CSS
    transition — the page stays still for anyone who asks it to. */
 const MECH = {
-  crank: `<svg viewBox="0 0 220 180" class="mech mech--crank" aria-hidden="true">
-    <circle class="m-wheel" cx="80" cy="95" r="46"/>
-    <circle class="m-hub" cx="80" cy="95" r="6"/>
-    <g class="m-arm"><line x1="80" y1="95" x2="80" y2="49"/><circle cx="80" cy="49" r="8"/></g>
-    <path class="m-belt" d="M126 95 H178"/>
-    <circle class="m-out" cx="186" cy="95" r="8"/>
+  crank: `<svg viewBox="0 0 240 190" class="mech mech--crank" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="228" height="170" rx="12"/>
+    <circle class="m-wheel m-solid" cx="92" cy="98" r="48"/>
+    <circle class="m-wheel m-face" cx="92" cy="98" r="36"/>
+    <g class="m-arm"><rect class="m-solid" x="86" y="48" width="12" height="54" rx="6"/><circle class="m-knob" cx="92" cy="48" r="11"/></g>
+    <circle class="m-hub" cx="92" cy="98" r="7"/>
+    <path class="m-belt" d="M140 98 H196"/>
+    <circle class="m-out" cx="204" cy="98" r="10"/>
   </svg>`,
 
-  dominoes: `<svg viewBox="0 0 260 180" class="mech mech--dom" aria-hidden="true">
-    <line class="m-floor" x1="8" y1="148" x2="252" y2="148"/>
-    ${[0,1,2,3,4,5,6].map(i => `<rect class="m-tile" style="--i:${i}" x="${24 + i * 32}" y="88" width="13" height="60" rx="2"/>`).join('')}
+  dominoes: `<svg viewBox="0 0 270 190" class="mech mech--dom" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="258" height="170" rx="12"/>
+    <rect class="m-deck" x="20" y="146" width="230" height="9" rx="4"/>
+    <circle class="m-in" cx="26" cy="62" r="9"/>
+    ${[0,1,2,3,4,5,6].map(i => `<rect class="m-tile m-solid" style="--i:${i}" x="${40 + i * 30}" y="88" width="15" height="58" rx="3"/>`).join('')}
+    <circle class="m-out" cx="252" cy="118" r="10"/>
   </svg>`,
 
-  lever: `<svg viewBox="0 0 240 180" class="mech mech--lever" aria-hidden="true">
-    <g class="m-beam"><line x1="30" y1="96" x2="210" y2="96"/><circle cx="34" cy="96" r="9"/></g>
-    <path class="m-pivot" d="M120 100 L104 146 H136 Z"/>
-    ${[0,1,2,3].map(i => `<rect class="m-bar" style="--i:${i}" x="${150 + i * 20}" y="60" width="12" height="${18 + i * 16}"/>`).join('')}
+  lever: `<svg viewBox="0 0 250 190" class="mech mech--lever" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
+    <circle class="m-in" cx="30" cy="54" r="9"/>
+    <g class="m-beam"><rect class="m-solid" x="34" y="92" width="170" height="11" rx="5"/><circle class="m-knob" cx="40" cy="97" r="11"/></g>
+    <path class="m-pivot m-solid" d="M124 104 L106 150 H142 Z"/>
+    ${[0,1,2,3].map(i => `<rect class="m-bar m-solid" style="--i:${i}" x="${152 + i * 22}" y="${118 - i * 20}" width="14" height="${30 + i * 20}" rx="3"/>`).join('')}
+    <circle class="m-out" cx="232" cy="150" r="10"/>
   </svg>`,
 
-  loop: `<svg viewBox="0 0 240 180" class="mech mech--loop" aria-hidden="true">
-    <path class="m-track" id="loopPath" d="M12 42 H70 A52 52 0 1 1 70 146 H12"/>
-    <circle class="m-ball" r="9"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#loopPath"/></animateMotion></circle>
+  loop: `<svg viewBox="0 0 250 190" class="mech mech--loop" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
+    <path class="m-track" id="loopPath" d="M24 48 H86 A54 54 0 1 1 86 156 H24"/>
+    <circle class="m-in" cx="20" cy="48" r="9"/>
+    <circle class="m-ball m-dot" r="11"><animateMotion dur="3s" repeatCount="indefinite" calcMode="linear"><mpath href="#loopPath"/></animateMotion></circle>
+    <circle class="m-out" cx="20" cy="156" r="10"/>
   </svg>`,
 
-  drop: `<svg viewBox="0 0 220 180" class="mech mech--drop" aria-hidden="true">
-    <rect class="m-room" x="48" y="62" width="124" height="98" rx="3"/>
-    <path class="m-door" d="M88 160 V96 H132 V160"/>
-    <circle class="m-fall" cx="110" cy="18" r="9"/>
-    <g class="m-flame"><ellipse cx="110" cy="124" rx="7" ry="11"/></g>
+  drop: `<svg viewBox="0 0 230 190" class="mech mech--drop" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
+    <rect class="m-room m-solid" x="52" y="68" width="128" height="98" rx="6"/>
+    <rect class="m-doorway" x="92" y="106" width="48" height="60" rx="3"/>
+    <circle class="m-in" cx="116" cy="24" r="9"/>
+    <circle class="m-fall m-dot" cx="116" cy="26" r="10"/>
+    <ellipse class="m-flame" cx="116" cy="132" rx="9" ry="14"/>
+    <circle class="m-out" cx="206" cy="160" r="10"/>
   </svg>`,
 
-  pendulum: `<svg viewBox="0 0 220 180" class="mech mech--pend" aria-hidden="true">
-    <line class="m-rail" x1="34" y1="26" x2="186" y2="26"/>
+  pendulum: `<svg viewBox="0 0 230 190" class="mech mech--pend" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
+    <rect class="m-rail m-solid" x="36" y="32" width="158" height="8" rx="4"/>
+    <circle class="m-in" cx="30" cy="36" r="9"/>
     <g class="m-swing">
-      <line x1="110" y1="26" x2="110" y2="118"/>
-      <circle class="m-eye" cx="110" cy="128" r="14"/>
-      <circle class="m-pupil" cx="110" cy="128" r="5"/>
+      <rect class="m-rod" x="112" y="36" width="5" height="86" rx="2.5"/>
+      <circle class="m-eye m-solid" cx="114" cy="134" r="18"/>
+      <circle class="m-pupil" cx="114" cy="134" r="7"/>
     </g>
-    <rect class="m-target" x="168" y="112" width="14" height="46" rx="2"/>
+    <rect class="m-target m-solid" x="176" y="112" width="16" height="52" rx="4"/>
+    <circle class="m-out" cx="206" cy="160" r="10"/>
   </svg>`,
 
-  tower: `<svg viewBox="0 0 220 180" class="mech mech--tower" aria-hidden="true">
-    <line class="m-floor" x1="26" y1="162" x2="194" y2="162"/>
-    ${[0,1,2,3,4,5].map(i => `<rect class="m-block" style="--i:${i}" x="${74 - i * 2}" y="${144 - i * 24}" width="${72 + i * 4}" height="20" rx="2"/>`).join('')}
-    <circle class="m-spark" cx="110" cy="22" r="6"/>
+  tower: `<svg viewBox="0 0 230 190" class="mech mech--tower" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
+    <rect class="m-deck" x="40" y="162" width="150" height="9" rx="4"/>
+    <circle class="m-in" cx="30" cy="40" r="9"/>
+    ${[0,1,2,3,4,5].map(i => `<rect class="m-block m-solid" style="--i:${i}" x="${80 - i * 3}" y="${140 - i * 23}" width="${70 + i * 6}" height="19" rx="3"/>`).join('')}
+    <circle class="m-spark m-dot" cx="114" cy="26" r="8"/>
+    <circle class="m-out" cx="206" cy="160" r="10"/>
   </svg>`,
 
-  audience: `<svg viewBox="0 0 240 180" class="mech mech--aud" aria-hidden="true">
-    <rect class="m-screen" x="26" y="20" width="188" height="72" rx="3"/>
-    ${[0,1,2,3,4,5,6,7].map(i => `<circle class="m-head" style="--i:${i}" cx="${36 + i * 24}" cy="${132 + (i % 2) * 14}" r="11"/>`).join('')}
-    <path class="m-return" d="M214 150 q22 -70 -10 -120"/>
+  audience: `<svg viewBox="0 0 250 190" class="mech mech--aud" aria-hidden="true">
+    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
+    <rect class="m-screen m-solid" x="32" y="28" width="186" height="76" rx="6"/>
+    <circle class="m-in" cx="26" cy="40" r="9"/>
+    ${[0,1,2,3,4,5,6,7].map(i => `<circle class="m-head m-solid" style="--i:${i}" cx="${42 + i * 24}" cy="${140 + (i % 2) * 14}" r="11"/>`).join('')}
+    <path class="m-return" d="M226 158 q26 -78 -12 -134"/>
   </svg>`
 };
 
+/* Eight modules, eight hues — the machine is built out of coloured parts. */
+const HUE = { crank: 32, dominoes: 352, lever: 264, loop: 196, drop: 14, pendulum: 300, tower: 162, audience: 44 };
+
 export function renderChain(data) {
   const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
-  return (data.site.chain || []).map((st, i) => {
+  const links = (data.site.chain || []).map((st, i) => {
     const p = byslug[st.slug];
     if (!p) return '';
     const side = i % 2 ? ' link--flip' : '';
-    return `<section class="link${side}" data-link="${i}">
+    return `<section class="link${side}" data-link="${i}" style="--hue:${HUE[st.mech] ?? 220}">
   <div class="wrap link__in">
     <div class="link__rig">
-      <span class="link__no">${String(i + 1).padStart(2, '0')}</span>
       ${MECH[st.mech] || ''}
       ${p.hasCover !== false && p.cover
         ? `<a class="link__shot" href="${u(p.slug)}"><img src="${u(p.cover)}" alt="" loading="lazy" onerror="this.closest('.link__shot').remove()"></a>`
@@ -523,8 +547,16 @@ export function renderChain(data) {
     </div>
   </div>
   <span class="link__wire" aria-hidden="true"></span>
+  <span class="link__bead" aria-hidden="true"><i>${String(i + 1).padStart(2, '0')}</i></span>
 </section>`;
   }).join('\n');
+  /* One marble rides the spine the whole way down, taking on the colour of
+     whichever module it is passing through. It is what makes eight separate
+     pictures read as one machine. */
+  return `<div class="chain">
+  <div class="chain__track" aria-hidden="true"><span class="chain__ball"></span></div>
+${links}
+</div>`;
 }
 
 export function renderHome(data) {
