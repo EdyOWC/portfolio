@@ -444,205 +444,44 @@ export function renderSection(data, section) {
 /* Each station is one link. The mechanism is inline SVG so it can be
    animated with a class, and every part that moves is driven by a CSS
    transition — the page stays still for anyone who asks it to. */
-/* ---------------------------------------------------------------
-   One chain reaction, drawn as five scenes. The object that leaves
-   a scene is drawn again entering the next one, so the gavel's
-   tripod is the tour's tripod, the tripod's boot is the Memory
-   Room's boot, and so on down the page.
-   --------------------------------------------------------------- */
-const MECH = {
-  /* 01 — the gavel strikes the block, rebounds, and the handle taps the tripod */
-  gavel: `<svg viewBox="0 0 400 250" class="mech mech--gavel" aria-hidden="true">
-    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
-    <rect class="g-bench" x="46" y="206" width="188" height="12" rx="5"/>
-    <rect class="g-block" x="78" y="186" width="106" height="22" rx="6"/>
-    <rect class="g-block2" x="94" y="176" width="74" height="12" rx="4"/>
-    <g class="g-shock">
-      <path d="M66 162 l-15 -13"/><path d="M131 152 l0 -19"/><path d="M196 162 l15 -13"/>
-    </g>
-    <g class="g-gavel">
-      <rect class="g-handle" x="126" y="143" width="172" height="14" rx="7"/>
-      <rect class="g-head" x="90" y="126" width="76" height="46" rx="11"/>
-      <rect class="g-band" x="118" y="126" width="11" height="46" rx="3"/>
-    </g>
-    <g class="g-tripod">
-      <path class="t-leg" d="M268 216 L289 150 L310 216"/>
-      <path class="t-leg" d="M289 150 L289 216"/>
-      <circle class="t-cam" cx="289" cy="134" r="15"/>
-    </g>
-  </svg>`,
-
-  /* 02 — the same tripod, looking all the way round, then falling onto a boot */
-  tripod: `<svg viewBox="0 0 400 250" class="mech mech--tripod" aria-hidden="true">
-    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
-    <g class="t-boot">
-      <path class="b-upper" d="M246 134 h40 v48 q0 7 9 9 l34 7 q9 2 9 11 h-92 z"/>
-      <path class="b-lace" d="M252 146 h30 M252 158 h30 M252 170 h30"/>
-      <rect class="b-sole" x="240" y="206" width="104" height="13" rx="5"/>
-    </g>
-    <g class="t-wave">
-      <circle cx="120" cy="86" r="38" style="--i:0"/>
-      <circle cx="120" cy="86" r="56" style="--i:1"/>
-      <circle cx="120" cy="86" r="74" style="--i:2"/>
-    </g>
-    <g class="t-rig">
-      <path class="t-leg" d="M92 216 L120 112 L148 216"/>
-      <path class="t-leg" d="M120 112 L120 216"/>
-      <rect class="t-collar" x="110" y="102" width="20" height="14" rx="4"/>
-      <circle class="t-cam" cx="120" cy="84" r="23"/>
-      <circle class="t-lens" cx="110" cy="77" r="7.5"/>
-      <circle class="t-lens" cx="131" cy="91" r="7.5"/>
-    </g>
-  </svg>`,
-
-  /* 03 — the boot is nudged, moves the candle, the flame parts the cord */
-  boot: `<svg viewBox="0 0 400 250" class="mech mech--boot" aria-hidden="true">
-    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
-    <rect class="k-floor" x="24" y="208" width="352" height="12" rx="5"/>
-    <path class="k-cord" d="M138 82 H374"/>
-    <g class="k-ribbon">
-      <path class="k-band" d="M196 92 H372 v36 H196 l14 -18 z"/>
-      <path class="k-pleat" d="M238 92 v36 M280 92 v36 M322 92 v36"/>
-    </g>
-    <g class="k-candle">
-      <rect class="k-wax" x="124" y="124" width="28" height="84" rx="4"/>
-      <path class="k-wick" d="M138 124 v-8"/>
-      <ellipse class="k-flame" cx="138" cy="104" rx="11" ry="16"/>
-    </g>
-    <g class="k-boot">
-      <path class="b-upper" d="M30 148 h38 v42 q0 7 9 9 l44 7 q9 2 9 10 h-100 z"/>
-      <path class="b-lace" d="M36 159 h28 M36 171 h28 M36 183 h28"/>
-      <rect class="b-sole" x="24" y="206" width="112" height="13" rx="5"/>
-    </g>
-  </svg>`,
-
-  /* 04 — the ribbon parts, the flashes go off, the photographs pile up */
-  ribbon: `<svg viewBox="0 0 400 250" class="mech mech--ribbon" aria-hidden="true">
-    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
-    <g class="r-left"><path class="k-band" d="M26 40 H180 v30 H26 l16 -15 z"/></g>
-    <g class="r-right"><path class="k-band" d="M374 40 H220 v30 h154 l-16 -15 z"/></g>
-    <g class="r-knot"><path class="k-band" d="M186 32 l26 23 l-26 23 l-12 -23 z"/></g>
-    <g class="r-flash">
-      <circle cx="46" cy="112" r="12" style="--i:0"/>
-      <circle cx="116" cy="96" r="15" style="--i:2"/>
-      <circle cx="200" cy="118" r="11" style="--i:1"/>
-      <circle cx="282" cy="94" r="14" style="--i:3"/>
-      <circle cx="350" cy="114" r="12" style="--i:4"/>
-    </g>
-    <g class="r-stack">
-      ${[0,1,2,3,4,5].map(i => `<g transform="translate(${146 + i * 5} ${222 - i * 10})"><g class="r-pic" style="--i:${i};--r:${[-7,5,-3,8,-5,2][i]}deg">
-        <rect class="p-card" x="0" y="-74" width="88" height="74" rx="3"/>
-        <rect class="p-win" x="6" y="-68" width="76" height="52" rx="2"/>
-      </g></g>`).join('')}
-    </g>
-  </svg>`,
-
-  /* 05 — the top photograph slides out, lands in the book, the book closes */
-  book: `<svg viewBox="0 0 400 250" class="mech mech--book" aria-hidden="true">
-    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
-    <g class="k-stack">
-      ${[0,1,2,3,4].map(i => `<g transform="translate(${28 + i * 4} ${206 - i * 11})">
-        <rect class="p-card" x="0" y="-82" width="100" height="82" rx="3"/>
-        <rect class="p-win" x="7" y="-75" width="86" height="58" rx="2"/>
-      </g>`).join('')}
-    </g>
-    <g class="k-top">
-      <rect class="p-card" x="44" y="68" width="100" height="82" rx="3"/>
-      <rect class="p-win" x="51" y="75" width="86" height="58" rx="2"/>
-    </g>
-    <g class="k-book">
-      <rect class="bk-base" x="206" y="200" width="170" height="16" rx="4"/>
-      <rect class="bk-pages" x="212" y="184" width="158" height="18" rx="3"/>
-      <g class="bk-lid"><rect x="206" y="170" width="170" height="16" rx="4"/></g>
-    </g>
-  </svg>`
-};
-
-/* Five scenes, five hues — the colour travels with the object. */
-const HUE = { gavel: 220, tripod: 192, boot: 8, ribbon: 332, book: 36 };
-
-export function renderChain(data) {
-  const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
-  const links = (data.site.chain || []).map((st, i) => {
-    const p = byslug[st.slug];
-    if (!p) return '';
-    const side = i % 2 ? ' link--flip' : '';
-    return `<section class="link${side}" data-link="${i}" style="--hue:${HUE[st.mech] ?? 220}">
-  <div class="wrap link__in">
-    <div class="link__rig">
-      ${MECH[st.mech] || ''}
-      ${p.hasCover !== false && p.cover
-        ? `<a class="link__shot" href="${u(p.slug)}"><img src="${u(p.cover)}" alt="" loading="lazy" onerror="this.closest('.link__shot').remove()"></a>`
-        : ''}
-    </div>
-    <div class="link__say">
-      <p class="link__kick">${esc(st.kicker)}</p>
-      <h2><a href="${u(p.slug)}">${esc(p.title)}</a></h2>
-      <p class="link__line">${inline(st.line)}</p>
-      <p class="link__meta">${esc(p.year || '')}${(p.tags || []).length ? ' · ' + p.tags.slice(0, 3).map(esc).join(' · ') : ''}</p>
-      <a class="link__go" href="${u(p.slug)}">Open ${esc(p.title)}</a>
-    </div>
-  </div>
-  <span class="link__wire" aria-hidden="true"></span>
-  <span class="link__bead" aria-hidden="true"><i>${String(i + 1).padStart(2, '0')}</i></span>
-</section>`;
-  }).join('\n');
-  /* One marble rides the spine the whole way down, taking on the colour of
-     whichever module it is passing through. It is what makes eight separate
-     pictures read as one machine. */
-  return `<div class="chain">
-${links}
-</div>`;
-}
-
 export function renderHome(data) {
   const s = data.site;
   const h = s.home;
-  /* The hero shows a real still. Pick the newest work that has one, so the
-     page is never a black rectangle waiting for an upload. */
-  const shot = data.pages
-    .filter(p => p.section === 'work' && p.hasCover !== false && p.cover)
-    .sort((a, b) => String(b.year || '').localeCompare(String(a.year || '')))[0];
-  const hero = shot
-    ? { poster: shot.cover, href: '/' + shot.slug, caption: `${shot.title}, ${shot.year}` }
-    : { poster: h.heroEmbed.poster, href: h.heroEmbed.href, caption: h.heroEmbed.caption };
   const work = data.pages.filter(p => p.section === 'work').sort(byYear);
   const lab = data.pages.filter(p => p.section === 'lab').sort(byYear);
-  const diaries = data.pages.filter(p => p.section === 'diaries').sort(byYear).slice(0, 6);
+  const allDiaries = data.pages.filter(p => p.section === 'diaries').sort(byYear);
   const diarySection = data.sections.find(x => x.id === 'diaries');
 
   return [
     head(data, { title: `${s.name} — ${s.tagline}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
-    `<main id="main" class="reaction">
-  <section class="open">
-    <div class="wrap">
-      <h1>${esc(h.headline)}</h1>
-      <p class="open__sub">${inline(h.statement)}</p>
-      <p class="open__hint"><span class="open__arrow" aria-hidden="true"></span>One thing knocks the next. Scroll.</p>
-    </div>
-    <span class="link__wire" aria-hidden="true"></span>
-  </section>
-
-  ${renderChain(data)}
-
+    `<main id="main">
   <div class="wrap">
-    <section class="band">
-      <div class="band__head"><h2>Everything else</h2><a href="${u('work')}">All ${work.length} works</a></div>
-      <p class="band__note">The chain above is one route through the work. These are the rest.</p>
-      <div class="grid grid--poster">${work.slice(0, 3).map(p => tile(p)).join('\n')}</div>
+    <section class="hello">
+      <h1>${esc(h.headline)} <span class="hello__role">${esc(h.statement)}</span></h1>
+      ${h.intro ? `<p class="hello__intro">${inline(h.intro)}</p>` : ''}
+    </section>
+
+    <section class="band band--first">
+      <div class="band__head"><h2>Works</h2><a href="${u('work')}">All ${work.length}</a></div>
+      <div class="grid grid--poster">${work.map(p => tile(p)).join('\n')}</div>
     </section>
 
     <section class="band">
       <div class="band__head"><h2>1-hour projects</h2><a href="${u('1-hour-projects')}">All ${lab.length}</a></div>
       <p class="band__note">Very short experiments. Build it fast, ship it, write down what broke.</p>
-      <div class="grid grid--3">${lab.slice(0, 3).map(p => tile(p)).join('\n')}</div>
+      <div class="grid grid--3">${lab.slice(0, 6).map(p => tile(p)).join('\n')}</div>
     </section>
 
     <section class="band">
-      <div class="band__head"><h2>Media Diaries</h2><a href="${u('media-diaries')}">All ${data.pages.filter(p => p.section === 'diaries').length}</a></div>
-      ${listing(data, diarySection, diaries)}
+      <div class="band__head"><h2>Media Diaries</h2><a href="${u('media-diaries')}">All ${allDiaries.length}</a></div>
+      ${listing(data, diarySection, allDiaries.slice(0, 6))}
     </section>
+
+    ${h.quote ? `<figure class="sendoff">
+      <blockquote>${esc(h.quote)}</blockquote>
+      <figcaption>${esc(h.quoteBy || '')}</figcaption>
+    </figure>` : ''}
   </div>
 </main>`,
     foot(data)

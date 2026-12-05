@@ -104,42 +104,7 @@
   }
 
   /* ---- the chain: fire each station as the wire front reaches it ---- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.link'));
-  var wires = Array.prototype.slice.call(document.querySelectorAll('.link__wire'));
-  var ball  = document.querySelector('.chain__ball');
-  if (links.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('fired'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -38% 0px', threshold: 0.01 });
-    links.forEach(function (l) { io.observe(l); });
 
-    var ticking = false;
-    function draw() {
-      ticking = false;
-      /* the marble's front: where on the page the reaction has got to */
-      var mid = window.scrollY + window.innerHeight * 0.56;
-      var here = null;
-      wires.forEach(function (w) {
-        var host = w.parentElement;
-        var top = host.getBoundingClientRect().top + window.scrollY;
-        var h = host.offsetHeight || 1;
-        var lit = (mid - top) / h;
-        w.style.setProperty('--lit', Math.max(0, Math.min(1, lit)).toFixed(3));
-        /* whichever station the marble is inside lends it its colour, so one
-           object visibly carries the reaction from each module to the next */
-        if (lit >= 0 && lit <= 1) here = host;
-      });
-      if (ball) {
-        var hue = here ? getComputedStyle(here).getPropertyValue('--hue').trim() : '';
-        ball.style.setProperty('--bc', hue ? 'hsl(' + hue + ' 64% 46%)' : 'var(--mark)');
-      }
-    }
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener('resize', draw);
-    draw();
-  }
 
   /* ---- grids: filter by subject ---- */
   document.querySelectorAll('[data-filters]').forEach(function (bar) {

@@ -26,6 +26,10 @@
     ],
     "nav": [
       {
+        "label": "About",
+        "href": "/about"
+      },
+      {
         "label": "Works",
         "href": "/work"
       },
@@ -38,17 +42,13 @@
         "href": "/1-hour-projects"
       },
       {
-        "label": "About",
-        "href": "/about"
-      },
-      {
         "label": "Contact",
         "href": "/contact"
       }
     ],
     "home": {
-      "headline": "I build things people can walk into.",
-      "statement": "Virtual tours, VR rooms, eye-tracked films and data pieces. Most of what I make is meant to be entered rather than watched, which is why it runs on this page instead of linking somewhere else.",
+      "headline": "Hi, I'm Oded!",
+      "statement": "Interactive Storyteller and Activist.",
       "facts": [
         [
           "Based",
@@ -73,43 +73,14 @@
         "caption": "Dizengoff Center, Tel Aviv — twenty-five panoramas, one entrance to Lev Cinema.",
         "href": "/dizengoff-center-virtual-tour-demo",
         "poster": "assets/img/dizengoff-cover.jpg"
-      }
+      },
+      "intro": "Virtual tours, VR rooms, eye-tracked films and data pieces. Most of what I make is meant to be entered rather than watched, so where a project can run in the page, it does.",
+      "quote": "The Limit Does Not Exist",
+      "quoteBy": "Cady Heron"
     },
     "sections_blurb": {},
     "basePath": "",
-    "customDomain": false,
-    "chain": [
-      {
-        "slug": "guess-who-knesset",
-        "mech": "gavel",
-        "kicker": "it starts with a gavel",
-        "line": "The board game Guess Who, played with the 120 members of the Knesset — the cards arranged in the seating of the plenum. The gavel comes down, and on the rebound the handle knocks a camera tripod."
-      },
-      {
-        "slug": "dizengoff-center-virtual-tour-demo",
-        "mech": "tripod",
-        "kicker": "which knocks the tripod",
-        "line": "On top of that tripod, a camera that sees in every direction at once: twenty-five panoramas from one entrance of Dizengoff Center to the doors of Lev Cinema. When it topples, it comes to rest on an army boot."
-      },
-      {
-        "slug": "memory-room-vr",
-        "mech": "boot",
-        "kicker": "and the tripod falls onto a boot",
-        "line": "The boot belongs to someone who did not come home. Nudged, it shifts a lit candle, and the flame burns through the cord holding a ceremonial ribbon. Every object in this room came out of my own bedroom."
-      },
-      {
-        "slug": "past-events",
-        "mech": "ribbon",
-        "kicker": "whose candle burns the ribbon",
-        "line": "The ribbon falls and the exhibition is open: the international Digital Media competition at the Tel Aviv International Student Film Festival. The flashes go off, and the photographs pile up."
-      },
-      {
-        "slug": "mvp",
-        "mech": "book",
-        "kicker": "and the flashes leave a stack of frames",
-        "line": "A stack of stills is a film held still. 840 frames, one from every film I have ever seen, each on screen for a twenty-fourth of a second. The top one slides out, lands in a book as a bookmark, and the book closes."
-      }
-    ]
+    "customDomain": false
   },
   "sections": [
     {
@@ -146,35 +117,6 @@
     }
   ],
   "pages": [
-    {
-      "slug": "guess-who-knesset",
-      "section": "work",
-      "title": "Guess Who — Knesset",
-      "year": "2026",
-      "tags": [
-        "Game",
-        "Civic data",
-        "Hebrew"
-      ],
-      "description": "The board game Guess Who, played with the 120 members of the Knesset.",
-      "cover": "assets/img/guess-who-cover.jpg",
-      "coverFit": "cover",
-      "opener": "The board game Guess Who, played with the 120 members of the Knesset.",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A browser version of Guess Who whose cards are the members of the Knesset. The board keeps the flip-up card shelves of the original game, but arranges them in the seating of the plenum rather than in a grid, so the layout itself teaches you where people sit. It began with the 25th Knesset and is being updated for the 26th."
-        },
-        {
-          "type": "text",
-          "text": "Every card is driven by a published spreadsheet of member attributes, so the game updates as the data does. It is built as a self-contained folder — one page and its photographs — and carries no bloc labels: it is a way to learn 120 new names, not a statement."
-        },
-        {
-          "type": "todo",
-          "text": "Oded: this page is a stub I wrote so the game could take its place at the head of the home-page chain. Replace this text and add a cover image and a live embed when you are ready."
-        }
-      ]
-    },
     {
       "slug": "dizengoff-center-virtual-tour-demo",
       "section": "work",
