@@ -793,3 +793,65 @@ body[data-theme="teal"] ::selection { background: var(--mark); color: #06202C; }
   .link__bead { background: var(--c); border-color: var(--c-deep); }
   .link__bead i { color: #fff; }
 }
+
+/* =========================================================
+   The reel — the machine runs in a dark shaft that the page
+   scrolls down through. The flat SVG chain below it is the
+   fallback, and is removed once WebGL is actually running.
+   ========================================================= */
+
+.reel { position: relative; height: calc(var(--stages, 5) * 118vh + 60vh); margin-block: clamp(1rem, 4vh, 3rem); }
+.reel__stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 10%, #16151a 0%, #0b0a0c 62%, #070608 100%);
+}
+.reel__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.reel__cues { position: absolute; inset: 0; pointer-events: none; }
+.cue {
+  position: absolute; bottom: clamp(2.4rem, 9vh, 6rem);
+  width: min(38ch, 42vw);
+  color: #efe9df;
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.3,1);
+}
+.cue--left  { left:  clamp(1.4rem, 6vw, 6rem); }
+.cue--right { right: clamp(1.4rem, 6vw, 6rem); text-align: right; }
+.cue--on { opacity: 1; transform: none; pointer-events: auto; }
+.cue__no {
+  display: block; font-size: .68rem; letter-spacing: .22em; font-weight: 600;
+  font-variant-numeric: lining-nums; color: hsl(var(--hue) 70% 68%); margin-bottom: .7rem;
+}
+.cue__kick { margin: 0 0 .35rem; font-style: italic; font-size: var(--step--1); color: hsl(var(--hue) 60% 76%); }
+.cue h2 { margin: 0 0 .6rem; font-size: clamp(1.7rem, 3.6vw, 2.9rem); font-weight: 400; line-height: 1.03; letter-spacing: -.02em; }
+.cue h2 a { color: #fff; text-decoration: none; }
+.cue h2 a:hover { color: hsl(var(--hue) 75% 72%); }
+.cue__line { margin: 0 0 .8rem; color: #c3bcb1; line-height: 1.6; font-size: var(--step--1); text-wrap: pretty; }
+.cue__meta { margin: 0 0 1rem; font-size: var(--step--2); color: #8a8378; font-variant-numeric: lining-nums; }
+.cue__go {
+  display: inline-block; font-size: var(--step--1); text-decoration: none;
+  padding: .42rem .95rem; border-radius: 999px;
+  color: #fff; background: hsl(var(--hue) 60% 42% / .32);
+  border: 1px solid hsl(var(--hue) 60% 62% / .55);
+  backdrop-filter: blur(6px); transition: background .3s, border-color .3s;
+}
+.cue__go:hover { background: hsl(var(--hue) 62% 50% / .55); border-color: hsl(var(--hue) 70% 72%); }
+
+.reel__hint {
+  position: absolute; top: clamp(1rem, 3vh, 2rem); left: 50%; transform: translateX(-50%);
+  margin: 0; display: flex; align-items: center; gap: .55rem;
+  font-size: var(--step--2); letter-spacing: .07em; color: #7d766c;
+}
+.reel__dot { width: 7px; height: 7px; border-radius: 50%; background: #c7442f; animation: rig-pulse 2.4s ease-in-out infinite; }
+@keyframes rig-pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+body.has-rig .reel__hint { animation: rig-fade 1s ease 6s forwards; }
+@keyframes rig-fade { to { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .cue { width: min(42ch, 86vw); left: 7vw; right: auto; text-align: left; }
+  .cue--right { right: auto; left: 7vw; text-align: left; }
+}
+
+/* once the machine is actually running, the flat chain is redundant */
+body.has-rig .chain { display: none; }
+@media (prefers-reduced-motion: reduce) { .reel { display: none; } }

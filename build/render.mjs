@@ -288,6 +288,7 @@ function head(data, { title, description, path, image, lang, theme }) {
 <link rel="stylesheet" href="${u('assets/site.css')}">
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}"></script>
+${path === 'index.html' ? `<script type="module" src="${u('assets/stage.js')}"></script>` : ''}
 </head>
 <body${theme ? ` data-theme="${esc(theme)}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
@@ -561,6 +562,32 @@ const MECH = {
 /* Five scenes, five hues — the colour travels with the object. */
 const HUE = { gavel: 220, tripod: 192, boot: 8, ribbon: 332, book: 36 };
 
+/* The reel: the 3D machine, with the words for each stage pinned over it. */
+export function renderReel(data) {
+  const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
+  const st = (data.site.chain || []).filter(c => byslug[c.slug]);
+  const n = st.length || 1;
+  const cues = st.map((c, i) => {
+    const p = byslug[c.slug];
+    const from = (i / n).toFixed(3), to = ((i + 1) / n).toFixed(3);
+    return `<article class="cue cue--${i % 2 ? 'right' : 'left'}" data-from="${from}" data-to="${to}" style="--hue:${HUE[c.mech] ?? 220}">
+      <span class="cue__no">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>
+      <p class="cue__kick">${esc(c.kicker)}</p>
+      <h2><a href="${u(p.slug)}">${esc(p.title)}</a></h2>
+      <p class="cue__line">${inline(c.line)}</p>
+      <p class="cue__meta">${esc(p.year || '')}${(p.tags || []).length ? ' · ' + p.tags.slice(0, 3).map(esc).join(' · ') : ''}</p>
+      <a class="cue__go" href="${u(p.slug)}">Open ${esc(p.title)}</a>
+    </article>`;
+  }).join('\n');
+  return `<div class="reel" id="reel" style="--stages:${n}">
+  <div class="reel__stage">
+    <canvas id="rig" aria-hidden="true"></canvas>
+    <div class="reel__cues">${cues}</div>
+    <p class="reel__hint"><span class="reel__dot"></span>keep scrolling — the reaction runs as you go down</p>
+  </div>
+</div>`;
+}
+
 export function renderChain(data) {
   const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
   const links = (data.site.chain || []).map((st, i) => {
@@ -623,6 +650,8 @@ export function renderHome(data) {
     </div>
     <span class="link__wire" aria-hidden="true"></span>
   </section>
+
+  ${renderReel(data)}
 
   ${renderChain(data)}
 
