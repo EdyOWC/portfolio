@@ -533,3 +533,82 @@ body[data-theme="teal"] ::selection { background: var(--mark); color: #06202C; }
   font-style: italic; letter-spacing: -.01em; color: var(--ink);
 }
 .sendoff figcaption { font-size: var(--step--1); color: var(--ink-3); letter-spacing: .04em; }
+
+/* =========================================================
+   Landing pages — a work that is the thing itself, not an
+   article about it. The page opens with its own hero.
+   ========================================================= */
+
+.landing .wrap > h2 { margin-top: clamp(2.2rem, 6vh, 3.6rem); font-size: var(--step-2); font-weight: 400; }
+.landing .wrap > .lede { margin-top: .4rem; }
+.crumb--end { display: inline-block; margin: clamp(2.4rem, 7vh, 4.2rem) 0 clamp(1rem, 3vh, 2rem); }
+
+.lead {
+  background: var(--lead-bg, var(--ink));
+  color: var(--lead-ink, var(--paper));
+  padding-block: clamp(3.4rem, 13vh, 8rem);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+.lead__brow {
+  margin: 0 0 1rem; font-size: var(--step--2); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--lead-accent, var(--mark));
+}
+.lead__title {
+  margin: 0; font-size: var(--step-4); font-weight: 300; line-height: 1.02;
+  letter-spacing: -.03em; max-width: 18ch;
+}
+.lead__sub {
+  margin: 1rem 0 2rem; font-size: var(--step-1); font-weight: 300;
+  max-width: 44ch; opacity: .82; line-height: 1.5;
+}
+.lead__cta {
+  display: inline-block; text-decoration: none; font-size: var(--step-0);
+  padding: .72rem 1.6rem; border-radius: 999px;
+  background: var(--lead-accent, var(--mark)); color: #fff;
+  transition: transform .2s cubic-bezier(.2,.8,.3,1), filter .2s;
+}
+.lead__cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+.feats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: clamp(1rem, 3vw, 2.2rem);
+  margin: clamp(1.8rem, 5vh, 3rem) 0;
+  padding-top: clamp(1.4rem, 4vh, 2.2rem); border-top: 1px solid var(--rule);
+}
+.feat h3 { margin: 0 0 .4rem; font-size: var(--step-0); font-weight: 600; }
+.feat p { margin: 0; color: var(--ink-2); font-size: var(--step--1); line-height: 1.6; }
+
+.callout {
+  margin: clamp(2rem, 6vh, 3.4rem) 0;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border-radius: 12px;
+  background: var(--callout-bg, var(--wash));
+  border: 1px solid var(--rule);
+}
+.callout h2 { margin: 0 0 .5rem; font-size: var(--step-1); font-weight: 600; }
+.callout p { margin: 0 0 .9rem; color: var(--ink-2); max-width: 52ch; line-height: 1.6; }
+.callout__links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: 0 !important; }
+.callout__links a {
+  text-decoration: none; font-size: var(--step--1);
+  padding: .4rem .9rem; border-radius: 999px;
+  border: 1px solid var(--rule-2); color: var(--ink);
+}
+.callout__links a:hover { border-color: var(--mark); color: var(--mark); }
+
+/* Dizengoff Center: the palette of the tour's own page */
+body[data-theme="dzc"] {
+  --lead-bg: #0d1b2e;
+  --lead-ink: #f6f2ef;
+  --lead-accent: #ff2d78;
+  --callout-bg: #fdf3f7;
+  --mark: #d6004f;
+}
+body[data-theme="dzc"] .lead__title { max-width: 14ch; }
+
+/* A Hebrew landing page runs right-to-left, but its machinery stays LTR */
+.landing[dir="rtl"] .gate__bar,
+.landing[dir="rtl"] .credits { direction: ltr; }
+.landing[dir="rtl"] .credits { text-align: right; }
+.landing[dir="rtl"] .credits .k { text-align: left; }
+.landing[dir="rtl"] .crumb--end::before { content: "→ "; }
+.landing[dir="rtl"] .crumb--end { direction: rtl; }

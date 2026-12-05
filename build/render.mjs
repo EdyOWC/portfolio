@@ -187,6 +187,30 @@ function block(b, page) {
       return `<div class="gate"><div class="gate__frame">
         <div class="gate__stage">${b.raw}</div></div>${b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}</div>`;
 
+    /* A page that is the thing itself, not a write-up about it, opens with
+       its own hero rather than the portfolio's title block. */
+    case 'hero':
+      return `<section class="lead"${dirAttr(b, page)}>
+  <div class="wrap lead__in">
+    ${b.eyebrow ? `<p class="lead__brow">${inline(b.eyebrow)}</p>` : ''}
+    <h1 class="lead__title">${inline(b.title)}</h1>
+    ${b.sub ? `<p class="lead__sub">${inline(b.sub)}</p>` : ''}
+    ${b.cta ? `<p><a class="lead__cta" href="${esc(b.cta.href)}">${esc(b.cta.label)}</a></p>` : ''}
+  </div>
+</section>`;
+
+    case 'features':
+      return `<div class="feats"${dirAttr(b, page)}>${b.items.map(it =>
+        `<div class="feat"><h3>${inline(it.title)}</h3><p>${inline(it.body)}</p></div>`).join('')}</div>`;
+
+    case 'callout':
+      return `<aside class="callout"${dirAttr(b, page)}>
+  <h2>${inline(b.title)}</h2>
+  ${b.body ? `<p>${inline(b.body)}</p>` : ''}
+  <p class="callout__links">${(b.links || []).map(l =>
+    `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</p>
+</aside>`;
+
     case 'link':
       return `<p><a class="cta" href="${esc(b.href)}"${/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a></p>`;
 
@@ -374,6 +398,32 @@ export function renderPage(data, page) {
   const s = data.site;
   const section = data.sections.find(x => x.id === page.section);
   const navHref = section ? u(section.slug) : u('/');
+
+  /* Some works are not articles about a thing — they are the thing. Those
+     set layout:"landing" and get their own hero instead of the title block,
+     so arriving here is arriving at the work itself. */
+  if (page.layout === 'landing') {
+    const bs = page.blocks || [];
+    return [
+      head(data, {
+        title: `${page.title} — ${s.name}`,
+        description: page.description || s.description,
+        path: `${page.slug}/index.html`,
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme
+      }),
+      mast(data, section ? '/' + section.slug : '/'),
+      `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
+  ${bs.map(b => b.type === 'hero'
+      ? block(b, page)
+      : `<div class="wrap"${b.id ? ` id="${esc(b.id)}"` : ''}>${
+          WIDE.has(b.type) ? `<div class="wide">${block(b, page)}</div>` : block(b, page)}</div>`
+    ).join('\n  ')}
+  <div class="wrap"><a class="crumb crumb--end" href="${navHref}">${esc(section ? section.title : 'Back')}</a></div>
+</main>`,
+      related(data, page),
+      foot(data)
+    ].join('\n');
+  }
 
   /* Lead with the work. The first thing that plays is pulled above the title
      and given the full width of the page; the rest stays in reading order. */
