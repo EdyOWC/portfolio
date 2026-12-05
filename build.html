@@ -495,85 +495,122 @@ function renderSection(data, section) {
 /* Each station is one link. The mechanism is inline SVG so it can be
    animated with a class, and every part that moves is driven by a CSS
    transition — the page stays still for anyone who asks it to. */
+/* ---------------------------------------------------------------
+   One chain reaction, drawn as five scenes. The object that leaves
+   a scene is drawn again entering the next one, so the gavel's
+   tripod is the tour's tripod, the tripod's boot is the Memory
+   Room's boot, and so on down the page.
+   --------------------------------------------------------------- */
 const MECH = {
-  crank: `<svg viewBox="0 0 240 190" class="mech mech--crank" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="228" height="170" rx="12"/>
-    <circle class="m-wheel m-solid" cx="92" cy="98" r="48"/>
-    <circle class="m-wheel m-face" cx="92" cy="98" r="36"/>
-    <g class="m-arm"><rect class="m-solid" x="86" y="48" width="12" height="54" rx="6"/><circle class="m-knob" cx="92" cy="48" r="11"/></g>
-    <circle class="m-hub" cx="92" cy="98" r="7"/>
-    <path class="m-belt" d="M140 98 H196"/>
-    <circle class="m-out" cx="204" cy="98" r="10"/>
-  </svg>`,
-
-  dominoes: `<svg viewBox="0 0 270 190" class="mech mech--dom" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="258" height="170" rx="12"/>
-    <rect class="m-deck" x="20" y="146" width="230" height="9" rx="4"/>
-    <circle class="m-in" cx="26" cy="62" r="9"/>
-    ${[0,1,2,3,4,5,6].map(i => `<rect class="m-tile m-solid" style="--i:${i}" x="${40 + i * 30}" y="88" width="15" height="58" rx="3"/>`).join('')}
-    <circle class="m-out" cx="252" cy="118" r="10"/>
-  </svg>`,
-
-  lever: `<svg viewBox="0 0 250 190" class="mech mech--lever" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
-    <circle class="m-in" cx="30" cy="54" r="9"/>
-    <g class="m-beam"><rect class="m-solid" x="34" y="92" width="170" height="11" rx="5"/><circle class="m-knob" cx="40" cy="97" r="11"/></g>
-    <path class="m-pivot m-solid" d="M124 104 L106 150 H142 Z"/>
-    ${[0,1,2,3].map(i => `<rect class="m-bar m-solid" style="--i:${i}" x="${152 + i * 22}" y="${118 - i * 20}" width="14" height="${30 + i * 20}" rx="3"/>`).join('')}
-    <circle class="m-out" cx="232" cy="150" r="10"/>
-  </svg>`,
-
-  loop: `<svg viewBox="0 0 250 190" class="mech mech--loop" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
-    <path class="m-track" id="loopPath" d="M24 48 H86 A54 54 0 1 1 86 156 H24"/>
-    <circle class="m-in" cx="20" cy="48" r="9"/>
-    <circle class="m-ball m-dot" r="11"><animateMotion dur="3s" repeatCount="indefinite" calcMode="linear"><mpath href="#loopPath"/></animateMotion></circle>
-    <circle class="m-out" cx="20" cy="156" r="10"/>
-  </svg>`,
-
-  drop: `<svg viewBox="0 0 230 190" class="mech mech--drop" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
-    <rect class="m-room m-solid" x="52" y="68" width="128" height="98" rx="6"/>
-    <rect class="m-doorway" x="92" y="106" width="48" height="60" rx="3"/>
-    <circle class="m-in" cx="116" cy="24" r="9"/>
-    <circle class="m-fall m-dot" cx="116" cy="26" r="10"/>
-    <ellipse class="m-flame" cx="116" cy="132" rx="9" ry="14"/>
-    <circle class="m-out" cx="206" cy="160" r="10"/>
-  </svg>`,
-
-  pendulum: `<svg viewBox="0 0 230 190" class="mech mech--pend" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
-    <rect class="m-rail m-solid" x="36" y="32" width="158" height="8" rx="4"/>
-    <circle class="m-in" cx="30" cy="36" r="9"/>
-    <g class="m-swing">
-      <rect class="m-rod" x="112" y="36" width="5" height="86" rx="2.5"/>
-      <circle class="m-eye m-solid" cx="114" cy="134" r="18"/>
-      <circle class="m-pupil" cx="114" cy="134" r="7"/>
+  /* 01 — the gavel strikes the block, rebounds, and the handle taps the tripod */
+  gavel: `<svg viewBox="0 0 400 250" class="mech mech--gavel" aria-hidden="true">
+    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
+    <rect class="g-bench" x="46" y="206" width="188" height="12" rx="5"/>
+    <rect class="g-block" x="78" y="186" width="106" height="22" rx="6"/>
+    <rect class="g-block2" x="94" y="176" width="74" height="12" rx="4"/>
+    <g class="g-shock">
+      <path d="M66 162 l-15 -13"/><path d="M131 152 l0 -19"/><path d="M196 162 l15 -13"/>
     </g>
-    <rect class="m-target m-solid" x="176" y="112" width="16" height="52" rx="4"/>
-    <circle class="m-out" cx="206" cy="160" r="10"/>
+    <g class="g-gavel">
+      <rect class="g-handle" x="126" y="143" width="172" height="14" rx="7"/>
+      <rect class="g-head" x="90" y="126" width="76" height="46" rx="11"/>
+      <rect class="g-band" x="118" y="126" width="11" height="46" rx="3"/>
+    </g>
+    <g class="g-tripod">
+      <path class="t-leg" d="M268 216 L289 150 L310 216"/>
+      <path class="t-leg" d="M289 150 L289 216"/>
+      <circle class="t-cam" cx="289" cy="134" r="15"/>
+    </g>
   </svg>`,
 
-  tower: `<svg viewBox="0 0 230 190" class="mech mech--tower" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="218" height="170" rx="12"/>
-    <rect class="m-deck" x="40" y="162" width="150" height="9" rx="4"/>
-    <circle class="m-in" cx="30" cy="40" r="9"/>
-    ${[0,1,2,3,4,5].map(i => `<rect class="m-block m-solid" style="--i:${i}" x="${80 - i * 3}" y="${140 - i * 23}" width="${70 + i * 6}" height="19" rx="3"/>`).join('')}
-    <circle class="m-spark m-dot" cx="114" cy="26" r="8"/>
-    <circle class="m-out" cx="206" cy="160" r="10"/>
+  /* 02 — the same tripod, looking all the way round, then falling onto a boot */
+  tripod: `<svg viewBox="0 0 400 250" class="mech mech--tripod" aria-hidden="true">
+    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
+    <g class="t-boot">
+      <path class="b-upper" d="M246 134 h40 v48 q0 7 9 9 l34 7 q9 2 9 11 h-92 z"/>
+      <path class="b-lace" d="M252 146 h30 M252 158 h30 M252 170 h30"/>
+      <rect class="b-sole" x="240" y="206" width="104" height="13" rx="5"/>
+    </g>
+    <g class="t-wave">
+      <circle cx="120" cy="86" r="38" style="--i:0"/>
+      <circle cx="120" cy="86" r="56" style="--i:1"/>
+      <circle cx="120" cy="86" r="74" style="--i:2"/>
+    </g>
+    <g class="t-rig">
+      <path class="t-leg" d="M92 216 L120 112 L148 216"/>
+      <path class="t-leg" d="M120 112 L120 216"/>
+      <rect class="t-collar" x="110" y="102" width="20" height="14" rx="4"/>
+      <circle class="t-cam" cx="120" cy="84" r="23"/>
+      <circle class="t-lens" cx="110" cy="77" r="7.5"/>
+      <circle class="t-lens" cx="131" cy="91" r="7.5"/>
+    </g>
   </svg>`,
 
-  audience: `<svg viewBox="0 0 250 190" class="mech mech--aud" aria-hidden="true">
-    <rect class="m-plate" x="6" y="10" width="238" height="170" rx="12"/>
-    <rect class="m-screen m-solid" x="32" y="28" width="186" height="76" rx="6"/>
-    <circle class="m-in" cx="26" cy="40" r="9"/>
-    ${[0,1,2,3,4,5,6,7].map(i => `<circle class="m-head m-solid" style="--i:${i}" cx="${42 + i * 24}" cy="${140 + (i % 2) * 14}" r="11"/>`).join('')}
-    <path class="m-return" d="M226 158 q26 -78 -12 -134"/>
+  /* 03 — the boot is nudged, moves the candle, the flame parts the cord */
+  boot: `<svg viewBox="0 0 400 250" class="mech mech--boot" aria-hidden="true">
+    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
+    <rect class="k-floor" x="24" y="208" width="352" height="12" rx="5"/>
+    <path class="k-cord" d="M138 82 H374"/>
+    <g class="k-ribbon">
+      <path class="k-band" d="M196 92 H372 v36 H196 l14 -18 z"/>
+      <path class="k-pleat" d="M238 92 v36 M280 92 v36 M322 92 v36"/>
+    </g>
+    <g class="k-candle">
+      <rect class="k-wax" x="124" y="124" width="28" height="84" rx="4"/>
+      <path class="k-wick" d="M138 124 v-8"/>
+      <ellipse class="k-flame" cx="138" cy="104" rx="11" ry="16"/>
+    </g>
+    <g class="k-boot">
+      <path class="b-upper" d="M30 148 h38 v42 q0 7 9 9 l44 7 q9 2 9 10 h-100 z"/>
+      <path class="b-lace" d="M36 159 h28 M36 171 h28 M36 183 h28"/>
+      <rect class="b-sole" x="24" y="206" width="112" height="13" rx="5"/>
+    </g>
+  </svg>`,
+
+  /* 04 — the ribbon parts, the flashes go off, the photographs pile up */
+  ribbon: `<svg viewBox="0 0 400 250" class="mech mech--ribbon" aria-hidden="true">
+    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
+    <g class="r-left"><path class="k-band" d="M26 40 H180 v30 H26 l16 -15 z"/></g>
+    <g class="r-right"><path class="k-band" d="M374 40 H220 v30 h154 l-16 -15 z"/></g>
+    <g class="r-knot"><path class="k-band" d="M186 32 l26 23 l-26 23 l-12 -23 z"/></g>
+    <g class="r-flash">
+      <circle cx="46" cy="112" r="12" style="--i:0"/>
+      <circle cx="116" cy="96" r="15" style="--i:2"/>
+      <circle cx="200" cy="118" r="11" style="--i:1"/>
+      <circle cx="282" cy="94" r="14" style="--i:3"/>
+      <circle cx="350" cy="114" r="12" style="--i:4"/>
+    </g>
+    <g class="r-stack">
+      ${[0,1,2,3,4,5].map(i => `<g transform="translate(${146 + i * 5} ${222 - i * 10})"><g class="r-pic" style="--i:${i};--r:${[-7,5,-3,8,-5,2][i]}deg">
+        <rect class="p-card" x="0" y="-74" width="88" height="74" rx="3"/>
+        <rect class="p-win" x="6" y="-68" width="76" height="52" rx="2"/>
+      </g></g>`).join('')}
+    </g>
+  </svg>`,
+
+  /* 05 — the top photograph slides out, lands in the book, the book closes */
+  book: `<svg viewBox="0 0 400 250" class="mech mech--book" aria-hidden="true">
+    <rect class="m-plate" x="6" y="8" width="388" height="234" rx="14"/>
+    <g class="k-stack">
+      ${[0,1,2,3,4].map(i => `<g transform="translate(${28 + i * 4} ${206 - i * 11})">
+        <rect class="p-card" x="0" y="-82" width="100" height="82" rx="3"/>
+        <rect class="p-win" x="7" y="-75" width="86" height="58" rx="2"/>
+      </g>`).join('')}
+    </g>
+    <g class="k-top">
+      <rect class="p-card" x="44" y="68" width="100" height="82" rx="3"/>
+      <rect class="p-win" x="51" y="75" width="86" height="58" rx="2"/>
+    </g>
+    <g class="k-book">
+      <rect class="bk-base" x="206" y="200" width="170" height="16" rx="4"/>
+      <rect class="bk-pages" x="212" y="184" width="158" height="18" rx="3"/>
+      <g class="bk-lid"><rect x="206" y="170" width="170" height="16" rx="4"/></g>
+    </g>
   </svg>`
 };
 
-/* Eight modules, eight hues — the machine is built out of coloured parts. */
-const HUE = { crank: 32, dominoes: 352, lever: 264, loop: 196, drop: 14, pendulum: 300, tower: 162, audience: 44 };
+/* Five scenes, five hues — the colour travels with the object. */
+const HUE = { gavel: 220, tripod: 192, boot: 8, ribbon: 332, book: 36 };
 
 function renderChain(data) {
   const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
@@ -605,7 +642,6 @@ function renderChain(data) {
      whichever module it is passing through. It is what makes eight separate
      pictures read as one machine. */
   return `<div class="chain">
-  <div class="chain__track" aria-hidden="true"><span class="chain__ball"></span></div>
 ${links}
 </div>`;
 }
