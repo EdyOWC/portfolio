@@ -77,7 +77,57 @@
     },
     "sections_blurb": {},
     "basePath": "",
-    "customDomain": false
+    "customDomain": false,
+    "chain": [
+      {
+        "slug": "old-works",
+        "mech": "crank",
+        "kicker": "it starts by hand",
+        "line": "Fifteen years of making things, hand-cranked. Before a frame rate was fixed, a projector ran at whatever speed your arm chose."
+      },
+      {
+        "slug": "mvp",
+        "mech": "dominoes",
+        "kicker": "which releases the frames",
+        "line": "840 frames, one from every film I have ever seen, each held on screen for a twenty-fourth of a second. The first one tips the next."
+      },
+      {
+        "slug": "the-cutting-room",
+        "mech": "lever",
+        "kicker": "and frames, counted, become weight",
+        "line": "Once you have counted them you can weigh them. Budgets against years, runtimes against directors — the pile tips into a chart."
+      },
+      {
+        "slug": "dizengoff-center-virtual-tour-demo",
+        "mech": "loop",
+        "kicker": "the weight sends something rolling",
+        "line": "Out of the chart and into a room. Twenty-five panoramas from one entrance of Dizengoff Center to the doors of Lev Cinema, and the view goes all the way round."
+      },
+      {
+        "slug": "memory-room-vr",
+        "mech": "drop",
+        "kicker": "until it falls through a door",
+        "line": "Going round a room is not the same as being in one. Light the candle, play the CDs, read the notes off the wall. Every object came from my own bedroom."
+      },
+      {
+        "slug": "rokus-basilisk",
+        "mech": "pendulum",
+        "kicker": "and inside, the room looks back",
+        "line": "Strapped to a chair, the only thing you can still move is your eyes. The camera watches them, and the film goes where you look."
+      },
+      {
+        "slug": "one-world-city",
+        "mech": "tower",
+        "kicker": "one room at a time, a city",
+        "line": "If everyone moved into a single building, the footprint of mankind would fit in one ultra-comfortable space. A commercial, a sitcom, a songwriting app and a VR walkthrough of the same idea."
+      },
+      {
+        "slug": "past-events",
+        "mech": "audience",
+        "kicker": "and the city needs an audience",
+        "line": "Who sit down, watch the thing, and start the whole mechanism over again."
+      }
+    ]
   },
   "sections": [
     {

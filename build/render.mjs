@@ -439,6 +439,94 @@ export function renderSection(data, section) {
   ].join('\n');
 }
 
+
+/* ---------- the chain reaction ---------- */
+/* Each station is one link. The mechanism is inline SVG so it can be
+   animated with a class, and every part that moves is driven by a CSS
+   transition — the page stays still for anyone who asks it to. */
+const MECH = {
+  crank: `<svg viewBox="0 0 220 180" class="mech mech--crank" aria-hidden="true">
+    <circle class="m-wheel" cx="80" cy="95" r="46"/>
+    <circle class="m-hub" cx="80" cy="95" r="6"/>
+    <g class="m-arm"><line x1="80" y1="95" x2="80" y2="49"/><circle cx="80" cy="49" r="8"/></g>
+    <path class="m-belt" d="M126 95 H178"/>
+    <circle class="m-out" cx="186" cy="95" r="8"/>
+  </svg>`,
+
+  dominoes: `<svg viewBox="0 0 260 180" class="mech mech--dom" aria-hidden="true">
+    <line class="m-floor" x1="8" y1="148" x2="252" y2="148"/>
+    ${[0,1,2,3,4,5,6].map(i => `<rect class="m-tile" style="--i:${i}" x="${24 + i * 32}" y="88" width="13" height="60" rx="2"/>`).join('')}
+  </svg>`,
+
+  lever: `<svg viewBox="0 0 240 180" class="mech mech--lever" aria-hidden="true">
+    <g class="m-beam"><line x1="30" y1="96" x2="210" y2="96"/><circle cx="34" cy="96" r="9"/></g>
+    <path class="m-pivot" d="M120 100 L104 146 H136 Z"/>
+    ${[0,1,2,3].map(i => `<rect class="m-bar" style="--i:${i}" x="${150 + i * 20}" y="60" width="12" height="${18 + i * 16}"/>`).join('')}
+  </svg>`,
+
+  loop: `<svg viewBox="0 0 240 180" class="mech mech--loop" aria-hidden="true">
+    <path class="m-track" id="loopPath" d="M12 42 H70 A52 52 0 1 1 70 146 H12"/>
+    <circle class="m-ball" r="9"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#loopPath"/></animateMotion></circle>
+  </svg>`,
+
+  drop: `<svg viewBox="0 0 220 180" class="mech mech--drop" aria-hidden="true">
+    <rect class="m-room" x="48" y="62" width="124" height="98" rx="3"/>
+    <path class="m-door" d="M88 160 V96 H132 V160"/>
+    <circle class="m-fall" cx="110" cy="18" r="9"/>
+    <g class="m-flame"><ellipse cx="110" cy="124" rx="7" ry="11"/></g>
+  </svg>`,
+
+  pendulum: `<svg viewBox="0 0 220 180" class="mech mech--pend" aria-hidden="true">
+    <line class="m-rail" x1="34" y1="26" x2="186" y2="26"/>
+    <g class="m-swing">
+      <line x1="110" y1="26" x2="110" y2="118"/>
+      <circle class="m-eye" cx="110" cy="128" r="14"/>
+      <circle class="m-pupil" cx="110" cy="128" r="5"/>
+    </g>
+    <rect class="m-target" x="168" y="112" width="14" height="46" rx="2"/>
+  </svg>`,
+
+  tower: `<svg viewBox="0 0 220 180" class="mech mech--tower" aria-hidden="true">
+    <line class="m-floor" x1="26" y1="162" x2="194" y2="162"/>
+    ${[0,1,2,3,4,5].map(i => `<rect class="m-block" style="--i:${i}" x="${74 - i * 2}" y="${144 - i * 24}" width="${72 + i * 4}" height="20" rx="2"/>`).join('')}
+    <circle class="m-spark" cx="110" cy="22" r="6"/>
+  </svg>`,
+
+  audience: `<svg viewBox="0 0 240 180" class="mech mech--aud" aria-hidden="true">
+    <rect class="m-screen" x="26" y="20" width="188" height="72" rx="3"/>
+    ${[0,1,2,3,4,5,6,7].map(i => `<circle class="m-head" style="--i:${i}" cx="${36 + i * 24}" cy="${132 + (i % 2) * 14}" r="11"/>`).join('')}
+    <path class="m-return" d="M214 150 q22 -70 -10 -120"/>
+  </svg>`
+};
+
+export function renderChain(data) {
+  const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
+  return (data.site.chain || []).map((st, i) => {
+    const p = byslug[st.slug];
+    if (!p) return '';
+    const side = i % 2 ? ' link--flip' : '';
+    return `<section class="link${side}" data-link="${i}">
+  <div class="wrap link__in">
+    <div class="link__rig">
+      <span class="link__no">${String(i + 1).padStart(2, '0')}</span>
+      ${MECH[st.mech] || ''}
+      ${p.hasCover !== false && p.cover
+        ? `<a class="link__shot" href="${u(p.slug)}"><img src="${u(p.cover)}" alt="" loading="lazy" onerror="this.closest('.link__shot').remove()"></a>`
+        : ''}
+    </div>
+    <div class="link__say">
+      <p class="link__kick">${esc(st.kicker)}</p>
+      <h2><a href="${u(p.slug)}">${esc(p.title)}</a></h2>
+      <p class="link__line">${inline(st.line)}</p>
+      <p class="link__meta">${esc(p.year || '')}${(p.tags || []).length ? ' · ' + p.tags.slice(0, 3).map(esc).join(' · ') : ''}</p>
+      <a class="link__go" href="${u(p.slug)}">Open ${esc(p.title)}</a>
+    </div>
+  </div>
+  <span class="link__wire" aria-hidden="true"></span>
+</section>`;
+  }).join('\n');
+}
+
 export function renderHome(data) {
   const s = data.site;
   const h = s.home;
@@ -458,23 +546,23 @@ export function renderHome(data) {
   return [
     head(data, { title: `${s.name} — ${s.tagline}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
-    `<main id="main">
-  <section class="hero">
-    <div class="hero__stage">
-      ${hero.poster ? `<img src="${u(hero.poster)}" alt="" onerror="this.remove()">` : ''}
-      <div class="hero__veil"></div>
-    </div>
-    <div class="hero__copy"><div class="wrap">
+    `<main id="main" class="reaction">
+  <section class="open">
+    <div class="wrap">
       <h1>${esc(h.headline)}</h1>
-      <p class="hero__sub">${inline(h.statement)}</p>
-      <a class="hero__now" href="${u(hero.href)}"><span class="dot"></span>${esc(hero.caption)}</a>
-    </div></div>
+      <p class="open__sub">${inline(h.statement)}</p>
+      <p class="open__hint"><span class="open__arrow" aria-hidden="true"></span>One thing knocks the next. Scroll.</p>
+    </div>
+    <span class="link__wire" aria-hidden="true"></span>
   </section>
+
+  ${renderChain(data)}
 
   <div class="wrap">
     <section class="band">
-      <div class="band__head"><h2>Works</h2><a href="${u('work')}">All ${work.length} works</a></div>
-      <div class="grid grid--poster">${work.slice(0, 6).map(p => tile(p)).join('\n')}</div>
+      <div class="band__head"><h2>Everything else</h2><a href="${u('work')}">All ${work.length} works</a></div>
+      <p class="band__note">The chain above is one route through the work. These are the rest.</p>
+      <div class="grid grid--poster">${work.slice(0, 3).map(p => tile(p)).join('\n')}</div>
     </section>
 
     <section class="band">

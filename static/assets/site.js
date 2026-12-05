@@ -103,6 +103,38 @@
     });
   }
 
+  /* ---- the chain: fire each station as the wire front reaches it ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.link'));
+  var wires = Array.prototype.slice.call(document.querySelectorAll('.link__wire'));
+  if (links.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // A station fires once, when its middle crosses the trigger line, and
+    // stays fired — a chain reaction does not un-happen on the way back up.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('fired'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -38% 0px', threshold: 0.01 });
+    links.forEach(function (l) { io.observe(l); });
+
+    // The wire lights up behind the scroll, section by section.
+    var ticking = false;
+    function draw() {
+      ticking = false;
+      var mid = window.scrollY + window.innerHeight * 0.62;
+      wires.forEach(function (w) {
+        var host = w.parentElement;
+        var top = host.getBoundingClientRect().top + window.scrollY;
+        var lit = (mid - top) / host.offsetHeight;
+        w.style.setProperty('--lit', Math.max(0, Math.min(1, lit)).toFixed(3));
+      });
+    }
+    addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+    addEventListener('resize', draw);
+    draw();
+  }
+
   /* ---- grids: filter by subject ---- */
   document.querySelectorAll('[data-filters]').forEach(function (bar) {
     var grid = bar.parentElement.querySelector('[data-grid]');
