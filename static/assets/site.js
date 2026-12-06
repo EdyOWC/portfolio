@@ -212,7 +212,22 @@
        mirrored. The body lands near the edge it came from and the spray
        carries all the way across. */
     function ink(r, id, hue) {
-      var W = 1200, H = 320 + Math.round(r() * 180), cx = 160, cy = H / 2, i, a;
+      var W = 1200, H = 320 + Math.round(r() * 180), cx = 170, cy = H / 2, i, a;
+      var LX = -300;                       /* where the brush was when it was flicked */
+
+      /* Every mark is its own particle: it leaves the brush with the rest,
+         flies its own distance, and stops when it hits the page. Far ones
+         are in the air longer. Horizontal travel is near constant speed,
+         vertical accelerates, so each one arcs. */
+      function fly(shape, ex, ey) {
+        var sx = (LX - ex).toFixed(0);
+        var dist = ex - LX;
+        var rise = -(55 + dist * 0.09 + r() * 70);
+        var t = (0.52 + (dist / (W - LX)) * 1.45 + r() * 0.22).toFixed(2);
+        var d = (r() * 0.1).toFixed(2);
+        return '<g class="fx" style="--sx:' + sx + 'px;--t:' + t + 's;--d:' + d + 's">' +
+               '<g class="fy" style="--sy:' + rise.toFixed(0) + 'px">' + shape + '</g></g>';
+      }
 
       /* the body: torn, never round */
       var n = 15, p = [];
@@ -231,30 +246,36 @@
       }
       d += 'Z';
 
-      var bits = '';
+      var parts = [[ '<path d="' + d + '"/>', cx, cy ]];
+
       for (i = 0; i < 7; i++) {                       /* streaks */
-        var x1 = 180 + r() * 120;
+        var x1 = 190 + r() * 120;
         var far = i < 2 ? (W - x1 - 120) : (W * 0.34);
         var x2 = x1 + 200 + r() * far;
-        var sy = cy + (r() - 0.5) * H * 0.6;
+        var sy2 = cy + (r() - 0.5) * H * 0.6;
         var th = (2 + Math.pow(r(), 1.6) * 12) * (i < 2 ? 0.42 : 1);
-        bits += '<path d="M' + x1.toFixed(0) + ' ' + (sy - th).toFixed(1) +
-                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy - th * 2.4).toFixed(1) +
-                ' ' + x2.toFixed(0) + ' ' + (sy + (r() - .5) * 26).toFixed(1) +
-                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy + th * 0.7).toFixed(1) +
-                ' ' + x1.toFixed(0) + ' ' + (sy + th).toFixed(1) + 'Z"/>';
+        parts.push(['<path d="M' + x1.toFixed(0) + ' ' + (sy2 - th).toFixed(1) +
+          ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy2 - th * 2.4).toFixed(1) +
+          ' ' + x2.toFixed(0) + ' ' + (sy2 + (r() - .5) * 26).toFixed(1) +
+          ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy2 + th * 0.7).toFixed(1) +
+          ' ' + x1.toFixed(0) + ' ' + (sy2 + th).toFixed(1) + 'Z"/>', (x1 + x2) / 2, sy2]);
       }
-      var drops = '';
-      for (i = 0; i < 46; i++) {                      /* spray */
-        var t = Math.pow(r(), 0.72);
-        var dx = 200 + t * (W - 210);
-        var dy = cy + (r() - 0.5) * (H * 0.42 + t * H * 0.6);
-        var rr = Math.max(0.8, (13 - t * 11.6) * (0.3 + r()));
-        drops += '<ellipse cx="' + dx.toFixed(0) + '" cy="' + dy.toFixed(0) +
-                 '" rx="' + (rr * (1.1 + r() * 1.1)).toFixed(1) + '" ry="' + rr.toFixed(1) + '"/>';
+      for (i = 0; i < 34; i++) {                      /* spray */
+        var t2 = Math.pow(r(), 0.72);
+        var dx = 230 + t2 * (W - 240);
+        var dy = cy + (r() - 0.5) * (H * 0.42 + t2 * H * 0.6);
+        var rr = Math.max(0.9, (13 - t2 * 11.4) * (0.3 + r()));
+        parts.push(['<ellipse cx="' + dx.toFixed(0) + '" cy="' + dy.toFixed(0) +
+          '" rx="' + (rr * (1.1 + r() * 1.1)).toFixed(1) + '" ry="' + rr.toFixed(1) + '"/>', dx, dy]);
       }
 
-      /* wet highlights: where the light catches the surface of the paint */
+      var flown = '', plain = '';
+      for (i = 0; i < parts.length; i++) {
+        flown += fly(parts[i][0], parts[i][1], parts[i][2]);
+        plain += parts[i][0];
+      }
+
+      /* wet highlights on the body */
       var shine = '';
       for (i = 0; i < 5; i++) {
         var hx = cx - 42 + r() * 90, hy = cy - 56 + r() * 70;
@@ -263,8 +284,6 @@
                  '" transform="rotate(' + (-34 + r() * 38).toFixed(0) + ' ' + hx.toFixed(0) + ' ' + hy.toFixed(0) + ')"/>';
       }
 
-      var mark = '<path d="' + d + '"/>' + bits + drops;
-
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' +
         '<defs>' +
           '<radialGradient id="g' + id + '" cx="26%" cy="30%" r="86%">' +
@@ -272,19 +291,18 @@
             '<stop offset="46%" stop-color="' + hue + '" stop-opacity=".94"/>' +
             '<stop offset="100%" stop-color="#000" stop-opacity=".55"/>' +
           '</radialGradient>' +
-          '<filter id="b' + id + '" x="-30%" y="-60%" width="160%" height="220%">' +
+          '<filter id="b' + id + '" x="-40%" y="-70%" width="180%" height="240%">' +
             '<feGaussianBlur stdDeviation="26"/></filter>' +
           '<filter id="s' + id + '" x="-20%" y="-40%" width="140%" height="180%">' +
             '<feGaussianBlur stdDeviation="7"/></filter>' +
-          '<filter id="e' + id + '" x="-10%" y="-20%" width="120%" height="140%">' +
-            '<feGaussianBlur stdDeviation="1.1"/></filter>' +
         '</defs>' +
-        /* 1 — the colour bleeding into the page around the mark */
-        '<g fill="' + hue + '" opacity=".42" filter="url(#b' + id + ')">' + mark + '</g>' +
-        /* 2 — the paint itself, lit from the upper left and darker at its rim */
-        '<g fill="url(#g' + id + ')" filter="url(#e' + id + ')">' + mark + '</g>' +
-        /* 3 — the wet sheen on its surface */
-        '<g fill="#fff" opacity=".2" filter="url(#s' + id + ')">' + shine + '</g>' +
+        /* the colour bleeding into the page — lands with the paint, so it is
+           drawn from the same particles */
+        '<g class="ink-bleed" fill="' + hue + '" opacity=".4" filter="url(#b' + id + ')">' + plain + '</g>' +
+        /* the paint itself, every piece flying its own line */
+        '<g class="ink-body" fill="url(#g' + id + ')">' + flown + '</g>' +
+        /* the sheen on the body */
+        '<g class="ink-shine" fill="#fff" opacity=".2" filter="url(#s' + id + ')">' + shine + '</g>' +
         '</svg>';
     }
 

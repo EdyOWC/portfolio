@@ -704,23 +704,32 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 .splat__p svg { display: block; width: 100%; height: auto; }
 .splat__p[data-flip="1"] svg { transform: scaleX(-1); }
 
-/* it is thrown in, falls, lands heavily and settles */
-@keyframes hurl {
-  0% {
-    opacity: 0;
-    transform: translate(calc(var(--side, -1) * 48vw), -16vh) rotate(calc(var(--side, -1) * -5deg)) scale(.84);
-    animation-timing-function: cubic-bezier(.42, 0, .74, .42);   /* gathering speed */
-  }
-  26% { opacity: var(--a, .85); }
-  64% {
-    transform: translate(calc(var(--side, -1) * 2.5vw), 2.8vh) rotate(calc(var(--side, -1) * 1.1deg)) scale(1.035);
-    animation-timing-function: cubic-bezier(.2, .7, .3, 1);      /* the landing */
-  }
-  80% { transform: translate(0, -1vh) rotate(0deg) scale(.992); }
-  91% { transform: translate(0, .3vh) scale(1.004); }
-  100% { opacity: var(--a, .85); transform: translate(0, 0) rotate(0deg) scale(1); }
+/* Every piece of paint is its own particle. They all leave the brush
+   together; each flies its own line and stops where it hits the page.
+   Horizontal travel runs at near constant speed, vertical accelerates,
+   so each one arcs rather than sliding. */
+.splat__p .fx { transform: translateX(var(--sx, -300px)); }
+.splat__p .fy { transform: translateY(var(--sy, -80px)); }
+.splat__p .fy > * { transform-box: fill-box; transform-origin: center; transform: scale(.72); }
+.splat__p .ink-bleed, .splat__p .ink-shine { opacity: 0; }
+
+.splat__p.in { opacity: var(--a, .85); }
+.splat__p.in .fx { animation: fly-x var(--t, 1.2s) var(--d, 0s) cubic-bezier(.06,.52,.28,1) both; }
+.splat__p.in .fy { animation: fly-y var(--t, 1.2s) var(--d, 0s) cubic-bezier(.36,.02,.62,1) both; }
+.splat__p.in .fy > * { animation: fly-hit var(--t, 1.2s) var(--d, 0s) both; }
+.splat__p.in .ink-bleed { animation: ink-soak 1.1s 1.5s both; }
+.splat__p.in .ink-shine { animation: ink-wet .9s 1.9s both; }
+
+@keyframes fly-x { from { transform: translateX(var(--sx)); } to { transform: translateX(0); } }
+@keyframes fly-y { from { transform: translateY(var(--sy)); } to { transform: translateY(0); } }
+/* it spreads on contact, then draws back a little as it settles */
+@keyframes fly-hit {
+  0%, 82% { transform: scale(.72); }
+  92%     { transform: scale(1.22, .82); }
+  100%    { transform: scale(1); }
 }
-.splat__p.in { animation: hurl 2.5s forwards; }
+@keyframes ink-soak { from { opacity: 0; } to { opacity: .4; } }
+@keyframes ink-wet  { from { opacity: 0; } to { opacity: .2; } }
 
 /* the layer that keeps the paint off the words */
 .scrim {
@@ -736,7 +745,10 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splat__p.in { animation: none; opacity: calc(var(--a, .85) * .8); }
+  .splat__p.in { opacity: calc(var(--a, .85) * .8); }
+  .splat__p .fx, .splat__p .fy, .splat__p .fy > * { transform: none; animation: none; }
+  .splat__p .ink-bleed { opacity: .4; }
+  .splat__p .ink-shine { opacity: .2; }
 }
 
 /* the opening is a band, not a screen: the bench has to be visible at once */
