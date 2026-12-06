@@ -224,14 +224,41 @@
     var doc = document.getElementById('main') || document.body;
     var made = [];
 
+    /* One throw per row of pictures, on exactly the band the covers occupy -
+       not the text beneath them. Measured off the tiles, so the spacing
+       follows the grid instead of being guessed at. */
+    function pictureRows() {
+      var main = document.getElementById('main');
+      if (!main) return [];
+      var top0 = main.getBoundingClientRect().top + (window.scrollY || 0);
+      var rows = [];
+      Array.prototype.forEach.call(main.querySelectorAll('.tile__frame'), function (f) {
+        var r = f.getBoundingClientRect();
+        var t = r.top + (window.scrollY || 0) - top0;
+        var row = null;
+        for (var i = 0; i < rows.length; i++) {
+          if (Math.abs(rows[i].top - t) < 24) { row = rows[i]; break; }
+        }
+        if (row) { row.top = Math.min(row.top, t); row.bottom = Math.max(row.bottom, t + r.height); }
+        else { rows.push({ top: t, bottom: t + r.height }); }
+      });
+      rows.sort(function (x, y) { return x.top - y.top; });
+      return rows;
+    }
+
+    var lastRows = '';
     function build() {
+      var rows = pictureRows().filter(function (r) {
+        return r.top >= innerHeight * 0.96;              /* never above the fold */
+      });
+      /* the bench sizes itself after this first runs, and fonts and covers
+         land later still, so only rebuild when the rows have actually moved */
+      var sig = rows.map(function (r) { return Math.round(r.top) + ':' + Math.round(r.bottom); }).join();
+      if (sig === lastRows) return;
+      lastRows = sig;
       splat.innerHTML = ''; made = [];
-      var tall = doc.scrollHeight;
-      var from = innerHeight * 1.04;                     /* never above the fold */
-      var room = tall - from - innerHeight * 0.25;
-      if (room < 240) return;
-      var count = Math.max(3, Math.min(12, Math.round(room / 700)));
-      var step = room / count;
+      if (!rows.length) return;
+      var count = rows.length;
 
       for (var i = 0; i < count; i++) {
         var kind = ORDER[i % ORDER.length];
@@ -249,7 +276,8 @@
         v.preload = 'none';
         v.disableRemotePlayback = true;
         v.setAttribute('aria-hidden', 'true');
-        v.style.top = Math.round(from + i * step + (i % 3) * step * 0.12) + 'px';
+        v.style.top = Math.round(rows[i].top) + 'px';
+        v.style.height = Math.round(rows[i].bottom - rows[i].top) + 'px';
         v.style.setProperty('--turn', turn.toFixed(0) + 'deg');
         v.style.setProperty('--flip', side === clip.dir ? 1 : -1);
         v.style.setProperty('--a', (0.72 + (i % 3) * 0.08).toFixed(2));
@@ -288,8 +316,18 @@
       made.forEach(function (v) { io.observe(v); });
     }
 
+    function settle() { clearTimeout(splat._t); splat._t = setTimeout(build, 140); }
     build();
-    addEventListener('resize', function () { clearTimeout(splat._t); splat._t = setTimeout(build, 300); });
+    addEventListener('resize', settle);
+    addEventListener('load', settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    /* the covers decide where the rows sit, so follow the grid as it changes */
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(settle);
+      ro.observe(doc);
+      var bi = document.querySelector('.bench__in');
+      if (bi) ro.observe(bi);
+    }
   }
 
   /* ---- the photograph takes exactly the height that is going spare,
