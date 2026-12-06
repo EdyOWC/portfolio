@@ -716,6 +716,7 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
           mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.35) 8%, #000 26%, #000 74%, rgba(0,0,0,.35) 92%, transparent 100%);
 }
 .splat__v[data-kind="spray"] { height: clamp(200px, 36vh, 420px); }
+.splat__v[data-kind="lash"]  { height: clamp(190px, 33vh, 390px); }
 .splat__v.in { opacity: var(--a, .78); }
 
 /* the layer that keeps the paint off the words */

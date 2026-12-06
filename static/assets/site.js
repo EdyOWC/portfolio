@@ -211,8 +211,15 @@
     /* dir is the edge the mark hugs in the clip as shot. The brush threw
        from the left; the can sprayed right to left, and cropping the hand
        off the right leaves its mass on the left too. */
-    var CLIP = { flick: { src: 'flick', hue: 358, dir: -1 }, spray: { src: 'spray', hue: 32, dir: -1 } };
+    var CLIP = {
+      flick: { src: 'flick', hue: 358, dir: -1 },   /* red, brush flick, mass on the left */
+      spray: { src: 'spray', hue: 32,  dir: -1 },   /* amber, aerosol pass, mass on the left */
+      lash:  { src: 'lash',  hue: 197, dir:  1 }    /* cyan, thrown in from the right */
+    };
     var WANT = [330, 265, 38, 199, 0, 175, 350, 221];   /* the eight work colours */
+    /* Seven kinds against two sides: the odd length keeps a gesture from
+       always arriving on the same edge, so it never settles into a pattern. */
+    var ORDER = ['flick', 'lash', 'spray', 'flick', 'lash', 'spray', 'lash'];
 
     var doc = document.getElementById('main') || document.body;
     var made = [];
@@ -227,7 +234,7 @@
       var step = room / count;
 
       for (var i = 0; i < count; i++) {
-        var kind = i % 2 ? 'spray' : 'flick';
+        var kind = ORDER[i % ORDER.length];
         var clip = CLIP[kind];
         var side = i % 2 ? 1 : -1;                       /* one left, one right */
         var want = WANT[i % WANT.length];
