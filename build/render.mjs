@@ -53,6 +53,10 @@ const playsIn = (p) => (p.blocks || []).some(b => ['embed', 'html'].includes(b.t
 const mediaCount = (p) => (p.blocks || []).filter(b => ['embed', 'html', 'youtube', 'vimeo', 'video'].includes(b.type)).length;
 
 /* A tile: photograph if there is one, otherwise the title set large on its colour. */
+/* A work served as its own finished page has no way back to the portfolio,
+   so it opens in a new tab rather than stranding the visitor. */
+const away = (p) => p.newTab ? ' target="_blank" rel="noopener"' : '';
+
 function tile(p, { tall = false } = {}) {
   const he = p.lang === 'he' ? ' dir="rtl"' : '';
   /* Both covers are always in the markup. CSS shows the photograph when one
@@ -63,7 +67,7 @@ function tile(p, { tall = false } = {}) {
     ? `<img src="${u(p.cover)}" alt="" loading="lazy" onerror="this.remove()"${p.coverFit === 'contain' ? ' class="fit"' : ''}>
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
-  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${u(p.slug)}"${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
+  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${u(p.slug)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
   <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}">
     ${playsIn(p) ? '<span class="play"><span class="dot"></span>plays here</span>' : ''}
     ${typed}${photo}
@@ -360,7 +364,7 @@ function related(data, page) {
 const byYear = (a, b) => String(b.year || '').localeCompare(String(a.year || ''));
 
 function entryFor(data, p) {
-  return `<a class="entry" href="${u(p.slug)}"${p.lang ? ` data-lang="${p.lang}"` : ''}>
+  return `<a class="entry" href="${u(p.slug)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}>
   <span class="entry__year">${esc(p.year || '')}</span>
   <span>
     <h3 class="entry__title">${esc(p.title)}</h3>
