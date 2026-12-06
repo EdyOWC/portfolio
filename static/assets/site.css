@@ -694,25 +694,33 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
    ========================================================= */
 
 #main { position: relative; }
+/* No z-index here: a stacking context would trap the screen blend inside
+   this layer and the clip's black would never drop out against the page. */
 .splat {
-  position: absolute; inset: 0; z-index: -2;
+  position: absolute; inset: 0;
   pointer-events: none; overflow: hidden;
 }
+/* the page's own content sits above the paint by paint order */
+#main > .wrap, #main > .bench, #main > section, #main > .landing { position: relative; z-index: 1; }
 .splat__v {
   position: absolute; left: -4%; width: 108%; display: block;
   height: clamp(170px, 30vh, 350px); object-fit: cover;
   mix-blend-mode: screen;
   opacity: 0;
   transform: scaleX(var(--flip, 1));
-  filter: hue-rotate(var(--turn, 0deg)) saturate(1.3) contrast(1.06);
+  filter: hue-rotate(var(--turn, 0deg)) saturate(1.3) contrast(1.3) brightness(1.02);
   transition: opacity .55s ease;
+  /* compression leaves the black just off black, so the clip would show as
+     a faint rectangle: feather its top and bottom away */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.35) 8%, #000 26%, #000 74%, rgba(0,0,0,.35) 92%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.35) 8%, #000 26%, #000 74%, rgba(0,0,0,.35) 92%, transparent 100%);
 }
 .splat__v[data-kind="spray"] { height: clamp(200px, 36vh, 420px); }
 .splat__v.in { opacity: var(--a, .78); }
 
 /* the layer that keeps the paint off the words */
 .scrim {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg,
     transparent 0%, color-mix(in oklab, var(--paper) 50%, transparent) 15%,
     color-mix(in oklab, var(--paper) 58%, transparent) 50%,

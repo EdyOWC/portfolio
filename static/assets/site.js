@@ -247,9 +247,9 @@
         v.style.setProperty('--flip', side === clip.dir ? 1 : -1);
         v.style.setProperty('--a', (0.72 + (i % 3) * 0.08).toFixed(2));
 
-        var w = document.createElement('source'); w.src = base + clip.src + '.webm'; w.type = 'video/webm';
-        var m = document.createElement('source'); m.src = base + clip.src + '.mp4';  m.type = 'video/mp4';
-        v.appendChild(w); v.appendChild(m);
+        /* mp4 only: vp9 came out bigger than h264 on grain this fine */
+        var m = document.createElement('source'); m.src = base + clip.src + '.mp4'; m.type = 'video/mp4';
+        v.appendChild(m);
         splat.appendChild(v);
         made.push(v);
       }
