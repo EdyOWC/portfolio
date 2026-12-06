@@ -807,3 +807,48 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 .hello--split .hello__intro { font-size: var(--step--1); }
 .pile { max-width: 395px; }
 .show__say { padding-top: clamp(.7rem, 2vh, 1.1rem); }
+
+/* =========================================================
+   Fit the bench to the screen: the photograph takes the
+   height that is going spare, and the panel beside it is
+   built to match, so the button never falls past the fold.
+   ========================================================= */
+
+.bench__in {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1.2rem, 3.4vw, 2.8rem);
+}
+/* both columns are given the same explicit height, so neither is sized
+   from the other and the layout cannot oscillate */
+.bench__in { --pile-h: clamp(380px, calc(100vh - 20rem), 840px); }
+.pile {
+  /* the photograph is 1100 × 1640, so width = height × 0.671 */
+  width: calc(var(--pile-h) * 0.671);
+  max-width: min(100%, 520px);
+  flex: none;
+}
+.stage { display: flex; height: var(--pile-h); }
+.show { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.show[hidden] { display: none; }
+.show__plate {
+  flex: 1 1 auto; min-height: 150px; aspect-ratio: auto;
+}
+.show__say { flex: 0 0 auto; padding-top: clamp(.6rem, 1.8vh, 1rem); }
+.show__say h2 { font-size: clamp(1.3rem, 2.5vw, 2rem); margin-bottom: .3rem; }
+.show__meta { margin-bottom: .5rem; }
+.show__line {
+  margin-bottom: .4rem; font-size: var(--step--1);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.show__cap {
+  margin-bottom: .7rem;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+@media (max-width: 980px) {
+  .bench__in { grid-template-columns: 1fr; align-items: start; }
+  .pile { width: 100%; max-width: 480px; }
+  .stage { height: auto; }
+  .show__plate { aspect-ratio: 16 / 10; flex: none; }
+  .show__line, .show__cap { -webkit-line-clamp: unset; display: block; }
+}

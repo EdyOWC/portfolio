@@ -125,15 +125,15 @@
           "href": "https://guesswhoknesset.com",
           "accent": "#0EA5E9",
           "label": "Mouse + board",
-          "title": "נחש מי? — הכנסת ה-26",
+          "title": "Guess Who Knesset",
           "year": "2026",
           "tags": [
             "Game",
             "Civic data",
             "Hebrew"
           ],
-          "caption": "Guess Who, played with the 120 members of the Knesset, laid out in the seating of the plenum.",
-          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. Runs live at guesswhoknesset.com.",
+          "caption": "Guess Who, played with the 120 members of the Knesset.",
+          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. The board follows the seating of the plenum. Runs live at guesswhoknesset.com.",
           "hit": {
             "x": 13,
             "y": 35,
@@ -177,10 +177,10 @@
           "label": "Monitor",
           "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each.",
           "hit": {
-            "x": 12,
-            "y": 79,
-            "w": 40,
-            "h": 15
+            "x": 11,
+            "y": 74.5,
+            "w": 42,
+            "h": 21
           },
           "z": 0
         },
@@ -192,9 +192,9 @@
           "caption": "Played rather than watched.",
           "hit": {
             "x": 4,
-            "y": 58,
+            "y": 57,
             "w": 31,
-            "h": 18
+            "h": 17
           },
           "z": 3
         }
