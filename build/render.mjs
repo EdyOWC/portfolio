@@ -649,12 +649,14 @@ export function renderBench(data) {
   return `<section class="bench" id="bench">
   <div class="bench__in">
     <div class="pile" role="tablist" aria-label="Pick up a piece of kit">
+      <div class="pile__frame">
       <picture>
         ${h.pileWebp ? `<source srcset="${u(h.pileWebp)}" type="image/webp">` : ''}
         <img class="pile__img" src="${u(h.pile)}" alt="${esc(h.pileAlt || '')}" width="1100" height="1640" fetchpriority="high" decoding="async">
       </picture>
       <span class="pile__veil" aria-hidden="true"></span>
       <span class="pile__ring" aria-hidden="true"></span>
+      </div>
       ${hots}
     </div>
     <div class="stage">

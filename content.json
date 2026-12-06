@@ -82,7 +82,7 @@
           "tool": "cam360",
           "slug": "dizengoff-center-virtual-tour-demo",
           "accent": "#EC1C8A",
-          "label": "360° camera",
+          "label": "Virtual tour",
           "caption": "Insta360 on a tripod, 25 panoramas, one hour on site.",
           "hit": {
             "x": 27,
@@ -96,7 +96,7 @@
           "tool": "eyetrack",
           "slug": "rokus-basilisk",
           "accent": "#7C3AED",
-          "label": "Eye tracker",
+          "label": "Eye tracking experience",
           "caption": "The camera watches where you look, and the film goes there.",
           "hit": {
             "x": 78,
@@ -110,7 +110,7 @@
           "tool": "camera",
           "slug": "past-events",
           "accent": "#F59E0B",
-          "label": "Stills camera",
+          "label": "Interactive exhibition",
           "caption": "Exhibitions, festivals, competitions — the things that had an audience.",
           "hit": {
             "x": 48,
@@ -124,7 +124,7 @@
           "tool": "mouse",
           "href": "https://guesswhoknesset.com",
           "accent": "#0EA5E9",
-          "label": "Mouse + board",
+          "label": "2D web game",
           "title": "Guess Who Knesset",
           "year": "2026",
           "tags": [
@@ -146,7 +146,7 @@
           "tool": "vr",
           "slug": "memory-room-vr",
           "accent": "#DC2626",
-          "label": "VR headset",
+          "label": "XR experience",
           "caption": "A room you can stand in. Every object came out of my own bedroom.",
           "hit": {
             "x": 34,
@@ -160,7 +160,7 @@
           "tool": "tablet",
           "slug": "one-world-city",
           "accent": "#0D9488",
-          "label": "Tablet + pen",
+          "label": "Cross-platform experience",
           "caption": "Drawing a city that fits the whole of mankind into one building.",
           "hit": {
             "x": 54,
@@ -174,7 +174,7 @@
           "tool": "monitor",
           "slug": "mvp",
           "accent": "#F43F5E",
-          "label": "Monitor",
+          "label": "Experimental video",
           "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each.",
           "hit": {
             "x": 11,
@@ -188,7 +188,7 @@
           "tool": "gamepad",
           "slug": "exodus",
           "accent": "#2563EB",
-          "label": "Controller",
+          "label": "Video game",
           "caption": "Played rather than watched.",
           "hit": {
             "x": 4,
