@@ -412,7 +412,9 @@
         }
       ],
       "coverFit": "contain",
-      "coverBg": "#3B0A17"
+      "coverBg": "#3B0A17",
+      "tileCover": "assets/img/past-events-tile.jpg",
+      "tileFit": "cover"
     },
     {
       "slug": "one-world-city",
@@ -449,7 +451,9 @@
       "theme": "teal",
       "opener": false,
       "coverFit": "contain",
-      "coverBg": "#0d4f63"
+      "coverBg": "#0d4f63",
+      "tileCover": "assets/img/owc-tile.jpg",
+      "tileFit": "cover"
     },
     {
       "slug": "exodus",
@@ -589,7 +593,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "coverFit": "cover",
+      "coverPos": "50% 88%"
     },
     {
       "slug": "songsnpic",

@@ -936,6 +936,9 @@ img { background: var(--paper-2); }
 
 /* a station can hold more than one still, crossfading between them */
 .show__plate { position: relative; }
+/* the first still stays in flow so the plate keeps its own geometry;
+   the rest stack over it and crossfade */
+.show__plate .shot:first-of-type { position: relative; }
 .show__plate .shot {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transform: scale(1.02);
@@ -946,3 +949,10 @@ img { background: var(--paper-2); }
 @media (prefers-reduced-motion: reduce) {
   .show__plate .shot { transition: none; }
 }
+/* the attribution belongs to the line above it: the shared figcaption
+   measure was holding it out to the left of the quote */
+.sendoff blockquote { margin-bottom: .3rem; }
+.sendoff figcaption { max-width: none; margin: 0 auto; opacity: .85; }
+/* a work can say where its cover should be anchored when it is cropped */
+.show__plate .shot { object-position: var(--pos, 50% 50%); }
+.tile__frame img { object-position: var(--pos, 50% 50%); }

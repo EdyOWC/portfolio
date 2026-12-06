@@ -63,12 +63,14 @@ function tile(p, { tall = false } = {}) {
      loads and falls back to the typographic cover when it does not, so the
      grid is never full of grey rectangles. */
   const typed = `<span class="tile__type"${he}><span class="n">${esc((p.tags || [])[0] || p.year || '')}</span><h3>${esc(p.title)}</h3></span>`;
+  const tileSrc = p.tileCover || p.cover;
+  const tileFit = p.tileCover ? p.tileFit : p.coverFit;
   const photo = (p.hasCover !== false && p.cover)
-    ? `<img src="${u(p.cover)}" alt="" loading="lazy" onerror="this.remove()"${p.coverFit === 'contain' ? ' class="fit"' : ''}>
+    ? `<img src="${u(tileSrc)}" alt="" loading="lazy" onerror="this.remove()"${tileFit === 'contain' ? ' class="fit"' : ''}>
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
   return `<a class="tile${tall ? ' tile--tall' : ''}" href="${u(p.slug)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
-  <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}">
+  <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}${p.coverPos ? `;--pos:${esc(p.coverPos)}` : ''}">
     ${playsIn(p) ? '<span class="play"><span class="dot"></span>plays here</span>' : ''}
     ${typed}${photo}
   </span>
@@ -632,7 +634,7 @@ export function renderBench(data) {
     const fit = (r.coverFit || (p && p.coverFit)) === 'contain' ? ' fit' : '';
     return `<article class="show" id="show-${i}" role="tabpanel" aria-labelledby="kit-${i}"
       data-i="${i}"${i === 0 ? '' : ' hidden'}${shots.length > 1 ? ' data-swap="4200"' : ''} style="--accent:${esc(r.accent)}">
-      <div class="show__plate${cover ? '' : ' show__plate--none'}">
+      <div class="show__plate${cover ? '' : ' show__plate--none'}"${(p && p.coverPos) ? ` style="--pos:${esc(p.coverPos)}"` : ''}>
         ${cover
           ? shots.map((src, k) => `<img src="${u(src)}" alt="${k ? '' : esc(title)}"${k ? ' aria-hidden="true"' : ''} loading="${i === 0 && !k ? 'eager' : 'lazy'}" decoding="async" class="shot${k ? '' : ' shot--on'}${fit}">`).join('')
           : `<span class="show__none">${esc(title)}</span>`}
