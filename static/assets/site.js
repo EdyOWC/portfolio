@@ -128,14 +128,32 @@
   var kits = Array.prototype.slice.call(document.querySelectorAll('.kit'));
   var shows = Array.prototype.slice.call(document.querySelectorAll('.show'));
   if (kits.length && shows.length) {
-    /* fetch every picture up front so the fade is a fade, not a load */
+    /* fetch every still up front so the fade is a fade, not a load */
     shows.forEach(function (s) {
-      var img = s.querySelector('img');
-      if (!img) return;
-      if (img.complete) img.classList.add('in');
-      else img.addEventListener('load', function () { img.classList.add('in'); });
+      Array.prototype.forEach.call(s.querySelectorAll('.shot'), function (img) {
+        if (img.complete) return;
+        img.addEventListener('load', function () {}, { once: true });
+      });
     });
 
+    /* a station with more than one still cycles them while it is up */
+    var cycle = 0;
+    function runShots(s) {
+      clearInterval(cycle);
+      var shots = Array.prototype.slice.call(s.querySelectorAll('.shot'));
+      if (shots.length < 2) return;
+      var every = +s.dataset.swap || 4200;
+      var k = 0;
+      shots.forEach(function (img, j) { img.classList.toggle('shot--on', j === 0); });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cycle = setInterval(function () {
+        shots[k].classList.remove('shot--on');
+        k = (k + 1) % shots.length;
+        shots[k].classList.add('shot--on');
+      }, every);
+    }
+
+    /* light the piece of kit under the cursor and dim the rest of the pile */
     var pile = document.querySelector('.pile');
     function spot(k) {
       if (!pile) return;
@@ -163,20 +181,12 @@
 
       var s = shows[at];
       s.hidden = false;
-      var img = s.querySelector('img');
-      if (img) {
-        img.classList.remove('in');
-        /* let the browser paint the cleared state, then fade it back up */
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            if (img.complete) img.classList.add('in');
-            else img.addEventListener('load', function () { img.classList.add('in'); }, { once: true });
-          });
-        });
-      }
+      runShots(s);
       void s.offsetWidth;
       s.classList.add('swap');
     }
+
+    if (shows[0]) runShots(shows[0]);
 
     kits.forEach(function (k, i) {
       k.addEventListener('mouseenter', function () { pick(i); });

@@ -140,7 +140,8 @@
             "w": 22,
             "h": 17
           },
-          "z": 4
+          "z": 4,
+          "cover": "assets/img/gwk-cover.jpg"
         },
         {
           "tool": "vr",
@@ -424,7 +425,7 @@
         "Speculative"
       ],
       "description": "A trans-platform experience: the global population moves to one city, reducing the footprint of mankind to a limited, ultra-comfortable space.",
-      "cover": "assets/img/owc-cover.png",
+      "cover": "assets/img/owc-cover.jpg",
       "blocks": [
         {
           "type": "credits",
@@ -447,7 +448,8 @@
       "text": "one-world-city",
       "theme": "teal",
       "opener": false,
-      "coverFit": "contain"
+      "coverFit": "contain",
+      "coverBg": "#0d4f63"
     },
     {
       "slug": "exodus",
@@ -460,7 +462,7 @@
         "AI NPCs"
       ],
       "description": "An open-world PC game that lets us talk with the Israelites before crossing the Red Sea. Our mission is to find Moses’ staff by exposing the undocumented stories of the subaltern people. Made with Unity.",
-      "cover": "assets/img/exodus-cover.jpg",
+      "cover": "assets/img/exodus-water.jpg",
       "blocks": [
         {
           "type": "credits",
@@ -492,7 +494,12 @@
           "body": "Two things on this page still need you. Five images are referenced (exodus-01 to exodus-05); Adobe's CDN is unreachable from the build, so they need uploading. And all three videos above are hosted on Adobe's servers — re-upload them to YouTube and switch the blocks to @youtube before you cancel."
         }
       ],
-      "text": "exodus"
+      "text": "exodus",
+      "coverFit": "cover",
+      "shots": [
+        "assets/img/exodus-water.jpg",
+        "assets/img/exodus-npc.jpg"
+      ]
     },
     {
       "slug": "mvp",
@@ -522,7 +529,8 @@
           "type": "text",
           "body": "For more about this project and what came out of it, see [Moving to the Digital Age](/moving-to-the-digital-age-ba-mfa) and [1022 Films](/1022-films)."
         }
-      ]
+      ],
+      "coverFit": "cover"
     },
     {
       "slug": "rokus-basilisk",
