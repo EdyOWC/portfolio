@@ -40,4 +40,18 @@ for (const [path, contents] of Object.entries(files)) {
   writeFileSync(full, contents, 'utf8');
 }
 
-console.log(`built ${Object.keys(files).length} files -> ${dist}`);
+/* Works that ship as their own finished page: drop the file in at the page's
+   URL, and take the staging copy back out so it is only served once. */
+let raw = 0;
+for (const p of data.pages) {
+  if (!p.rawPage) continue;
+  const src = join(root, 'static', p.rawPage);
+  if (!existsSync(src)) { console.warn(`! missing rawPage: ${p.rawPage}`); continue; }
+  const full = join(dist, p.slug, 'index.html');
+  mkdirSync(dirname(full), { recursive: true });
+  cpSync(src, full);
+  raw++;
+}
+if (existsSync(join(dist, 'raw'))) rmSync(join(dist, 'raw'), { recursive: true });
+
+console.log(`built ${Object.keys(files).length + raw} files -> ${dist}`);

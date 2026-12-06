@@ -670,6 +670,10 @@ export function buildAll(data) {
       : renderSection(data, section);
   }
   for (const page of data.pages) {
+    /* Some works already exist as a finished page of their own. Those are
+       served verbatim from static/raw/ rather than poured into the article
+       template — the page is the work, not a write-up about it. */
+    if (page.rawPage) continue;
     out[`${page.slug}/index.html`] = renderPage(data, page);
   }
 

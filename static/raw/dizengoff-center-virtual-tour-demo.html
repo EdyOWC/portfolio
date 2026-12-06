@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דוגמה · סיור וירטואלי 360° | דיזנגוף סנטר</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { heebo: ['Heebo', 'system-ui', 'sans-serif'] },
+        colors: {
+          navy:   '#001b2e',   /* logo bubble */
+          navy2:  '#062a42',
+          pink:   '#ec1c8a',   /* logo dot / brand magenta */
+          pinkdk: '#c70f73',
+          blush:  '#ffe3f1',
+          cream:  '#fff5fa',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background-color: #fff5fa; }
+
+  .aspect-16x9 { position: relative; width: 100%; padding-top: 56.25%; }
+  .aspect-16x9 > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #ec1c8a; outline-offset: 3px; border-radius: 12px; }
+
+  .pill { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+  .pill:hover { transform: translateY(-2px); }
+
+  @keyframes pop { 0% { opacity:0; transform: translateY(18px);} 100% { opacity:1; transform: translateY(0);} }
+  .pop { opacity: 0; animation: pop .7s cubic-bezier(.2,.8,.3,1) forwards; }
+  @media (prefers-reduced-motion: reduce){ .pop { animation: none; opacity: 1; } }
+
+  @keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(7px);} }
+  .bob { animation: bob 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ .bob { animation: none; } }
+
+  .frame { transition: transform .3s ease, box-shadow .3s ease; }
+  .frame:hover { transform: translateY(-4px); box-shadow: 0 22px 50px -18px rgba(0,27,46,.55); }
+
+  /* "דוגמה" sample marker — fixed corner ribbon */
+  .sample-ribbon {
+    position: fixed; top: 22px; left: -52px; z-index: 60;
+    transform: rotate(-45deg);
+    background: #ec1c8a; color: #fff;
+    font-weight: 900; font-size: 14px; letter-spacing: 2px;
+    padding: 7px 60px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce){ .sample-ribbon { } }
+
+  /* logo speech-bubble tail: pink dot sits below the bubble */
+  .logo-bubble { position: relative; }
+  .logo-bubble::after {
+    content:""; position:absolute; right:20px; bottom:-13px;
+    width:9px; height:9px; border-radius:9999px; background:#ec1c8a;
+  }
+</style>
+</head>
+<body class="bg-cream text-navy font-heebo antialiased selection:bg-pink selection:text-white">
+
+  <!-- sample marker -->
+  <div class="sample-ribbon">דוגמה</div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-blush">
+    <nav class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <!-- logo: navy speech bubble, white text, pink dot tail below -->
+      <a href="#top" class="logo-bubble inline-flex items-center bg-navy text-white font-black text-base px-5 py-2 rounded-2xl">
+        דיזנגוף סנטר
+      </a>
+      <ul class="flex items-center gap-2 text-sm font-bold">
+        <li><a href="#tour"    class="pill inline-block px-4 py-1.5 rounded-full bg-pink text-white">הסיור</a></li>
+        <li><a href="#how"     class="pill inline-block px-4 py-1.5 rounded-full text-navy hover:text-pink">איך זה עובד</a></li>
+        <li><a href="#contact" class="pill inline-block px-4 py-1.5 rounded-full text-navy hover:text-pink">צרו קשר</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-navy text-white">
+      <div class="absolute inset-0 opacity-[0.08]"
+           style="background-image: radial-gradient(#ec1c8a 2px, transparent 2px); background-size: 30px 30px;"></div>
+
+      <div class="relative max-w-5xl mx-auto px-5 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+        <p class="pop inline-block font-bold text-sm bg-pink text-white px-4 py-1.5 rounded-full mb-6" style="animation-delay:.05s">
+          סיור וירטואלי 360° · דוגמה
+        </p>
+        <h1 class="pop font-black text-5xl sm:text-7xl leading-[1.05]" style="animation-delay:.15s">
+          באים בטוב,<br><span class="text-pink">בכל מקום</span>
+        </h1>
+        <p class="pop mt-6 max-w-xl mx-auto text-lg text-white/75 font-medium" style="animation-delay:.3s">
+          נכנסים לדיזנגוף סנטר מכל מקום בעולם. גוררים, מסתכלים סביב, ומטיילים
+          בלב הפועם של תל אביב בחוויית 360° מלאה.
+        </p>
+        <a href="#tour"
+           class="pop pill inline-flex items-center gap-2 mt-8 bg-pink text-white font-black text-lg px-8 py-3 rounded-full hover:bg-pinkdk"
+           style="animation-delay:.45s">
+          להתחלת הסיור
+          <span>←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TOUR -->
+    <section id="tour" class="bg-cream scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 py-16 sm:py-20">
+        <h2 class="font-black text-3xl sm:text-5xl text-center mb-3">הסיור הווירטואלי</h2>
+        <p class="text-center text-navy/60 font-medium mb-10">
+          גוררים כדי להסתכל מסביב, או נכנסים למסך מלא לחוויה מלאה
+        </p>
+
+        <div class="frame rounded-2xl bg-navy overflow-hidden shadow-[0_16px_40px_-18px_rgba(0,27,46,.5)]">
+          <div class="aspect-16x9">
+            <iframe
+              src="https://dzc-tour.odedstr95.workers.dev/"
+              title="סיור וירטואלי - דיזנגוף סנטר"
+              frameborder="0"
+              allowfullscreen
+              allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              scrolling="no"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="bg-pink text-white scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 py-16 sm:py-20">
+        <h2 class="font-black text-3xl sm:text-5xl mb-8">איך זה עובד?</h2>
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="bg-white text-navy rounded-2xl p-6">
+            <div class="text-4xl mb-3">🖱️</div>
+            <h3 class="font-black text-xl mb-1">גוררים ומסתכלים</h3>
+            <p class="text-navy/70 font-medium text-sm">לוחצים וגוררים בתוך החלון כדי להסתכל לכל כיוון.</p>
+          </div>
+          <div class="bg-white text-navy rounded-2xl p-6">
+            <div class="text-4xl mb-3">⛶</div>
+            <h3 class="font-black text-xl mb-1">מסך מלא</h3>
+            <p class="text-navy/70 font-medium text-sm">לוחצים על אייקון ההגדלה לתצוגה גדולה וסוחפת יותר.</p>
+          </div>
+          <div class="bg-white text-navy rounded-2xl p-6">
+            <div class="text-4xl mb-3">🥽</div>
+            <h3 class="font-black text-xl mb-1">תומך VR</h3>
+            <p class="text-navy/70 font-medium text-sm">חובשים משקפי VR ומטיילים בסנטר כאילו אתם ממש שם.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-blush scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 py-16 sm:py-20 text-center">
+        <h2 class="font-black text-3xl sm:text-5xl mb-4">רוצים סיור משלכם?</h2>
+        <p class="max-w-lg mx-auto text-lg text-navy/70 font-medium mb-8">
+          סיור וירטואלי 360° לכל חלל. בואו נדבר.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:Odedstr95@gmail.com"
+             class="pill inline-flex items-center gap-2 bg-navy text-white font-black text-lg px-8 py-3 rounded-full hover:bg-navy2">
+            Odedstr95@gmail.com
+          </a>
+          <a href="tel:0546359779"
+             class="pill inline-flex items-center gap-2 bg-pink text-white font-black text-lg px-8 py-3 rounded-full hover:bg-pinkdk">
+            054-635-9779
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-white/80">
+    <div class="max-w-5xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm font-medium text-center sm:text-right">
+      <p>© <span id="year"></span> עודד י. שטראוס מדיה</p>
+      <p>סיור וירטואלי · באים בטוב</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
