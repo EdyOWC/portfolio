@@ -5,16 +5,18 @@
    ========================================================= */
 
 :root {
-  --paper:    #FAF8F4;
-  --paper-2:  #F0EDE6;
-  --paper-3:  #E4E0D6;
-  --rule:     #D4CFC3;
-  --rule-2:   #B4AEA0;
-  --ink:      #121316;
-  --ink-2:    #474C53;
-  --ink-3:    #757A81;
-  --stage:    #111214;
-  --mark:     #8C2230;
+  /* Dark by default. The work is lit; the page it sits on is not. */
+  --paper:    #0E0F13;
+  --paper-2:  #16181E;
+  --paper-3:  #1E212A;
+  --rule:     #2A2E39;
+  --rule-2:   #3C4250;
+  --ink:      #F2EFE9;
+  --ink-2:    #A8AEBA;
+  --ink-3:    #767E8C;
+  --stage:    #090A0D;
+  --mark:     #FF3D6E;
+  --wash:     #15171D;
 
   --measure: 62ch;
 
@@ -685,29 +687,56 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 }
 
 /* =========================================================
-   Paint — hurled from one edge and sprayed the whole width
-   of the page, once from the left, once from the right.
-   Fixed in the page, so it scrolls with everything else.
+   Paint — hurled from one edge, sprayed the whole width,
+   and thrown with some weight behind it. Lit body, colour
+   bleeding into the page around it, wet sheen on top.
    ========================================================= */
 
 #main { position: relative; }
 .splat {
-  position: absolute; inset: 0; z-index: -1;
+  position: absolute; inset: 0; z-index: -2;
   pointer-events: none; overflow: hidden;
 }
 .splat__p {
   position: absolute; left: 0; right: 0; display: block;
-  opacity: 0;
-  transform: translateX(calc(var(--side, -1) * 42vw)) scaleX(var(--flip, 1));
-  transition: opacity .55s ease, transform 1.05s cubic-bezier(.14,.86,.24,1);
+  opacity: 0; will-change: transform, opacity;
 }
 .splat__p svg { display: block; width: 100%; height: auto; }
-.splat__p.in {
-  opacity: var(--a, .7);
-  transform: translateX(0) scaleX(var(--flip, 1));
+.splat__p[data-flip="1"] svg { transform: scaleX(-1); }
+
+/* it is thrown in, falls, lands heavily and settles */
+@keyframes hurl {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--side, -1) * 48vw), -16vh) rotate(calc(var(--side, -1) * -5deg)) scale(.84);
+    animation-timing-function: cubic-bezier(.42, 0, .74, .42);   /* gathering speed */
+  }
+  26% { opacity: var(--a, .85); }
+  64% {
+    transform: translate(calc(var(--side, -1) * 2.5vw), 2.8vh) rotate(calc(var(--side, -1) * 1.1deg)) scale(1.035);
+    animation-timing-function: cubic-bezier(.2, .7, .3, 1);      /* the landing */
+  }
+  80% { transform: translate(0, -1vh) rotate(0deg) scale(.992); }
+  91% { transform: translate(0, .3vh) scale(1.004); }
+  100% { opacity: var(--a, .85); transform: translate(0, 0) rotate(0deg) scale(1); }
 }
+.splat__p.in { animation: hurl 2.5s forwards; }
+
+/* the layer that keeps the paint off the words */
+.scrim {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 0%, color-mix(in oklab, var(--paper) 52%, transparent) 16%,
+    color-mix(in oklab, var(--paper) 58%, transparent) 50%,
+    color-mix(in oklab, var(--paper) 52%, transparent) 84%, transparent 100%);
+  backdrop-filter: blur(15px) saturate(1.25);
+  -webkit-backdrop-filter: blur(15px) saturate(1.25);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .splat__p { transition: none; }
+  .splat__p.in { animation: none; opacity: calc(var(--a, .85) * .8); }
 }
 
 /* the opening is a band, not a screen: the bench has to be visible at once */
@@ -899,3 +928,13 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 @media (max-width: 980px) { .pile { height: auto; } .pile__frame { position: static; } }
 /* the chip sizes to its words, not to the target box behind it */
 .kit__tag { width: max-content; max-width: 14rem; white-space: nowrap; }
+
+/* --- dark page housekeeping --- */
+input, textarea, select {
+  background: var(--paper-2); color: var(--ink); border-color: var(--rule);
+}
+input::placeholder, textarea::placeholder { color: var(--ink-3); }
+::selection { background: var(--mark); color: #fff; }
+html { color-scheme: dark; }
+img { background: var(--paper-2); }
+.todo { background: color-mix(in oklab, var(--mark) 14%, var(--paper-2)); }

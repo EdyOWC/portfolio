@@ -679,6 +679,7 @@ export function renderHome(data) {
     mast(data, '/'),
     `<main id="main">
   <div class="splat" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
   <div class="wrap">
     <section class="hello hello--split">
       <h1>${esc(h.headline)} <span class="hello__role">${esc(h.statement)}</span></h1>

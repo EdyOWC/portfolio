@@ -211,12 +211,14 @@
     /* Drawn thrown-from-the-left; a right-hand throw is the same mark
        mirrored. The body lands near the edge it came from and the spray
        carries all the way across. */
-    function ink(r) {
-      var W = 1200, H = 300 + Math.round(r() * 170), cx = 150, cy = H / 2, i, a;
+    function ink(r, id, hue) {
+      var W = 1200, H = 320 + Math.round(r() * 180), cx = 160, cy = H / 2, i, a;
+
+      /* the body: torn, never round */
       var n = 15, p = [];
       for (i = 0; i < n; i++) {
         a = i / n * Math.PI * 2;
-        p.push([a, 42 + Math.pow(r(), 1.7) * 78 + (i % 2 ? 16 : 0)]);
+        p.push([a, 46 + Math.pow(r(), 1.7) * 86 + (i % 2 ? 18 : 0)]);
       }
       var d = '';
       for (i = 0; i <= n; i++) {
@@ -230,31 +232,60 @@
       d += 'Z';
 
       var bits = '';
-      /* streaks running the full width */
-      for (i = 0; i < 7; i++) {
-        var x1 = 170 + r() * 120;
-        /* two of them run right across, the rest stay near the throw */
+      for (i = 0; i < 7; i++) {                       /* streaks */
+        var x1 = 180 + r() * 120;
         var far = i < 2 ? (W - x1 - 120) : (W * 0.34);
         var x2 = x1 + 200 + r() * far;
-        var y = cy + (r() - 0.5) * H * 0.62;
-        var th = (2 + Math.pow(r(), 1.6) * 11) * (i < 2 ? 0.4 : 1);
-        bits += '<path d="M' + x1.toFixed(0) + ' ' + (y - th).toFixed(1) +
-                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (y - th * 2.4).toFixed(1) +
-                ' ' + x2.toFixed(0) + ' ' + (y + (r() - .5) * 26).toFixed(1) +
-                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (y + th * 0.7).toFixed(1) +
-                ' ' + x1.toFixed(0) + ' ' + (y + th).toFixed(1) + 'Z"/>';
+        var sy = cy + (r() - 0.5) * H * 0.6;
+        var th = (2 + Math.pow(r(), 1.6) * 12) * (i < 2 ? 0.42 : 1);
+        bits += '<path d="M' + x1.toFixed(0) + ' ' + (sy - th).toFixed(1) +
+                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy - th * 2.4).toFixed(1) +
+                ' ' + x2.toFixed(0) + ' ' + (sy + (r() - .5) * 26).toFixed(1) +
+                ' Q' + ((x1 + x2) / 2).toFixed(0) + ' ' + (sy + th * 0.7).toFixed(1) +
+                ' ' + x1.toFixed(0) + ' ' + (sy + th).toFixed(1) + 'Z"/>';
       }
-      /* spray: thrown further the smaller it is, right out to the far edge */
-      for (i = 0; i < 46; i++) {
-        var t = Math.pow(r(), 0.72);                 /* how far it flew */
-        var x = 190 + t * (W - 200);
-        var yy = cy + (r() - 0.5) * (H * 0.42 + t * H * 0.62);
+      var drops = '';
+      for (i = 0; i < 46; i++) {                      /* spray */
+        var t = Math.pow(r(), 0.72);
+        var dx = 200 + t * (W - 210);
+        var dy = cy + (r() - 0.5) * (H * 0.42 + t * H * 0.6);
         var rr = Math.max(0.8, (13 - t * 11.6) * (0.3 + r()));
-        bits += '<ellipse cx="' + x.toFixed(0) + '" cy="' + yy.toFixed(0) +
-                '" rx="' + (rr * (1.1 + r() * 1.1)).toFixed(1) + '" ry="' + rr.toFixed(1) + '"/>';
+        drops += '<ellipse cx="' + dx.toFixed(0) + '" cy="' + dy.toFixed(0) +
+                 '" rx="' + (rr * (1.1 + r() * 1.1)).toFixed(1) + '" ry="' + rr.toFixed(1) + '"/>';
       }
+
+      /* wet highlights: where the light catches the surface of the paint */
+      var shine = '';
+      for (i = 0; i < 5; i++) {
+        var hx = cx - 42 + r() * 90, hy = cy - 56 + r() * 70;
+        shine += '<ellipse cx="' + hx.toFixed(0) + '" cy="' + hy.toFixed(0) +
+                 '" rx="' + (10 + r() * 34).toFixed(0) + '" ry="' + (4 + r() * 12).toFixed(0) +
+                 '" transform="rotate(' + (-34 + r() * 38).toFixed(0) + ' ' + hx.toFixed(0) + ' ' + hy.toFixed(0) + ')"/>';
+      }
+
+      var mark = '<path d="' + d + '"/>' + bits + drops;
+
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' +
-             '<g fill="currentColor"><path d="' + d + '"/>' + bits + '</g></svg>';
+        '<defs>' +
+          '<radialGradient id="g' + id + '" cx="26%" cy="30%" r="86%">' +
+            '<stop offset="0%" stop-color="' + hue + '" stop-opacity="1"/>' +
+            '<stop offset="46%" stop-color="' + hue + '" stop-opacity=".94"/>' +
+            '<stop offset="100%" stop-color="#000" stop-opacity=".55"/>' +
+          '</radialGradient>' +
+          '<filter id="b' + id + '" x="-30%" y="-60%" width="160%" height="220%">' +
+            '<feGaussianBlur stdDeviation="26"/></filter>' +
+          '<filter id="s' + id + '" x="-20%" y="-40%" width="140%" height="180%">' +
+            '<feGaussianBlur stdDeviation="7"/></filter>' +
+          '<filter id="e' + id + '" x="-10%" y="-20%" width="120%" height="140%">' +
+            '<feGaussianBlur stdDeviation="1.1"/></filter>' +
+        '</defs>' +
+        /* 1 — the colour bleeding into the page around the mark */
+        '<g fill="' + hue + '" opacity=".42" filter="url(#b' + id + ')">' + mark + '</g>' +
+        /* 2 — the paint itself, lit from the upper left and darker at its rim */
+        '<g fill="url(#g' + id + ')" filter="url(#e' + id + ')">' + mark + '</g>' +
+        /* 3 — the wet sheen on its surface */
+        '<g fill="#fff" opacity=".2" filter="url(#s' + id + ')">' + shine + '</g>' +
+        '</svg>';
     }
 
     /* a small deterministic generator, so the page looks the same each visit */
@@ -278,12 +309,11 @@
         var side = i % 2 ? 1 : -1;               /* once from the left, once from the right */
         var leaf = document.createElement('span');
         leaf.className = 'splat__p';
-        leaf.style.color = INKS[i % INKS.length];
-        leaf.style.setProperty('--a', (0.62 + r() * 0.26).toFixed(2));
+        leaf.style.setProperty('--a', (0.80 + r() * 0.2).toFixed(2));
         leaf.style.setProperty('--side', side);
-        leaf.style.setProperty('--flip', side > 0 ? -1 : 1);
+        if (side > 0) leaf.dataset.flip = '1';
         leaf.style.top = Math.round(from + i * step + r() * step * 0.45) + 'px';
-        leaf.innerHTML = ink(r);
+        leaf.innerHTML = ink(r, i, INKS[i % INKS.length]);
         splat.appendChild(leaf);
         made.push(leaf);
       }
