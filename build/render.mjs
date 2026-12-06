@@ -678,7 +678,7 @@ export function renderHome(data) {
     head(data, { title: `${s.name} — ${s.tagline}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
     `<main id="main">
-  <div class="splat" aria-hidden="true"></div>
+  <div class="splat" aria-hidden="true" data-src="${u('assets/video/')}"></div>
   <div class="scrim" aria-hidden="true"></div>
   <div class="wrap">
     <section class="hello hello--split">
