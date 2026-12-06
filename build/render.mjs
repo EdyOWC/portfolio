@@ -498,6 +498,160 @@ export function renderSection(data, section) {
 /* Each station is one link. The mechanism is inline SVG so it can be
    animated with a class, and every part that moves is driven by a CSS
    transition — the page stays still for anyone who asks it to. */
+/* ---------------------------------------------------------------
+   The bench. Eight pieces of kit, each one standing for the work it
+   made. Drawn as one set: same weight of line, same flat fills, the
+   work's own colour carried by the piece that made it.
+   --------------------------------------------------------------- */
+const TOOL = {
+  cam360: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="t-fill" x="41" y="12" width="38" height="78" rx="9"/>
+    <rect class="t-line" x="41" y="12" width="38" height="78" rx="9"/>
+    <circle class="t-glass" cx="60" cy="36" r="15"/>
+    <circle class="t-line" cx="60" cy="36" r="15"/>
+    <circle class="t-spec" cx="54" cy="30" r="4.5"/>
+    <rect class="t-led" x="52" y="76" width="16" height="4" rx="2"/>
+    <path class="t-line" d="M60 90 v10 M60 100 l-16 12 M60 100 l16 12 M60 100 v12"/>
+    <path class="t-line" d="M38 114 h12 M70 114 h12 M54 112 h12"/>
+  </svg>`,
+
+  eyetrack: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="t-fill" x="12" y="18" width="96" height="58" rx="5"/>
+    <rect class="t-line" x="12" y="18" width="96" height="58" rx="5"/>
+    <path class="t-screen" d="M19 25 h82 v44 h-82 z"/>
+    <path class="t-line" d="M38 47 q22 -17 44 0 q-22 17 -44 0 Z"/>
+    <circle class="t-spec" cx="60" cy="47" r="7"/>
+    <circle class="t-line" cx="60" cy="47" r="7"/>
+    <path class="t-line" d="M54 76 h12 v8 h-12 z"/>
+    <rect class="t-fill" x="26" y="88" width="68" height="13" rx="6.5"/>
+    <rect class="t-line" x="26" y="88" width="68" height="13" rx="6.5"/>
+    <circle class="t-glass" cx="42" cy="94.5" r="3.6"/>
+    <circle class="t-glass" cx="78" cy="94.5" r="3.6"/>
+    <path class="t-line" d="M34 108 h52"/>
+  </svg>`,
+
+  camera: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="t-fill" d="M12 44 h18 l7 -11 h30 l7 11 h34 q6 0 6 6 v40 q0 6 -6 6 H18 q-6 0 -6 -6 V50 q0 -6 6 -6 Z"/>
+    <path class="t-line" d="M12 44 h18 l7 -11 h30 l7 11 h34 q6 0 6 6 v40 q0 6 -6 6 H18 q-6 0 -6 -6 V50 q0 -6 6 -6 Z"/>
+    <circle class="t-glass" cx="62" cy="70" r="20"/>
+    <circle class="t-line" cx="62" cy="70" r="20"/>
+    <circle class="t-line" cx="62" cy="70" r="10"/>
+    <circle class="t-spec" cx="55" cy="63" r="4"/>
+    <rect class="t-led" x="90" y="50" width="12" height="6" rx="3"/>
+    <rect class="t-line" x="22" y="52" width="14" height="7" rx="3"/>
+  </svg>`,
+
+  mouse: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <g class="t-grid">
+      ${[0,1,2,3].map(r => [0,1,2,3,4].map(c =>
+        `<rect x="${10 + c * 20}" y="${12 + r * 22}" width="15" height="17" rx="2"/>`).join('')).join('')}
+    </g>
+    <path class="t-fill" d="M60 40 q19 0 19 24 v16 q0 20 -19 20 t-19 -20 V64 q0 -24 19 -24 Z"/>
+    <path class="t-line" d="M60 40 q19 0 19 24 v16 q0 20 -19 20 t-19 -20 V64 q0 -24 19 -24 Z"/>
+    <path class="t-line" d="M60 40 v22 M41 62 h38"/>
+    <rect class="t-led" x="57" y="46" width="6" height="11" rx="3"/>
+  </svg>`,
+
+  vr: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="t-fill" d="M16 38 h88 q10 0 10 11 v20 q0 11 -10 11 H78 q-6 0 -8 -5 l-4 -7 q-3 -5 -6 0 l-4 7 q-2 5 -8 5 H16 q-10 0 -10 -11 V49 q0 -11 10 -11 Z"/>
+    <path class="t-line" d="M16 38 h88 q10 0 10 11 v20 q0 11 -10 11 H78 q-6 0 -8 -5 l-4 -7 q-3 -5 -6 0 l-4 7 q-2 5 -8 5 H16 q-10 0 -10 -11 V49 q0 -11 10 -11 Z"/>
+    <ellipse class="t-glass" cx="33" cy="56" rx="13" ry="9"/>
+    <ellipse class="t-glass" cx="87" cy="56" rx="13" ry="9"/>
+    <path class="t-line" d="M10 44 q-6 -14 14 -16 h72 q20 2 14 16"/>
+    <path class="t-line" d="M14 72 q-4 14 10 18 M106 72 q4 14 -10 18"/>
+  </svg>`,
+
+  tablet: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="t-fill" x="16" y="12" width="68" height="96" rx="7"/>
+    <rect class="t-line" x="16" y="12" width="68" height="96" rx="7"/>
+    <rect class="t-screen" x="23" y="21" width="54" height="78" rx="2"/>
+    <path class="t-line" d="M32 78 q10 -30 18 -18 t18 -26"/>
+    <path class="t-fill" d="M96 18 l10 7 l-38 60 l-11 6 l2 -13 Z"/>
+    <path class="t-line" d="M96 18 l10 7 l-38 60 l-11 6 l2 -13 Z M59 78 l11 7"/>
+  </svg>`,
+
+  monitor: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="t-fill" x="8" y="16" width="104" height="66" rx="5"/>
+    <rect class="t-line" x="8" y="16" width="104" height="66" rx="5"/>
+    <rect class="t-screen" x="15" y="23" width="90" height="52" rx="2"/>
+    <g class="t-strip">
+      ${[0,1,2,3,4,5].map(i => `<rect x="${19 + i * 15}" y="40" width="11" height="18" rx="1.5"/>`).join('')}
+    </g>
+    <path class="t-line" d="M52 82 h16 l3 13 h-22 z"/>
+    <path class="t-line" d="M38 95 h44"/>
+  </svg>`,
+
+  gamepad: `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="t-fill" d="M38 38 h44 q22 0 27 22 l6 26 q3 14 -10 16 q-11 2 -18 -8 l-8 -12 H41 l-8 12 q-7 10 -18 8 q-13 -2 -10 -16 l6 -26 q5 -22 27 -22 Z"/>
+    <path class="t-line" d="M38 38 h44 q22 0 27 22 l6 26 q3 14 -10 16 q-11 2 -18 -8 l-8 -12 H41 l-8 12 q-7 10 -18 8 q-13 -2 -10 -16 l6 -26 q5 -22 27 -22 Z"/>
+    <path class="t-line" d="M24 62 v16 M16 70 h16"/>
+    <circle class="t-glass" cx="92" cy="62" r="5.5"/>
+    <circle class="t-glass" cx="104" cy="74" r="5.5"/>
+    <circle class="t-glass" cx="80" cy="74" r="5.5"/>
+    <circle class="t-spec" cx="52" cy="84" r="7"/>
+    <circle class="t-line" cx="52" cy="84" r="7"/>
+  </svg>`
+};
+
+/* The bench: hover a piece of kit on the left and the work it made
+   fades up on the right. Keyboard and touch pick it up too. */
+export function renderBench(data) {
+  const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
+  const rack = (data.site.home.rack || []).filter(r => r.href || byslug[r.slug]);
+  if (!rack.length) return '';
+
+  const tools = rack.map((r, i) => {
+    const p = r.slug ? byslug[r.slug] : null;
+    const name = r.title || (p && p.title) || r.label;
+    return `<button class="kit" type="button" role="tab" id="kit-${i}"
+      aria-selected="${i === 0}" aria-controls="show-${i}" tabindex="${i === 0 ? 0 : -1}"
+      data-i="${i}" style="--accent:${esc(r.accent)}">
+      <span class="kit__art">${TOOL[r.tool] || ''}</span>
+      <span class="kit__name">${esc(r.label)}</span>
+      <span class="kit__work">${esc(name)}</span>
+    </button>`;
+  }).join('\n      ');
+
+  const shows = rack.map((r, i) => {
+    const p = r.slug ? byslug[r.slug] : null;
+    const href = r.href || (p ? u(p.slug) : '#');
+    const outside = !!r.href || (p && p.newTab);
+    const title = r.title || (p && p.title) || r.label;
+    const year = r.year || (p && p.year) || '';
+    const tags = r.tags || (p && p.tags) || [];
+    const text = r.blurb || (p && p.description) || '';
+    const cover = p && p.hasCover ? p.cover : null;
+    return `<article class="show" id="show-${i}" role="tabpanel" aria-labelledby="kit-${i}"
+      data-i="${i}"${i === 0 ? '' : ' hidden'} style="--accent:${esc(r.accent)}">
+      <div class="show__plate${cover ? '' : ' show__plate--none'}">
+        ${cover
+          ? `<img src="${u(cover)}" alt="${esc(title)}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async"${
+              p && p.coverFit === 'contain' ? ' class="fit"' : ''}>`
+          : `<span class="show__none">${esc(title)}</span>`}
+      </div>
+      <div class="show__say">
+        <p class="show__kit">${esc(r.label)}</p>
+        <h2>${esc(title)}</h2>
+        ${year || tags.length ? `<p class="show__meta">${esc(year)}${year && tags.length ? ' · ' : ''}${tags.slice(0, 3).map(esc).join(' · ')}</p>` : ''}
+        <p class="show__line">${inline(text)}</p>
+        ${r.caption ? `<p class="show__cap">${inline(r.caption)}</p>` : ''}
+        <a class="show__go" href="${href}"${outside ? ' target="_blank" rel="noopener"' : ''}>Open ${esc(title)}${outside ? ' ↗' : ''}</a>
+      </div>
+    </article>`;
+  }).join('\n    ');
+
+  return `<section class="bench" id="bench">
+  <div class="bench__in">
+    <div class="rack" role="tablist" aria-label="Pick up a piece of kit">
+      ${tools}
+    </div>
+    <div class="stage">
+    ${shows}
+    </div>
+  </div>
+</section>`;
+}
+
 export function renderHome(data) {
   const s = data.site;
   const h = s.home;
@@ -510,12 +664,17 @@ export function renderHome(data) {
     head(data, { title: `${s.name} — ${s.tagline}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
     `<main id="main">
+  <div class="splat" aria-hidden="true"></div>
   <div class="wrap">
-    <section class="hello">
+    <section class="hello hello--split">
       <h1>${esc(h.headline)} <span class="hello__role">${esc(h.statement)}</span></h1>
       ${h.intro ? `<p class="hello__intro">${inline(h.intro)}</p>` : ''}
     </section>
+  </div>
 
+  ${renderBench(data)}
+
+  <div class="wrap">
     <section class="band band--first">
       <div class="band__head"><h2>Works</h2><a href="${u('work')}">All ${work.length}</a></div>
       <div class="grid grid--poster">${work.map(p => tile(p)).join('\n')}</div>

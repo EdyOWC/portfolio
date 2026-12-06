@@ -612,3 +612,168 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 .landing[dir="rtl"] .credits .k { text-align: left; }
 .landing[dir="rtl"] .crumb--end::before { content: "→ "; }
 .landing[dir="rtl"] .crumb--end { direction: rtl; }
+
+/* =========================================================
+   The bench — eight pieces of kit on the left, and the work
+   each one made on the right.
+   ========================================================= */
+
+.bench {
+  position: relative;
+  padding-block: clamp(1.4rem, 4vh, 2.6rem) clamp(2.4rem, 8vh, 5rem);
+}
+.bench__in {
+  max-width: 1250px; margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.6rem);
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem); align-items: start;
+}
+
+.rack {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: clamp(.5rem, 1.2vw, .9rem);
+}
+.kit {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: .35rem; padding: .7rem .4rem .6rem; cursor: pointer;
+  background: #fff; border: 2px solid var(--rule);
+  border-radius: 14px; font: inherit; color: var(--ink);
+  transition: border-color .22s, transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s, background .22s;
+}
+.kit::before {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 4px;
+  background: var(--accent); border-radius: 0 0 11px 11px;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.kit:hover, .kit:focus-visible { outline: none; transform: translateY(-4px); border-color: var(--accent); }
+.kit[aria-selected="true"] {
+  border-color: var(--accent); background: color-mix(in oklab, var(--accent) 7%, #fff);
+  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+.kit[aria-selected="true"]::before { transform: scaleX(1); }
+
+.kit__art { display: block; width: 100%; }
+.kit__art svg { display: block; width: 100%; height: auto; }
+.kit .t-fill   { fill: color-mix(in oklab, var(--accent) 20%, #fff); }
+.kit .t-line   { fill: none; stroke: var(--ink); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.kit .t-glass  { fill: var(--accent); }
+.kit .t-spec   { fill: #fff; opacity: .9; }
+.kit .t-screen { fill: color-mix(in oklab, var(--accent) 12%, #fff); stroke: var(--ink); stroke-width: 3; }
+.kit .t-led    { fill: var(--accent); }
+.kit .t-grid rect  { fill: color-mix(in oklab, var(--accent) 16%, #fff); stroke: var(--accent); stroke-width: 1.6; }
+.kit .t-strip rect { fill: var(--accent); opacity: .5; }
+.kit[aria-selected="true"] .t-fill { fill: color-mix(in oklab, var(--accent) 34%, #fff); }
+.kit[aria-selected="true"] .t-strip rect { opacity: 1; }
+
+.kit__name { font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); text-align: center; line-height: 1.25; }
+.kit__work { display: none; }
+
+/* ---- the work it made ---- */
+.stage { position: relative; min-height: 1px; }
+.show { display: block; }
+.show[hidden] { display: none; }
+
+.show__plate {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+  background: color-mix(in oklab, var(--accent) 12%, var(--paper-2));
+  border: 2px solid color-mix(in oklab, var(--accent) 35%, var(--rule));
+  display: grid; place-items: center;
+}
+.show__plate img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transform: scale(1.025);
+  transition: opacity .62s ease, transform .9s cubic-bezier(.2,.8,.3,1);
+}
+.show__plate img.in { opacity: 1; transform: none; }
+.show__none {
+  font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 300; letter-spacing: -.02em;
+  color: color-mix(in oklab, var(--accent) 72%, var(--ink)); padding: 1.4rem; text-align: center;
+}
+
+.show__say { padding-top: clamp(.9rem, 2.4vh, 1.4rem); }
+.show__kit { margin: 0 0 .3rem; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.show__say h2 { margin: 0 0 .45rem; font-size: var(--step-2); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; }
+.show__meta { margin: 0 0 .7rem; font-size: var(--step--2); color: var(--ink-3); font-variant-numeric: lining-nums; }
+.show__line { margin: 0 0 .5rem; color: var(--ink-2); line-height: 1.6; max-width: 48ch; }
+.show__cap { margin: 0 0 1rem; font-size: var(--step--1); color: var(--ink-3); font-style: italic; max-width: 46ch; }
+.show__go {
+  display: inline-block; text-decoration: none; font-size: var(--step--1);
+  padding: .5rem 1.1rem; border-radius: 999px; color: #fff; background: var(--accent);
+  transition: transform .2s cubic-bezier(.2,.8,.3,1), filter .2s;
+}
+.show__go:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+/* the words fade up with the picture */
+.show.swap .show__say > * { animation: say-in .5s cubic-bezier(.2,.8,.3,1) backwards; }
+.show.swap .show__say > *:nth-child(2) { animation-delay: .04s; }
+.show.swap .show__say > *:nth-child(3) { animation-delay: .08s; }
+.show.swap .show__say > *:nth-child(4) { animation-delay: .12s; }
+.show.swap .show__say > *:nth-child(5) { animation-delay: .16s; }
+.show.swap .show__say > *:nth-child(6) { animation-delay: .2s; }
+@keyframes say-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 980px) {
+  .bench__in { grid-template-columns: 1fr; }
+  .rack { grid-template-columns: repeat(4, 1fr); order: 2; }
+  .stage { order: 1; }
+}
+@media (max-width: 560px) {
+  .rack { grid-template-columns: repeat(3, 1fr); }
+  .kit__name { font-size: .56rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show__plate img { opacity: 1 !important; transform: none !important; transition: none; }
+  .show.swap .show__say > * { animation: none; }
+}
+
+/* =========================================================
+   Paint — colour thrown across the page as you scroll
+   ========================================================= */
+
+.splat {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  contain: strict;
+}
+.splat b {
+  position: absolute; display: block; border-radius: 50%;
+  filter: blur(var(--soft, 42px));
+  opacity: var(--a, .4);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) { .splat { display: none; } }
+
+/* the opening is a band, not a screen: the bench has to be visible at once */
+.hello--split {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1rem, 4vw, 3rem); align-items: end;
+  padding-block: clamp(1.4rem, 5vh, 2.8rem) clamp(.8rem, 2.4vh, 1.4rem);
+}
+.hello--split h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); max-width: 16ch; line-height: 1.02; }
+.hello--split .hello__intro { margin: 0 0 .3rem; font-size: var(--step-0); max-width: 40ch; }
+@media (max-width: 860px) {
+  .hello--split { grid-template-columns: 1fr; align-items: start; gap: .8rem; }
+}
+.bench { padding-block: 0 clamp(2.4rem, 8vh, 5rem); }
+.show__plate { aspect-ratio: 16 / 10; }
+.kit { padding: .6rem .35rem .5rem; }
+.kit__name { white-space: nowrap; }
+/* keep the paint off the words */
+.hello--split, .bench__in { position: relative; z-index: 1; }
+
+/* the opening sits in one column, so the eye drops straight to the bench */
+.hello--split { grid-template-columns: 1fr; align-items: start; gap: .5rem; }
+.hello--split h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); max-width: 24ch; }
+.hello--split .hello__intro { max-width: 52ch; color: var(--ink-2); }
+.show__plate img.fit { object-fit: contain; padding: 4%; }
+
+/* a work whose photograph has not arrived yet still gets its colour */
+.show__plate--none {
+  background:
+    radial-gradient(120% 120% at 18% 12%, color-mix(in oklab, var(--accent) 86%, #fff) 0%, var(--accent) 58%, color-mix(in oklab, var(--accent) 72%, #000) 100%);
+  border-color: color-mix(in oklab, var(--accent) 70%, #000);
+}
+.show__plate--none .show__none {
+  color: #fff; font-weight: 300; letter-spacing: -.025em;
+  text-shadow: 0 2px 18px rgba(0,0,0,.28); line-height: 1.08;
+}

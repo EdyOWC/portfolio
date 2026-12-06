@@ -74,9 +74,75 @@
         "href": "/dizengoff-center-virtual-tour-demo",
         "poster": "assets/img/dizengoff-cover.jpg"
       },
-      "intro": "Virtual tours, VR rooms, eye-tracked films and data pieces. Most of what I make is meant to be entered rather than watched, so where a project can run in the page, it does.",
+      "intro": "Virtual tours, VR rooms, eye-tracked films, data pieces. Pick up a tool and see what it made.",
       "quote": "The Limit Does Not Exist",
-      "quoteBy": "Cady Heron"
+      "quoteBy": "Cady Heron",
+      "rack": [
+        {
+          "tool": "cam360",
+          "slug": "dizengoff-center-virtual-tour-demo",
+          "accent": "#EC1C8A",
+          "label": "360° camera",
+          "caption": "Insta360 on a tripod, 25 panoramas, one hour on site."
+        },
+        {
+          "tool": "eyetrack",
+          "slug": "rokus-basilisk",
+          "accent": "#7C3AED",
+          "label": "Eye tracker",
+          "caption": "The camera watches where you look, and the film goes there."
+        },
+        {
+          "tool": "camera",
+          "slug": "past-events",
+          "accent": "#F59E0B",
+          "label": "Stills camera",
+          "caption": "Exhibitions, festivals, competitions — the things that had an audience."
+        },
+        {
+          "tool": "mouse",
+          "href": "https://guesswhoknesset.com",
+          "accent": "#0EA5E9",
+          "label": "Mouse + board",
+          "title": "נחש מי? — הכנסת ה-26",
+          "year": "2026",
+          "tags": [
+            "Game",
+            "Civic data",
+            "Hebrew"
+          ],
+          "caption": "Guess Who, played with the 120 members of the Knesset, laid out in the seating of the plenum.",
+          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. Runs live at guesswhoknesset.com."
+        },
+        {
+          "tool": "vr",
+          "slug": "memory-room-vr",
+          "accent": "#DC2626",
+          "label": "VR headset",
+          "caption": "A room you can stand in. Every object came out of my own bedroom."
+        },
+        {
+          "tool": "tablet",
+          "slug": "one-world-city",
+          "accent": "#0D9488",
+          "label": "Tablet + pen",
+          "caption": "Drawing a city that fits the whole of mankind into one building."
+        },
+        {
+          "tool": "monitor",
+          "slug": "mvp",
+          "accent": "#F43F5E",
+          "label": "Monitor",
+          "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each."
+        },
+        {
+          "tool": "gamepad",
+          "slug": "exodus",
+          "accent": "#2563EB",
+          "label": "Controller",
+          "caption": "Played rather than watched."
+        }
+      ]
     },
     "sections_blurb": {},
     "basePath": "",
@@ -321,7 +387,8 @@
       ],
       "text": "one-world-city",
       "theme": "teal",
-      "opener": false
+      "opener": false,
+      "coverFit": "contain"
     },
     {
       "slug": "exodus",
