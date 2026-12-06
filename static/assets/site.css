@@ -685,8 +685,9 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
 }
 
 /* =========================================================
-   Paint — thrown across the page as you scroll, once from
-   the left and once from the right, behind everything.
+   Paint — hurled from one edge and sprayed the whole width
+   of the page, once from the left, once from the right.
+   Fixed in the page, so it scrolls with everything else.
    ========================================================= */
 
 #main { position: relative; }
@@ -694,21 +695,19 @@ body[data-theme="dzc"] .lead__title { max-width: 14ch; }
   position: absolute; inset: 0; z-index: -1;
   pointer-events: none; overflow: hidden;
 }
-.splat__hold { position: absolute; will-change: transform; }
 .splat__p {
-  display: block; color: var(--ink);
+  position: absolute; left: 0; right: 0; display: block;
   opacity: 0;
-  transform: translateX(calc(var(--side, -1) * 30vw)) rotate(calc(var(--rot) * 2.4)) scale(.5);
-  transition: opacity .7s ease, transform 1.15s cubic-bezier(.16,.9,.28,1);
+  transform: translateX(calc(var(--side, -1) * 42vw)) scaleX(var(--flip, 1));
+  transition: opacity .55s ease, transform 1.05s cubic-bezier(.14,.86,.24,1);
 }
 .splat__p svg { display: block; width: 100%; height: auto; }
 .splat__p.in {
-  opacity: var(--a, .34);
-  transform: translateX(0) rotate(var(--rot)) scale(1);
+  opacity: var(--a, .7);
+  transform: translateX(0) scaleX(var(--flip, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .splat__p { transition: none; }
-  .splat__p.in { opacity: calc(var(--a, .34) * .6); }
 }
 
 /* the opening is a band, not a screen: the bench has to be visible at once */
