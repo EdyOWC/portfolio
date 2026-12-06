@@ -646,7 +646,9 @@
             }
           ]
         }
-      ]
+      ],
+      "coverFit": "cover",
+      "coverPos": "50% 40%"
     },
     {
       "slug": "old-works",
@@ -727,7 +729,8 @@
           "caption": "2012. My parents owned a small packing factory for olive oil. When I was around 15 they asked me to make a short commercial. I aimed for the vibe of a fast, efficient industrial operation while keeping its roots as a family business in our garage. Naturally, not many people saw it.",
           "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
         }
-      ]
+      ],
+      "coverFit": "cover"
     },
     {
       "slug": "about-1",
