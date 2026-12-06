@@ -241,4 +241,28 @@
     fling();
   }
 
+
+  /* ---- the photograph takes exactly the height that is going spare,
+         measured rather than guessed, so nothing lands under the fold ---- */
+  var benchIn = document.querySelector('.bench__in');
+  if (benchIn) {
+    var fitting = false;
+    function fitBench() {
+      if (fitting) return;
+      fitting = true;
+      benchIn.style.removeProperty('--pile-h');
+      var top = benchIn.getBoundingClientRect().top + (window.scrollY || 0);
+      var room = Math.round(innerHeight - top - 18);
+      /* below this the two-column layout has already stacked */
+      if (innerWidth > 980) {
+        benchIn.style.setProperty('--pile-h', Math.max(360, Math.min(900, room)) + 'px');
+      }
+      fitting = false;
+    }
+    fitBench();
+    addEventListener('resize', fitBench);
+    addEventListener('load', fitBench);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBench);
+  }
+
 })();

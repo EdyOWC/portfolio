@@ -313,9 +313,9 @@ function head(data, { title, description, path, image, lang, theme }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${u('assets/site.css')}">
+<link rel="stylesheet" href="${u('assets/site.css')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.css : ''}">
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
-<script defer src="${u('assets/site.js')}"></script>
+<script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
 <body${theme ? ` data-theme="${esc(theme)}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;

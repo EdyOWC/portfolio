@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { buildAll, hydrate, setBase } from './render.mjs';
+import { createHash } from 'node:crypto';
 
 const root = resolve(process.argv[2] || '.');
 const dist = join(root, 'dist');
@@ -32,6 +33,14 @@ mkdirSync(dist, { recursive: true });
 
 // copy static assets first so generated files can overwrite where needed
 cpSync(join(root, 'static'), dist, { recursive: true });
+
+/* stamp css/js with a short hash so a changed file is never served stale */
+const stamp = (rel) => {
+  const f = join(root, 'static', rel);
+  if (!existsSync(f)) return '';
+  return createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
+};
+data.site.assetStamp = { css: stamp('assets/site.css'), js: stamp('assets/site.js') };
 
 const files = buildAll(data);
 for (const [path, contents] of Object.entries(files)) {
