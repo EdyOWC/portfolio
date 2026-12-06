@@ -325,10 +325,32 @@ function head(data, { title, description, path, image, lang, theme }) {
 
 function mast(data, current) {
   const s = data.site;
+  const bySlug = Object.fromEntries(data.sections.map(x => [x.slug, x]));
+
+  const item = (n, i) => {
+    const slug = String(n.href).replace(/^\//, '');
+    const section = bySlug[slug];
+    const pages = section ? data.pages.filter(p => p.section === section.id).sort(byYear) : [];
+    const here = current === n.href ? ' aria-current="page"' : '';
+    if (pages.length < 2) {
+      return `<a href="${u(n.href)}"${here}>${esc(n.label)}</a>`;
+    }
+    /* a menu of what is in this section, so the work is one click from
+       anywhere rather than two */
+    return `<div class="nav__has" data-menu>
+      <a href="${u(n.href)}"${here} aria-expanded="false" aria-controls="menu-${i}">${esc(n.label)}</a>
+      <div class="nav__menu" id="menu-${i}" role="group" aria-label="${esc(n.label)}">
+        ${pages.slice(0, 8).map(p => `<a href="${u(p.slug)}"${away(p)}${p.lang === 'he' ? ' dir="rtl"' : ''}>
+          <span class="nav__t">${esc(p.title)}</span><span class="nav__y">${esc(p.year || '')}</span></a>`).join('')}
+        <a class="nav__all" href="${u(n.href)}">${pages.length > 8 ? `All ${pages.length}` : 'See the section'} →</a>
+      </div>
+    </div>`;
+  };
+
   return `<header class="mast"><div class="mast__in">
   <a class="mast__name" href="${u('/')}">${esc(s.name)}</a>
   <nav class="mast__nav" aria-label="Main">
-    ${s.nav.map(n => `<a href="${u(n.href)}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('\n    ')}
+    ${s.nav.map(item).join('\n    ')}
   </nav>
 </div></header>`;
 }
@@ -699,15 +721,15 @@ export function renderHome(data) {
       <div class="grid grid--poster">${work.map(p => tile(p)).join('\n')}</div>
     </section>
 
-    <section class="band">
-      <div class="band__head"><h2>1-hour projects</h2><a href="${u('1-hour-projects')}">All ${lab.length}</a></div>
-      <p class="band__note">Very short experiments. Build it fast, ship it, write down what broke.</p>
-      <div class="grid grid--3">${lab.slice(0, 6).map(p => tile(p)).join('\n')}</div>
-    </section>
-
-    <section class="band">
-      <div class="band__head"><h2>Media Diaries</h2><a href="${u('media-diaries')}">All ${allDiaries.length}</a></div>
-      ${listing(data, diarySection, allDiaries.slice(0, 6))}
+    <section class="ways">
+      ${[['lab', lab.length], ['diaries', allDiaries.length]].map(([id, n]) => {
+        const sec = data.sections.find(x => x.id === id);
+        return `<a class="way" href="${u(sec.slug)}">
+          <h2>${esc(sec.title)}</h2>
+          <p>${inline(sec.intro)}</p>
+          <span class="way__go">All ${n} ${esc(sec.title.toLowerCase())} →</span>
+        </a>`;
+      }).join('')}
     </section>
 
     ${h.quote ? `<figure class="sendoff">

@@ -363,4 +363,42 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBench);
   }
 
+
+  /* ---- nav menus: keyboard and touch get the same menu as the pointer ---- */
+  var menus = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
+  menus.forEach(function (m) {
+    var top = m.querySelector(':scope > a');
+    var list = m.querySelector('.nav__menu');
+    if (!top || !list) return;
+
+    function open(on) {
+      m.classList.toggle('open', on);
+      top.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    m.addEventListener('mouseenter', function () { open(true); });
+    m.addEventListener('mouseleave', function () { open(false); });
+    m.addEventListener('focusin', function () { open(true); });
+    m.addEventListener('focusout', function (e) {
+      if (!m.contains(e.relatedTarget)) open(false);
+    });
+    /* on a touch screen the first tap opens the menu, the second follows */
+    top.addEventListener('click', function (e) {
+      if (!matchMedia('(hover: none)').matches) return;
+      if (!m.classList.contains('open')) { e.preventDefault(); open(true); }
+    });
+    m.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { open(false); top.focus(); }
+      if (e.key === 'ArrowDown' && document.activeElement === top) {
+        e.preventDefault(); open(true);
+        var first = list.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    menus.forEach(function (m) {
+      if (!m.contains(e.target)) { m.classList.remove('open'); }
+    });
+  });
+
 })();
