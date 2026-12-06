@@ -199,48 +199,125 @@
     });
   }
 
-  /* ---- paint thrown across the page as you scroll ---- */
+  /* ---- paint thrown across the page as you scroll ----
+     One splat at a time, alternating sides, each thrown in when you
+     reach it. The point is to pull the eye down the page. */
   var splat = document.querySelector('.splat');
-  if (splat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var HUES = ['#EC1C8A', '#7C3AED', '#F59E0B', '#0EA5E9', '#DC2626', '#0D9488', '#F43F5E', '#2563EB'];
-    var blobs = [];
-    for (var i = 0; i < 9; i++) {
-      var b = document.createElement('b');
-      var size = 150 + Math.random() * 360;
-      b.style.width = b.style.height = size + 'px';
-      b.style.background = HUES[i % HUES.length];
-      b.style.setProperty('--soft', (26 + Math.random() * 54) + 'px');
-      b.style.setProperty('--a', (0.10 + Math.random() * 0.15).toFixed(2));
-      b.style.top = (Math.random() * 90 - 8) + '%';
-      splat.appendChild(b);
-      blobs.push({
-        el: b,
-        /* each one crosses the screen at its own speed and drifts as it goes */
-        from: Math.random() < .5 ? -1 : 1,
-        rate: 0.22 + Math.random() * 1.15,
-        off: Math.random() * 2400,
-        bob: 20 + Math.random() * 90,
-        wob: 0.004 + Math.random() * 0.01
-      });
+  if (splat) {
+    var INKS = ['#EC1C8A', '#7C3AED', '#F59E0B', '#0EA5E9', '#DC2626', '#0D9488', '#F43F5E', '#2563EB'];
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* a thrown splat: a torn blob, a spray of droplets, and a few streaks
+       running the way it was thrown */
+    function ink(side, r) {
+      /* a torn, spiky body rather than a balloon: the radius swings hard
+         between neighbouring points, and a few tendrils run off it */
+      var n = 15, p = [], i, a;
+      for (i = 0; i < n; i++) {
+        a = i / n * Math.PI * 2;
+        var k = Math.pow(r(), 1.7);
+        p.push([a, 20 + k * 40 + (i % 2 ? 10 : 0)]);
+      }
+      var d = '';
+      for (i = 0; i <= n; i++) {
+        var q = p[i % n], x = 100 + Math.cos(q[0]) * q[1], y = 100 + Math.sin(q[0]) * q[1];
+        if (!i) { d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1); continue; }
+        var pr = p[(i - 1) % n];
+        var ma = (pr[0] + q[0]) / 2, mr = (pr[1] + q[1]) / 2 * (0.74 + r() * 0.5);
+        d += ' Q' + (100 + Math.cos(ma) * mr).toFixed(1) + ' ' + (100 + Math.sin(ma) * mr).toFixed(1) +
+             ' ' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      d += 'Z';
+
+      var bits = '';
+      /* tendrils: thin flicks leaving the body the way it was thrown */
+      for (i = 0; i < 5; i++) {
+        a = (r() - 0.5) * 1.5 + (side > 0 ? 0 : Math.PI);
+        var from = 34 + r() * 18, len = 26 + r() * 74, w = 2.4 + r() * 5;
+        var x1 = 100 + Math.cos(a) * from, y1 = 100 + Math.sin(a) * from;
+        var x2 = 100 + Math.cos(a) * (from + len), y2 = 100 + Math.sin(a) * (from + len) + (r() - .5) * 22;
+        bits += '<path d="M' + x1.toFixed(1) + ' ' + (y1 - w).toFixed(1) +
+                ' Q' + ((x1 + x2) / 2).toFixed(1) + ' ' + ((y1 + y2) / 2 - w * 2).toFixed(1) +
+                ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) +
+                ' Q' + ((x1 + x2) / 2).toFixed(1) + ' ' + ((y1 + y2) / 2 + w).toFixed(1) +
+                ' ' + x1.toFixed(1) + ' ' + (y1 + w).toFixed(1) + 'Z"/>';
+      }
+      /* spray: small, uneven, thrown further along than across */
+      for (i = 0; i < 18; i++) {
+        a = r() * Math.PI * 2;
+        var reach = 46 + Math.pow(r(), 1.4) * 120;
+        var rr = 0.9 + Math.pow(r(), 2.4) * 8;
+        var sx = 100 + Math.cos(a) * reach * (side > 0 ? 1 : -1) * (0.7 + r() * 0.7);
+        var sy = 100 + Math.sin(a) * reach * 0.5;
+        bits += '<ellipse cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) +
+                '" rx="' + (rr * (1 + r())).toFixed(1) + '" ry="' + rr.toFixed(1) + '"/>';
+      }
+      return '<svg viewBox="-40 0 280 200" xmlns="http://www.w3.org/2000/svg">' +
+             '<g fill="currentColor"><path d="' + d + '"/>' + bits + '</g></svg>';
     }
-    var w = innerWidth, tick = false;
-    addEventListener('resize', function () { w = innerWidth; });
-    function fling() {
-      tick = false;
-      var y = scrollY;
-      for (var i = 0; i < blobs.length; i++) {
-        var o = blobs[i];
-        var x = o.from * (((y * o.rate + o.off) % (w + 900)) - 450);
-        var dy = Math.sin((y + o.off) * o.wob) * o.bob;
-        o.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+
+    /* a small deterministic generator, so the page looks the same each visit */
+    function rng(seed) {
+      return function () { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    }
+
+    var doc = document.getElementById('main') || document.body;
+    var made = [];
+    function build() {
+      splat.innerHTML = ''; made = [];
+      var tall = doc.scrollHeight;
+      var count = Math.max(6, Math.min(20, Math.round(tall / 540)));
+      for (var i = 0; i < count; i++) {
+        var r = rng(i * 7919 + 13);
+        var side = i % 2 ? 1 : -1;                   /* once from the left, once from the right */
+        var hold = document.createElement('span');   /* outer: drift */
+        var leaf = document.createElement('span');   /* inner: the throw */
+        hold.className = 'splat__hold';
+        leaf.className = 'splat__p';
+        var size = 360 + r() * 520;
+        leaf.style.width = size + 'px';
+        leaf.style.color = INKS[i % INKS.length];
+        leaf.style.setProperty('--a', (0.16 + r() * 0.17).toFixed(2));
+        leaf.style.setProperty('--rot', ((r() - 0.5) * 70).toFixed(1) + 'deg');
+        leaf.innerHTML = ink(side, r);
+        hold.style.top = (6 + (i + r() * 0.5) * (94 / count)) + '%';
+        hold.style.setProperty('--side', side);
+        /* sit the splat off the edge it was thrown from */
+        hold.style[side < 0 ? 'left' : 'right'] = (-size * (0.14 + r() * 0.2)) + 'px';
+        hold.dataset.rate = (0.03 + r() * 0.1).toFixed(3);
+        hold.appendChild(leaf);
+        splat.appendChild(hold);
+        made.push(hold);
+      }
+      if (still) made.forEach(function (h) { h.firstChild.classList.add('in'); });
+      else {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.firstChild.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+        made.forEach(function (h) { io.observe(h); });
       }
     }
-    addEventListener('scroll', function () {
-      if (!tick) { tick = true; requestAnimationFrame(fling); }
-    }, { passive: true });
-    fling();
-  }
+    build();
 
+    if (!still) {
+      var drifting = false;
+      function drift() {
+        drifting = false;
+        var y = scrollY;
+        for (var i = 0; i < made.length; i++) {
+          var h = made[i];
+          h.style.transform = 'translate3d(0,' + (-y * h.dataset.rate).toFixed(1) + 'px,0)';
+        }
+      }
+      addEventListener('scroll', function () {
+        if (!drifting) { drifting = true; requestAnimationFrame(drift); }
+      }, { passive: true });
+      drift();
+    }
+    addEventListener('resize', function () { clearTimeout(splat._t); splat._t = setTimeout(build, 250); });
+  }
 
   /* ---- the photograph takes exactly the height that is going spare,
          measured rather than guessed, so nothing lands under the fold ---- */
