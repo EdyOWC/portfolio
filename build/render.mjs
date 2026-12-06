@@ -597,18 +597,24 @@ const TOOL = {
    fades up on the right. Keyboard and touch pick it up too. */
 export function renderBench(data) {
   const byslug = Object.fromEntries(data.pages.map(p => [p.slug, p]));
-  const rack = (data.site.home.rack || []).filter(r => r.href || byslug[r.slug]);
-  if (!rack.length) return '';
+  const h = data.site.home;
+  const rack = (h.rack || []).filter(r => r.href || byslug[r.slug]);
+  if (!rack.length || !h.pile) return '';
 
-  const tools = rack.map((r, i) => {
+  /* The kit is one photograph. Each piece of it is a target laid over the
+     place where it actually lies, so hovering the thing itself brings up
+     the work it made. */
+  const hots = rack.map((r, i) => {
     const p = r.slug ? byslug[r.slug] : null;
     const name = r.title || (p && p.title) || r.label;
+    const t = r.hit;
     return `<button class="kit" type="button" role="tab" id="kit-${i}"
       aria-selected="${i === 0}" aria-controls="show-${i}" tabindex="${i === 0 ? 0 : -1}"
-      data-i="${i}" style="--accent:${esc(r.accent)}">
-      <span class="kit__art">${TOOL[r.tool] || ''}</span>
-      <span class="kit__name">${esc(r.label)}</span>
-      <span class="kit__work">${esc(name)}</span>
+      data-i="${i}" data-cx="${(t.x + t.w / 2).toFixed(2)}" data-cy="${(t.y + t.h / 2).toFixed(2)}"
+      data-cr="${(Math.max(t.w, t.h * 0.72) / 2 + 3).toFixed(2)}"
+      style="--accent:${esc(r.accent)};left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%;z-index:${r.z ?? i}">
+      <span class="kit__tag">${esc(r.label)}</span>
+      <span class="u-hide">${esc(name)}</span>
     </button>`;
   }).join('\n      ');
 
@@ -642,8 +648,14 @@ export function renderBench(data) {
 
   return `<section class="bench" id="bench">
   <div class="bench__in">
-    <div class="rack" role="tablist" aria-label="Pick up a piece of kit">
-      ${tools}
+    <div class="pile" role="tablist" aria-label="Pick up a piece of kit">
+      <picture>
+        ${h.pileWebp ? `<source srcset="${u(h.pileWebp)}" type="image/webp">` : ''}
+        <img class="pile__img" src="${u(h.pile)}" alt="${esc(h.pileAlt || '')}" width="1100" height="1640" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="pile__veil" aria-hidden="true"></span>
+      <span class="pile__ring" aria-hidden="true"></span>
+      ${hots}
     </div>
     <div class="stage">
     ${shows}

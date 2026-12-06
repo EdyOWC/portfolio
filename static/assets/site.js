@@ -136,8 +136,20 @@
       else img.addEventListener('load', function () { img.classList.add('in'); });
     });
 
+    var pile = document.querySelector('.pile');
+    function spot(k) {
+      if (!pile) return;
+      pile.classList.add('lit');
+      pile.style.setProperty('--sx', k.dataset.cx + '%');
+      pile.style.setProperty('--sy', k.dataset.cy + '%');
+      pile.style.setProperty('--sr', k.dataset.cr + '%');
+      pile.style.setProperty('--accent', getComputedStyle(k).getPropertyValue('--accent'));
+    }
+    if (kits[0]) spot(kits[0]);
+
     var at = 0;
     function pick(i, focus) {
+      spot(kits[i]);
       if (i === at) return;
       kits[at].setAttribute('aria-selected', 'false');
       kits[at].tabIndex = -1;

@@ -83,21 +83,42 @@
           "slug": "dizengoff-center-virtual-tour-demo",
           "accent": "#EC1C8A",
           "label": "360° camera",
-          "caption": "Insta360 on a tripod, 25 panoramas, one hour on site."
+          "caption": "Insta360 on a tripod, 25 panoramas, one hour on site.",
+          "hit": {
+            "x": 27,
+            "y": 3.5,
+            "w": 21,
+            "h": 21.5
+          },
+          "z": 7
         },
         {
           "tool": "eyetrack",
           "slug": "rokus-basilisk",
           "accent": "#7C3AED",
           "label": "Eye tracker",
-          "caption": "The camera watches where you look, and the film goes there."
+          "caption": "The camera watches where you look, and the film goes there.",
+          "hit": {
+            "x": 78,
+            "y": 12,
+            "w": 16.5,
+            "h": 38
+          },
+          "z": 6
         },
         {
           "tool": "camera",
           "slug": "past-events",
           "accent": "#F59E0B",
           "label": "Stills camera",
-          "caption": "Exhibitions, festivals, competitions — the things that had an audience."
+          "caption": "Exhibitions, festivals, competitions — the things that had an audience.",
+          "hit": {
+            "x": 48,
+            "y": 9,
+            "w": 33,
+            "h": 22
+          },
+          "z": 5
         },
         {
           "tool": "mouse",
@@ -112,37 +133,75 @@
             "Hebrew"
           ],
           "caption": "Guess Who, played with the 120 members of the Knesset, laid out in the seating of the plenum.",
-          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. Runs live at guesswhoknesset.com."
+          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. Runs live at guesswhoknesset.com.",
+          "hit": {
+            "x": 13,
+            "y": 35,
+            "w": 22,
+            "h": 17
+          },
+          "z": 4
         },
         {
           "tool": "vr",
           "slug": "memory-room-vr",
           "accent": "#DC2626",
           "label": "VR headset",
-          "caption": "A room you can stand in. Every object came out of my own bedroom."
+          "caption": "A room you can stand in. Every object came out of my own bedroom.",
+          "hit": {
+            "x": 34,
+            "y": 31,
+            "w": 36,
+            "h": 26
+          },
+          "z": 2
         },
         {
           "tool": "tablet",
           "slug": "one-world-city",
           "accent": "#0D9488",
           "label": "Tablet + pen",
-          "caption": "Drawing a city that fits the whole of mankind into one building."
+          "caption": "Drawing a city that fits the whole of mankind into one building.",
+          "hit": {
+            "x": 54,
+            "y": 54,
+            "w": 42,
+            "h": 36
+          },
+          "z": 1
         },
         {
           "tool": "monitor",
           "slug": "mvp",
           "accent": "#F43F5E",
           "label": "Monitor",
-          "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each."
+          "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each.",
+          "hit": {
+            "x": 12,
+            "y": 79,
+            "w": 40,
+            "h": 15
+          },
+          "z": 0
         },
         {
           "tool": "gamepad",
           "slug": "exodus",
           "accent": "#2563EB",
           "label": "Controller",
-          "caption": "Played rather than watched."
+          "caption": "Played rather than watched.",
+          "hit": {
+            "x": 4,
+            "y": 58,
+            "w": 31,
+            "h": 18
+          },
+          "z": 3
         }
-      ]
+      ],
+      "pile": "assets/img/bench-pile.jpg",
+      "pileWebp": "assets/img/bench-pile.webp",
+      "pileAlt": "Eight pieces of equipment heaped on a table, seen from above: a 360° camera on a tripod, an eye-tracking bar, a stills camera, a mouse on a sheet of blank cards, a VR headset, a graphics tablet and stylus, a monitor and a game controller."
     },
     "sections_blurb": {},
     "basePath": "",
