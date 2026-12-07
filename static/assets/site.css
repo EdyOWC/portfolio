@@ -1160,3 +1160,31 @@ img { background: var(--paper-2); }
   .hello--split { padding-block: clamp(.5rem, 2vh, 1.1rem) clamp(.2rem, .7vh, .5rem); }
   .hello--split .hello__intro { margin-bottom: .1rem; }
 }
+
+/* =========================================================
+   Phones: the kit photograph is what you reach for, so it
+   takes the larger share, and the page stands further in
+   from the edges to let the paint run past it.
+   ========================================================= */
+
+@media (max-width: 619px) {
+  .bench__in { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr) !important; }
+  /* the picture takes whatever height the photograph beside it leaves */
+  .show__plate { aspect-ratio: auto; height: 100%; min-height: 110px; align-self: stretch; }
+  .show__head h2 { font-size: clamp(1rem, 4vw, 1.3rem); }
+}
+
+@media (max-width: 760px) {
+  .wrap, .bench__in { width: min(100% - 3.8rem, 1320px); }
+  .grid--poster, .grid--3 { gap: clamp(.7rem, 3vw, 1.2rem); }
+}
+
+/* on a phone the row is narrower than the clip, so cropping to fill was
+   throwing most of the paint off the sides: show the whole throw instead,
+   edge to edge, and let it spill a little past the pictures */
+@media (max-width: 760px) {
+  .splat__v { left: 0; width: 100%; object-fit: contain; }
+}
+
+/* a cover that has to be shown whole gets more of its frame */
+.tile__frame img.fit { padding: 3%; }

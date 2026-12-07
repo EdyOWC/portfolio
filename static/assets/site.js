@@ -286,8 +286,11 @@
         v.preload = 'none';
         v.disableRemotePlayback = true;
         v.setAttribute('aria-hidden', 'true');
-        v.style.top = Math.round(rows[i].top) + 'px';
-        v.style.height = Math.round(rows[i].bottom - rows[i].top) + 'px';
+        /* on a phone the whole clip is shown rather than cropped, so give the
+           band a little room above and below the pictures to land in */
+        var pad = innerWidth <= 760 ? (rows[i].bottom - rows[i].top) * 0.16 : 0;
+        v.style.top = Math.round(rows[i].top - pad) + 'px';
+        v.style.height = Math.round(rows[i].bottom - rows[i].top + pad * 2) + 'px';
         v.style.setProperty('--turn', turn.toFixed(0) + 'deg');
         v.style.setProperty('--flip', side === clip.dir ? 1 : -1);
         v.style.setProperty('--a', (0.72 + (i % 3) * 0.08).toFixed(2));

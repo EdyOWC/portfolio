@@ -128,9 +128,9 @@
           "title": "Guess Who Knesset",
           "year": "2026",
           "tags": [
-            "Game",
+            "Web Game",
             "Civic data",
-            "Hebrew"
+            "Education"
           ],
           "caption": "Guess Who, played with the 120 members of the Knesset.",
           "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. The board follows the seating of the plenum. Runs live at guesswhoknesset.com.",
@@ -141,7 +141,7 @@
             "h": 17
           },
           "z": 4,
-          "cover": "assets/img/gwk-cover.jpg"
+          "cover": "assets/img/gwk-tile.jpg"
         },
         {
           "tool": "vr",
@@ -272,9 +272,9 @@
       "title": "Guess Who Knesset",
       "year": "2026",
       "tags": [
-        "Game",
+        "Web Game",
         "Civic data",
-        "Hebrew"
+        "Education"
       ],
       "featured": true,
       "description": "A free browser game: the computer picks one of the 120 members of the Knesset and you narrow it down with yes/no questions.",
@@ -303,7 +303,10 @@
           "href": "https://guesswhoknesset.com",
           "label": "Play Guess Who Knesset"
         }
-      ]
+      ],
+      "tileCover": "assets/img/gwk-tile.jpg",
+      "tileFit": "contain",
+      "coverBg": "#103470"
     },
     {
       "slug": "memory-room-vr",
