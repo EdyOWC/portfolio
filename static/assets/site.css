@@ -1312,3 +1312,27 @@ body[data-theme="cream"] .gate__bar a:hover, body[data-theme="cream"] .gate__bar
 
 @media (min-width: 900px) { .reel__track { grid-auto-columns: calc(42% - .5rem); } }
 @media (max-width: 560px)  { .reel__track { grid-auto-columns: calc(78% - .5rem); } }
+
+/* the reel is a thing you grab */
+.reel { position: relative; }
+.reel__track { cursor: grab; }
+.reel__track.is-dragging { cursor: grabbing; scroll-behavior: auto; }
+.reel__track.is-dragging img { pointer-events: none; }
+.reel__item img { user-select: none; -webkit-user-drag: none; }
+
+.reel__arrow {
+  position: absolute; top: calc(50% - 1.4rem); transform: translateY(-50%);
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font: inherit; font-size: 1rem; line-height: 1;
+  background: color-mix(in oklab, var(--paper) 78%, transparent);
+  color: var(--ink); border: 1px solid var(--rule-2);
+  backdrop-filter: blur(6px); cursor: pointer;
+  transition: opacity .2s ease, background .2s ease;
+}
+.reel__arrow:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.reel__arrow--prev { left: .5rem; }
+.reel__arrow--next { right: .5rem; }
+.reel.at-start .reel__arrow--prev,
+.reel.at-end .reel__arrow--next { opacity: 0; pointer-events: none; }
+@media (hover: none) { .reel__arrow { display: none; } }

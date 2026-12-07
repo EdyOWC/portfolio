@@ -405,4 +405,69 @@
     });
   });
 
+  /* ---------------------------------------------------------------
+     Reels. A row of frames you push: drag it with the pointer, nudge
+     it with the arrows, and the next frame always sits part-way in.
+     --------------------------------------------------------------- */
+  document.querySelectorAll('.reel').forEach(function (reel) {
+    var track = reel.querySelector('.reel__track');
+    if (!track) return;
+
+    /* drag to scroll */
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      down = true; moved = 0;
+      startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+      track.style.scrollSnapType = 'none';
+      try { track.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) e.preventDefault();
+      moved = Math.max(moved, Math.abs(dx));
+      track.scrollLeft = startLeft - dx;
+    });
+    function release(e) {
+      if (!down) return;
+      down = false;
+      track.classList.remove('is-dragging');
+      track.style.scrollSnapType = '';
+      try { track.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+    track.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* arrows */
+    var step = function () {
+      var one = track.querySelector('.reel__item');
+      return one ? one.getBoundingClientRect().width + 14 : track.clientWidth * 0.6;
+    };
+    ['prev', 'next'].forEach(function (dir) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'reel__arrow reel__arrow--' + dir;
+      b.setAttribute('aria-label', dir === 'prev' ? 'Previous' : 'Next');
+      b.innerHTML = dir === 'prev' ? '&#8592;' : '&#8594;';
+      b.addEventListener('click', function () {
+        track.scrollBy({ left: (dir === 'prev' ? -1 : 1) * step(), behavior: 'smooth' });
+      });
+      reel.appendChild(b);
+    });
+
+    /* fade the arrow that has nowhere left to go */
+    var ends = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      reel.classList.toggle('at-start', track.scrollLeft <= 2);
+      reel.classList.toggle('at-end', track.scrollLeft >= max);
+    };
+    track.addEventListener('scroll', ends, { passive: true });
+    addEventListener('resize', ends);
+    ends();
+  });
+
 })();
