@@ -908,7 +908,7 @@
       ],
       "featured": true,
       "description": "A one-hour attempt at a 360° virtual tour of my apartment — first in Kuula, then rebuilt free in Marzipano.",
-      "cover": "assets/img/virtual-tour-cover.jpg",
+      "cover": "assets/img/virtual-tour-cover-2.jpg",
       "blocks": [
         {
           "type": "quote",
@@ -996,7 +996,7 @@
       "year": "2026",
       "tags": [],
       "description": "A one-hour experiment.",
-      "cover": "assets/img/lab-potato.jpg",
+      "cover": "assets/img/lab-potato-2.jpg",
       "blocks": [
         {
           "type": "todo",
