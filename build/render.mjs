@@ -71,7 +71,7 @@ function tile(p, { tall = false } = {}) {
     ? `<img src="${u(tileSrc)}" alt="" loading="lazy" onerror="this.remove()"${tileFit === 'contain' ? ' class="fit"' : ''}>
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
-  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${dest(p)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
+  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${dest(p)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
   <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}${p.coverPos ? `;--pos:${esc(p.coverPos)}` : ''}${p.coverPosM ? `;--pos-m:${esc(p.coverPosM)}` : ''}">
     ${playsIn(p) ? '<span class="play"><span class="dot"></span>plays here</span>' : ''}
     ${typed}${photo}
@@ -387,7 +387,9 @@ function related(data, page) {
 
 /* The metadata rail: what a journal puts above an article, not decoration.
    Built from fields that already exist, so it never invents anything. */
-const byYear = (a, b) => String(b.year || '').localeCompare(String(a.year || ''));
+/* newest first, except where a page asks for a place of its own */
+const byYear = (a, b) => (a.rank || 99) - (b.rank || 99)
+  || String(b.year || '').localeCompare(String(a.year || ''));
 
 function entryFor(data, p) {
   return `<a class="entry" href="${dest(p)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}>

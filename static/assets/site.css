@@ -145,7 +145,7 @@ a { color: inherit; }
 /* Works and the diaries run three to a row, each tile a 9:16 portrait —
    the shape of a poster, which is what most of these actually are. */
 .grid--poster { grid-template-columns: repeat(3, 1fr); }
-.grid--poster .tile__frame { aspect-ratio: 9 / 16; }
+.grid--poster .tile__frame { aspect-ratio: 3 / 4; }
 @media (max-width: 900px) { .grid--poster { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 540px) { .grid--poster { grid-template-columns: 1fr; }
   .grid--poster .tile__frame { aspect-ratio: 3 / 4; } }
@@ -233,7 +233,7 @@ a { color: inherit; }
 .entry__title { font-size: var(--step-1); font-weight: 400; line-height: 1.26; margin: 0; }
 .entry:hover .entry__title { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: 1px; }
 .entry__desc { margin: .1rem 0 0; color: var(--ink-3); font-size: var(--step--1); }
-.entry[data-lang="he"] .entry__title, .entry[data-lang="he"] .entry__desc { font-family: var(--he); direction: rtl; text-align: left; }
+.entry[data-lang="he"] .entry__title, .entry[data-lang="he"] .entry__desc { font-family: var(--he); direction: rtl; text-align: right; }
 @media (max-width: 620px) { .entry { grid-template-columns: 3.2rem minmax(0, 1fr); } }
 
 /* ---------- article ---------- */
@@ -1218,3 +1218,13 @@ img { background: var(--paper-2); }
   .show__line { -webkit-line-clamp: 2; }
   .show__body { margin-top: .1rem; }
 }
+
+/* Hebrew reads from the right, in the grid as well as in the lists */
+.tile[data-lang="he"] .tile__over h3, .tile[data-lang="he"] .tile__type h3,
+.tile[data-lang="he"] .tile__meta, .tile[data-lang="he"] .tile__desc {
+  font-family: var(--he); direction: rtl; text-align: right;
+}
+.tile[data-lang="he"] .tile__meta { justify-content: flex-end; }
+
+@media (max-width: 760px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
+@media (max-width: 460px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
