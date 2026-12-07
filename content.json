@@ -251,7 +251,7 @@
       "tags": [
         "360°",
         "Virtual tour",
-        "Insta360"
+        "Commercial"
       ],
       "featured": true,
       "description": "A 360° virtual tour demo shot inside Dizengoff Center, Tel Aviv — 25 panoramas from the entrance to Lev Cinema.",
@@ -407,13 +407,14 @@
           ]
         }
       ],
-      "credits_tagline": "When we leave, a void remains"
+      "credits_tagline": "When we leave, a void remains",
+      "coverPosM": "50% 18%"
     },
     {
       "slug": "past-events",
       "section": "work",
       "title": "Past Events",
-      "year": "2024",
+      "year": "2023",
       "tags": [
         "Curation",
         "Festival",

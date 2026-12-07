@@ -656,7 +656,7 @@ export function renderBench(data) {
     const fit = (r.coverFit || (p && p.coverFit)) === 'contain' ? ' fit' : '';
     return `<article class="show" id="show-${i}" role="tabpanel" aria-labelledby="kit-${i}"
       data-i="${i}"${i === 0 ? '' : ' hidden'}${shots.length > 1 ? ' data-swap="4200"' : ''} style="--accent:${esc(r.accent)}">
-      <div class="show__plate${cover ? '' : ' show__plate--none'}"${(p && p.coverPos) ? ` style="--pos:${esc(p.coverPos)}"` : ''}>
+      <div class="show__plate${cover ? '' : ' show__plate--none'}"${(p && (p.coverPos || p.coverPosM)) ? ` style="${p.coverPos ? `--pos:${esc(p.coverPos)};` : ''}${p.coverPosM ? `--pos-m:${esc(p.coverPosM)}` : ''}"` : ''}>
         ${cover
           ? shots.map((src, k) => `<img src="${u(src)}" alt="${k ? '' : esc(title)}"${k ? ' aria-hidden="true"' : ''} loading="${i === 0 && !k ? 'eager' : 'lazy'}" decoding="async" class="shot${k ? '' : ' shot--on'}${fit}">`).join('')
           : `<span class="show__none">${esc(title)}</span>`}

@@ -1188,3 +1188,11 @@ img { background: var(--paper-2); }
 
 /* a cover that has to be shown whole gets more of its frame */
 .tile__frame img.fit { padding: 3%; }
+
+/* --- phone touches --- */
+@media (max-width: 760px) {
+  /* the photograph was shot dark; on a small dark screen it needs a lift */
+  .pile__img { filter: brightness(1.22) contrast(1.04) saturate(1.05); }
+  /* a work can ask for a different anchor when the plate is short and wide */
+  .show__plate .shot { object-position: var(--pos-m, var(--pos, 50% 50%)); }
+}

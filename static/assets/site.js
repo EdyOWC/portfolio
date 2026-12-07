@@ -325,7 +325,8 @@
             }, { once: true });
           });
         });
-      }, { rootMargin: '0px 0px 18% 0px', threshold: 0.01 });
+      }, { rootMargin: innerWidth <= 760 ? '0px 0px -30% 0px' : '0px 0px 18% 0px',
+           threshold: 0.01 });
       made.forEach(function (v) { io.observe(v); });
     }
 
