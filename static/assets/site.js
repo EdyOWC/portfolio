@@ -442,32 +442,6 @@
     track.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-    /* arrows */
-    var step = function () {
-      var one = track.querySelector('.reel__item');
-      return one ? one.getBoundingClientRect().width + 14 : track.clientWidth * 0.6;
-    };
-    ['prev', 'next'].forEach(function (dir) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'reel__arrow reel__arrow--' + dir;
-      b.setAttribute('aria-label', dir === 'prev' ? 'Previous' : 'Next');
-      b.innerHTML = dir === 'prev' ? '&#8592;' : '&#8594;';
-      b.addEventListener('click', function () {
-        track.scrollBy({ left: (dir === 'prev' ? -1 : 1) * step(), behavior: 'smooth' });
-      });
-      reel.appendChild(b);
-    });
-
-    /* fade the arrow that has nowhere left to go */
-    var ends = function () {
-      var max = track.scrollWidth - track.clientWidth - 2;
-      reel.classList.toggle('at-start', track.scrollLeft <= 2);
-      reel.classList.toggle('at-end', track.scrollLeft >= max);
-    };
-    track.addEventListener('scroll', ends, { passive: true });
-    addEventListener('resize', ends);
-    ends();
   });
 
 })();
