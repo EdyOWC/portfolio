@@ -80,7 +80,7 @@ function tile(p, { tall = false } = {}) {
     <span class="y">${esc(p.year || '')}</span>
     ${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}
   </span>
-  ${p.description ? `<span class="tile__desc"${he}>${esc(p.description)}</span>` : ''}
+  ${p.description && !p.hideDesc ? `<span class="tile__desc"${he}>${esc(p.description)}</span>` : ''}
 </a>`;
 }
 

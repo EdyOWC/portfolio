@@ -1228,3 +1228,8 @@ img { background: var(--paper-2); }
 
 @media (max-width: 760px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
 @media (max-width: 460px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
+
+/* the overlay is a flex box, so a right-aligned title needs the box to
+   push it over, not just the text inside it */
+.tile[data-lang="he"] .tile__over, .tile[data-lang="he"] .tile__type { justify-content: flex-end; }
+.tile[data-lang="he"] .tile__over h3, .tile[data-lang="he"] .tile__type h3 { width: 100%; text-align: right; }
