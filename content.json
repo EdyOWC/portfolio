@@ -267,6 +267,45 @@
       "newTab": true
     },
     {
+      "slug": "guess-who-knesset",
+      "section": "work",
+      "title": "Guess Who Knesset",
+      "year": "2026",
+      "tags": [
+        "Game",
+        "Civic data",
+        "Hebrew"
+      ],
+      "featured": true,
+      "description": "A free browser game: the computer picks one of the 120 members of the Knesset and you narrow it down with yes/no questions.",
+      "cover": "assets/img/gwk-cover.jpg",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/img/gwk-cover.jpg",
+          "alt": "The Guess Who Knesset board, laid out like the Knesset plenum",
+          "caption": "The board follows the seating of the plenum."
+        },
+        {
+          "type": "text",
+          "body": "Guess Who Knesset is a free browser game. The computer picks one of the 120 members of the Knesset and you narrow it down with yes/no questions — gender, where they are from, which list they ran on, which committees they sit on, which languages they speak. The board follows the seating of the plenum rather than a flat grid, so a game teaches the shape of the house along with the faces in it."
+        },
+        {
+          "type": "text",
+          "body": "It is built for Hebrew speakers and runs right to left, with the flip-down card shelves of the board game it is named after. It carries no bloc labels and takes no side. The point is to get to know a parliament that turns over a great deal from one election to the next — which is also why the name carries no Knesset number: the game outlives any one of them."
+        },
+        {
+          "type": "text",
+          "body": "Every member's details come from the Knesset's own personal-details pages, with the better-known figures cross-checked against wider sources. The data sits in a published sheet the game reads live, so when the house changes, the game follows."
+        },
+        {
+          "type": "link",
+          "href": "https://guesswhoknesset.com",
+          "label": "Play Guess Who Knesset"
+        }
+      ]
+    },
+    {
       "slug": "memory-room-vr",
       "section": "work",
       "title": "Memory Room — VR",

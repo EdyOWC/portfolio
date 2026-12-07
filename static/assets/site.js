@@ -259,7 +259,7 @@
     var lastRows = '';
     function build() {
       var rows = pictureRows().filter(function (r) {
-        return r.top >= innerHeight * 0.96;              /* never above the fold */
+        return r.top >= innerHeight * 0.9;               /* never above the fold */
       });
       /* the bench sizes itself after this first runs, and fonts and covers
          land later still, so only rebuild when the rows have actually moved */
@@ -322,7 +322,7 @@
             }, { once: true });
           });
         });
-      }, { rootMargin: '0px 0px -14% 0px', threshold: 0.01 });
+      }, { rootMargin: '0px 0px 18% 0px', threshold: 0.01 });
       made.forEach(function (v) { io.observe(v); });
     }
 
