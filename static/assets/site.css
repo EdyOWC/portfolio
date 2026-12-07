@@ -1283,3 +1283,32 @@ body[data-theme="cream"] .gate__bar a, body[data-theme="cream"] .gate__bar butto
 body[data-theme="cream"] .gate__bar a:hover, body[data-theme="cream"] .gate__bar button:hover {
   background: var(--ink); color: #F5F1E8; border-color: var(--ink);
 }
+
+/* =========================================================
+   A reel: a row you push. The next frame is always part-way
+   into view, which is what makes a hand reach for it.
+   ========================================================= */
+
+.reel { margin: clamp(1.4rem, 3vw, 2.4rem) 0; }
+.reel__track {
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc(62% - .5rem);                 /* the next one peeks */
+  gap: clamp(.6rem, 1.4vw, 1rem);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+  padding-bottom: .8rem;
+  scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent;
+}
+.reel__track::-webkit-scrollbar { height: 6px; }
+.reel__track::-webkit-scrollbar-thumb { background: var(--rule-2); border-radius: 99px; }
+.reel__track:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+.reel__item { margin: 0; scroll-snap-align: start; }
+.reel__item img {
+  display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover;
+  background: var(--paper-3); border-radius: 2px;
+}
+.reel__item figcaption { margin-top: .45rem; font-size: var(--step--1); color: var(--ink-3); }
+.reel__cap { margin: .2rem 0 0; font-size: var(--step--1); color: var(--ink-3); }
+
+@media (min-width: 900px) { .reel__track { grid-auto-columns: calc(42% - .5rem); } }
+@media (max-width: 560px)  { .reel__track { grid-auto-columns: calc(78% - .5rem); } }

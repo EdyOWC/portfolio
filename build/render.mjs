@@ -162,6 +162,15 @@ function block(b, page) {
         `<figure><img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
           im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
 
+    /* A carousel invites the hand: the next frame is always half in view,
+       so the row reads as something to push rather than a block of images. */
+    case 'carousel':
+      return `<div class="reel"><div class="reel__track" tabindex="0" role="group" aria-label="${esc(b.label || 'Images')}">${
+        b.images.map((im, i) => `<figure class="reel__item">
+          <img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+          ${im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}
+        </figure>`).join('')}</div>${b.caption ? `<p class="reel__cap">${inline(b.caption)}</p>` : ''}</div>`;
+
     case 'gallery':
       return `<div class="gallery" data-cols="${b.columns || 2}">${b.images.map(im =>
         `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
@@ -424,7 +433,7 @@ function facts(data, page) {
 }
 
 /* Media and galleries break out of the text measure; prose stays narrow. */
-const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'image', 'widget', 'pair']);
+const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair']);
 
 export function renderPage(data, page) {
   const s = data.site;
