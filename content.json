@@ -306,7 +306,9 @@
       ],
       "tileCover": "assets/img/gwk-tile.jpg",
       "tileFit": "contain",
-      "coverBg": "#103470"
+      "coverBg": "#103470",
+      "href": "https://guesswhoknesset.com",
+      "newTab": true
     },
     {
       "slug": "memory-room-vr",
@@ -343,12 +345,12 @@
           "type": "gallery",
           "images": [
             {
-              "src": "assets/img/memory-room-01.jpg",
-              "alt": "Memory Room — the bedroom scene"
+              "src": "assets/img/memory-room-cds.jpg",
+              "alt": "The CD collection in Oded's room, rebuilt from the real shelf"
             },
             {
-              "src": "assets/img/memory-room-02.jpg",
-              "alt": "Memory Room — objects on the desk"
+              "src": "assets/img/memory-room-notes.jpg",
+              "alt": "The handwritten notes the room's notes were made from"
             }
           ]
         },
@@ -360,12 +362,12 @@
           "type": "gallery",
           "images": [
             {
-              "src": "assets/img/memory-room-03.jpg",
-              "alt": "Memory Room — interaction detail"
+              "src": "assets/img/memory-room-candle.jpg",
+              "alt": "Lighting the candle inside the experience"
             },
             {
-              "src": "assets/img/memory-room-04.jpg",
-              "alt": "Memory Room — candle"
+              "src": "assets/img/memory-room-notebook.jpg",
+              "alt": "Reading a notebook page inside the experience"
             }
           ]
         },

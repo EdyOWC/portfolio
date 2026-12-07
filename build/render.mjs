@@ -56,6 +56,8 @@ const mediaCount = (p) => (p.blocks || []).filter(b => ['embed', 'html', 'youtub
 /* A work served as its own finished page has no way back to the portfolio,
    so it opens in a new tab rather than stranding the visitor. */
 const away = (p) => p.newTab ? ' target="_blank" rel="noopener"' : '';
+/* a work that lives at its own address: every link to it goes there */
+const dest = (p) => p.href ? esc(p.href) : u(p.slug);
 
 function tile(p, { tall = false } = {}) {
   const he = p.lang === 'he' ? ' dir="rtl"' : '';
@@ -69,7 +71,7 @@ function tile(p, { tall = false } = {}) {
     ? `<img src="${u(tileSrc)}" alt="" loading="lazy" onerror="this.remove()"${tileFit === 'contain' ? ' class="fit"' : ''}>
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
-  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${u(p.slug)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
+  return `<a class="tile${tall ? ' tile--tall' : ''}" href="${dest(p)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
   <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}${p.coverPos ? `;--pos:${esc(p.coverPos)}` : ''}${p.coverPosM ? `;--pos-m:${esc(p.coverPosM)}` : ''}">
     ${playsIn(p) ? '<span class="play"><span class="dot"></span>plays here</span>' : ''}
     ${typed}${photo}
@@ -340,7 +342,7 @@ function mast(data, current) {
     return `<div class="nav__has" data-menu>
       <a href="${u(n.href)}"${here} aria-expanded="false" aria-controls="menu-${i}">${esc(n.label)}</a>
       <div class="nav__menu" id="menu-${i}" role="group" aria-label="${esc(n.label)}">
-        ${pages.slice(0, 8).map(p => `<a href="${u(p.slug)}"${away(p)}${p.lang === 'he' ? ' dir="rtl"' : ''}>
+        ${pages.slice(0, 8).map(p => `<a href="${dest(p)}"${away(p)}${p.lang === 'he' ? ' dir="rtl"' : ''}>
           <span class="nav__t">${esc(p.title)}</span><span class="nav__y">${esc(p.year || '')}</span></a>`).join('')}
         <a class="nav__all" href="${u(n.href)}">${pages.length > 8 ? `All ${pages.length}` : 'See the section'} →</a>
       </div>
@@ -388,7 +390,7 @@ function related(data, page) {
 const byYear = (a, b) => String(b.year || '').localeCompare(String(a.year || ''));
 
 function entryFor(data, p) {
-  return `<a class="entry" href="${u(p.slug)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}>
+  return `<a class="entry" href="${dest(p)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}>
   <span class="entry__year">${esc(p.year || '')}</span>
   <span>
     <h3 class="entry__title">${esc(p.title)}</h3>
@@ -644,7 +646,7 @@ export function renderBench(data) {
 
   const shows = rack.map((r, i) => {
     const p = r.slug ? byslug[r.slug] : null;
-    const href = r.href || (p ? u(p.slug) : '#');
+    const href = r.href || (p ? dest(p) : '#');
     const outside = !!r.href || (p && p.newTab);
     const title = r.title || (p && p.title) || r.label;
     const year = r.year || (p && p.year) || '';
