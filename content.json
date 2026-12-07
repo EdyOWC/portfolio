@@ -74,7 +74,7 @@
         "href": "/dizengoff-center-virtual-tour-demo",
         "poster": "assets/img/dizengoff-cover.jpg"
       },
-      "intro": "Virtual tours, VR rooms, eye-tracked films, data pieces. Pick up a tool and see what it made.",
+      "intro": "**Pick** up a tool and see what I **made** with it.",
       "quote": "The Limit Does Not Exist",
       "quoteBy": "Cady Heron",
       "rack": [
@@ -408,7 +408,7 @@
         }
       ],
       "credits_tagline": "When we leave, a void remains",
-      "coverPosM": "50% 18%"
+      "coverPosM": "50% 0%"
     },
     {
       "slug": "past-events",

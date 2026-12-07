@@ -1196,3 +1196,25 @@ img { background: var(--paper-2); }
   /* a work can ask for a different anchor when the plate is short and wide */
   .show__plate .shot { object-position: var(--pos-m, var(--pos, 50% 50%)); }
 }
+
+/* the call to action is the line that matters, so it is set bigger and
+   the two verbs are picked out */
+.hello__intro { font-size: clamp(1.05rem, 2.1vw, 1.35rem) !important; line-height: 1.35; max-width: 28ch; }
+.hello__intro strong { font-weight: inherit; color: #35D08A; }
+
+@media (max-width: 760px) {
+  .hello__intro { font-size: clamp(1.1rem, 5vw, 1.4rem) !important; max-width: none; }
+  /* the button carries the work's whole name on a wide screen; on a phone
+     that pushed it past the fold, so it just says Open */
+  .show__go-t { display: none; }
+  .show__go { padding: .55rem 1.4rem; }
+  /* and the words above it are held to a few lines */
+  .show__line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-bottom: .35rem; }
+  .show__cap  { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: .55rem; }
+  /* a work can ask for a different anchor in the grid on a phone as well */
+  .tile__frame img { object-position: var(--pos-m, var(--pos, 50% 50%)); }
+}
+@media (max-width: 400px) {
+  .show__line { -webkit-line-clamp: 2; }
+  .show__body { margin-top: .1rem; }
+}

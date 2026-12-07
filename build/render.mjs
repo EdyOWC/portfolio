@@ -70,7 +70,7 @@ function tile(p, { tall = false } = {}) {
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
   return `<a class="tile${tall ? ' tile--tall' : ''}" href="${u(p.slug)}"${away(p)}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
-  <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}${p.coverPos ? `;--pos:${esc(p.coverPos)}` : ''}">
+  <span class="tile__frame" style="--tint:${p.coverBg || tintFor(p.slug)}${p.coverPos ? `;--pos:${esc(p.coverPos)}` : ''}${p.coverPosM ? `;--pos-m:${esc(p.coverPosM)}` : ''}">
     ${playsIn(p) ? '<span class="play"><span class="dot"></span>plays here</span>' : ''}
     ${typed}${photo}
   </span>
@@ -670,7 +670,7 @@ export function renderBench(data) {
         <div class="show__body">
           <p class="show__line">${inline(text)}</p>
           ${r.caption ? `<p class="show__cap">${inline(r.caption)}</p>` : ''}
-          <a class="show__go" href="${href}"${outside ? ' target="_blank" rel="noopener"' : ''}>Open ${esc(title)}${outside ? ' ↗' : ''}</a>
+          <a class="show__go" href="${href}"${outside ? ' target="_blank" rel="noopener"' : ''}>Open<span class="show__go-t"> ${esc(title)}</span>${outside ? ' ↗' : ''}</a>
         </div>
       </div>
     </article>`;
