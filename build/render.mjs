@@ -662,12 +662,16 @@ export function renderBench(data) {
           : `<span class="show__none">${esc(title)}</span>`}
       </div>
       <div class="show__say">
-        <p class="show__kit">${esc(r.label)}</p>
-        <h2>${esc(title)}</h2>
-        ${year || tags.length ? `<p class="show__meta">${esc(year)}${year && tags.length ? ' · ' : ''}${tags.slice(0, 3).map(esc).join(' · ')}</p>` : ''}
-        <p class="show__line">${inline(text)}</p>
-        ${r.caption ? `<p class="show__cap">${inline(r.caption)}</p>` : ''}
-        <a class="show__go" href="${href}"${outside ? ' target="_blank" rel="noopener"' : ''}>Open ${esc(title)}${outside ? ' ↗' : ''}</a>
+        <div class="show__head">
+          <p class="show__kit">${esc(r.label)}</p>
+          <h2>${esc(title)}</h2>
+          ${year || tags.length ? `<p class="show__meta">${esc(year)}${year && tags.length ? ' · ' : ''}${tags.slice(0, 3).map(esc).join(' · ')}</p>` : ''}
+        </div>
+        <div class="show__body">
+          <p class="show__line">${inline(text)}</p>
+          ${r.caption ? `<p class="show__cap">${inline(r.caption)}</p>` : ''}
+          <a class="show__go" href="${href}"${outside ? ' target="_blank" rel="noopener"' : ''}>Open ${esc(title)}${outside ? ' ↗' : ''}</a>
+        </div>
       </div>
     </article>`;
   }).join('\n    ');
