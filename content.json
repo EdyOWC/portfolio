@@ -904,46 +904,74 @@
       "tags": [
         "360°",
         "Marzipano",
-        "Kuula"
+        "Insta360"
       ],
       "featured": true,
-      "description": "A one-hour attempt at a 360° virtual tour of my apartment — first in Kuula, then rebuilt free in Marzipano.",
+      "description": "A 360° tour of the building I live in on Yehudit Boulevard — half an explanation of how a tour is built, half the tour itself.",
       "cover": "assets/img/virtual-tour-cover-2.jpg",
       "blocks": [
         {
+          "type": "lede",
+          "body": "One afternoon, one apartment building, one 360° camera. What follows is both halves of the thing: how a virtual tour is actually put together, and the tour itself, running in the page."
+        },
+        {
           "type": "quote",
-          "body": "Virtual tours are interactive, 360-degree digital environments that bring physical spaces directly to your screen. They allow visitors to freely navigate between rooms and uncover hidden details through clickable hotspots.",
-          "cite": "Gemini"
+          "cite": "Gemini",
+          "body": "Virtual tours are interactive, 360-degree digital environments that bring physical spaces directly to your screen. They allow visitors to freely navigate between rooms and uncover hidden details through clickable hotspots."
+        },
+        {
+          "type": "heading",
+          "body": "Walk through it"
         },
         {
           "type": "text",
-          "body": "This is a very short attempt to make a virtual tour of my apartment. First I used Kuula and it worked really well, until I had to pay $20 a month to let you tour it. Luckily Marzipano is free."
+          "body": "This is **הטירה בשדרות יהודית** — the Castle on Yehudit Boulevard, a small corner in the middle of Tel Aviv. Drag inside the frame to look around, and step from room to room by clicking the rings on the floor. The tour is in Hebrew; the rings need no translation.",
+          "dir": "ltr"
         },
         {
           "type": "embed",
           "src": "https://yehudit1.netlify.app/",
-          "title": "Yehudit Boulevard — virtual tour",
+          "title": "הטירה בשדרות יהודית — a 360° tour",
           "ratio": "16/9",
           "tall": true,
-          "caption": "Drag to look around.",
-          "note": null
+          "caption": "Drag to look around · click a ring to change room · the expand icon gives you the whole screen."
+        },
+        {
+          "type": "heading",
+          "body": "How it works"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Drag and look.** Click and hold anywhere in the frame and pull: the panorama turns with you, floor to ceiling.",
+            "**Change room.** The rings lying on the floor are the doors. Click one and you are standing at that point instead.",
+            "**Go full screen.** The expand icon trades the page for the whole screen, which is the only way a room this size starts to feel like a room."
+          ]
+        },
+        {
+          "type": "heading",
+          "body": "How it was made"
+        },
+        {
+          "type": "text",
+          "body": "Every point is a single 360° frame from an Insta360 X5 on a tripod, stitched in Insta360 Studio. The first build was in Kuula, which worked beautifully right up to the moment it wanted $20 a month before anyone else could walk through it. Marzipano does the same job for nothing: it takes the equirectangular frames, slices them into tiles, and hands back a folder of plain files. That folder is the site — hotspots, room names and all — and it sits on Netlify.\n\nThe whole thing took about an hour, which is the point. A tour of a flat is a toy; the same hour applied to a gallery, a shop or a building under renovation is a deliverable."
         },
         {
           "type": "gallery",
           "columns": 3,
           "images": [
             {
-              "src": "assets/img/vt-01.jpg",
-              "alt": "Panorama from Kuula",
-              "caption": "from: Kuula"
+              "src": "assets/img/vt-1.jpg",
+              "alt": "Equirectangular frame of the bedroom",
+              "caption": "Straight out of the camera — equirectangular, before Marzipano cuts it into tiles."
             },
             {
-              "src": "assets/img/vt-02.jpg",
-              "alt": "Panorama"
+              "src": "assets/img/vt-2.jpg",
+              "alt": "Equirectangular frame of the hallway"
             },
             {
-              "src": "assets/img/vt-03.jpg",
-              "alt": "Panorama"
+              "src": "assets/img/vt-3.jpg",
+              "alt": "Equirectangular frame of the bathroom"
             }
           ]
         },
@@ -956,9 +984,18 @@
             ],
             [
               "Software",
-              "Insta360 Studio, Kuula / Marzipano, Netlify"
+              "Insta360 Studio · Kuula / Marzipano · Netlify"
+            ],
+            [
+              "Time",
+              "About an hour"
             ]
           ]
+        },
+        {
+          "type": "link",
+          "href": "https://yehudit1.netlify.app/",
+          "label": "Open the tour in its own window"
         }
       ]
     },
