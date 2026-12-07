@@ -939,39 +939,27 @@
           "images": [
             {
               "src": "assets/img/vt-1.jpg",
-              "alt": "Equirectangular frame 1 of the apartment",
-              "caption": "from: Kuula — straight out of the camera, before the tour software cuts it into tiles."
+              "alt": "360° frame of the apartment, straight out of the camera",
+              "caption": "from: Kuula — equirectangular, before the tour software cuts it into tiles."
             },
             {
               "src": "assets/img/vt-2.jpg",
-              "alt": "Equirectangular frame 2 of the apartment"
+              "alt": "360° frame of the apartment, straight out of the camera"
             },
             {
               "src": "assets/img/vt-3.jpg",
-              "alt": "Equirectangular frame 3 of the apartment"
+              "alt": "360° frame of the apartment, straight out of the camera"
             },
             {
               "src": "assets/img/vt-4.jpg",
-              "alt": "Equirectangular frame 4 of the apartment"
+              "alt": "360° frame of the apartment, straight out of the camera"
             },
             {
               "src": "assets/img/vt-5.jpg",
-              "alt": "Equirectangular frame 5 of the apartment"
-            },
-            {
-              "src": "assets/img/vt-6.jpg",
-              "alt": "Equirectangular frame 6 of the apartment"
-            },
-            {
-              "src": "assets/img/vt-7.jpg",
-              "alt": "Equirectangular frame 7 of the apartment"
-            },
-            {
-              "src": "assets/img/vt-8.jpg",
-              "alt": "Equirectangular frame 8 of the apartment"
+              "alt": "360° frame of the apartment, straight out of the camera"
             }
           ],
-          "caption": "Eight points, straight out of the camera. Push the row."
+          "caption": "Five points, straight out of the camera. Push the row."
         },
         {
           "type": "credits",
