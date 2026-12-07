@@ -965,7 +965,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "theme": "cream",
+      "opener": false
     },
     {
       "slug": "jeanne-dielman-floor-plan",

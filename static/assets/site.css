@@ -1233,3 +1233,53 @@ img { background: var(--paper-2); }
    push it over, not just the text inside it */
 .tile[data-lang="he"] .tile__over, .tile[data-lang="he"] .tile__type { justify-content: flex-end; }
 .tile[data-lang="he"] .tile__over h3, .tile[data-lang="he"] .tile__type h3 { width: 100%; text-align: right; }
+
+/* =========================================================
+   Cream: a light page for work that was black on paper
+   before it came here.
+   ========================================================= */
+
+body[data-theme="cream"] {
+  --paper:   #F5F1E8;
+  --paper-2: #EDE7DA;
+  --paper-3: #E4DCCB;
+  --stage:   #E9E3D5;
+  --wash:    #EFEADE;
+  --ink:     #14130F;
+  --ink-2:   #3C3A33;
+  --ink-3:   #6B675C;
+  --rule:    rgba(20,19,15,.16);
+  --rule-2:  rgba(20,19,15,.30);
+  --off:     rgba(20,19,15,.07);
+  --mark:    #B3341F;
+  background: #F5F1E8;
+  color: var(--ink);
+}
+body[data-theme="cream"]::before { background: #F5F1E8; }
+body[data-theme="cream"]::after { content: none; }
+
+body[data-theme="cream"] .mast {
+  background: rgba(245,241,232,.92); border-bottom: 1px solid var(--rule);
+}
+body[data-theme="cream"] .mast__name { color: var(--ink); }
+body[data-theme="cream"] .mast__nav a { color: var(--ink-2); }
+body[data-theme="cream"] .mast__nav a:hover,
+body[data-theme="cream"] .mast__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--mark); }
+body[data-theme="cream"] .nav__menu { background: #FBF8F1; border-color: var(--rule); }
+
+body[data-theme="cream"] .prose a { color: var(--ink); text-decoration-color: var(--mark); }
+body[data-theme="cream"] .prose a:hover { color: var(--mark); }
+body[data-theme="cream"] .shot img, body[data-theme="cream"] .pair img { background: #E4DCCB; }
+body[data-theme="cream"] .tile__frame { background: #E4DCCB; }
+body[data-theme="cream"] .foot { background: #EDE7DA; border-top: 1px solid var(--rule); }
+body[data-theme="cream"] .gate, body[data-theme="cream"] .embed { background: #E9E3D5; border-color: var(--rule); }
+body[data-theme="cream"] .btn, body[data-theme="cream"] .gate__go {
+  background: var(--ink); color: #F5F1E8; border-color: var(--ink);
+}
+body[data-theme="cream"] .gate__bar, body[data-theme="cream"] .gate__host { color: var(--ink-3); }
+body[data-theme="cream"] .gate__bar a, body[data-theme="cream"] .gate__bar button {
+  color: var(--ink); border-color: var(--rule-2); background: #FBF8F1;
+}
+body[data-theme="cream"] .gate__bar a:hover, body[data-theme="cream"] .gate__bar button:hover {
+  background: var(--ink); color: #F5F1E8; border-color: var(--ink);
+}
