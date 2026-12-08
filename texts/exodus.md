@@ -4,7 +4,7 @@ Exodus is an open-world PC game that lets us talk with the Israelites before the
 
 @embed https://www-ccv.adobe.io/v1/player/ccv/4sfjw43Stj9/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View | Gameplay: moving through the camp and talking to the people in it.
 
-Every character has their own account of what happened, and none of them agrees with the version in the book. The staff is found by listening rather than by searching — the NPCs are driven by AI, so a conversation can go somewhere the script did not plan for.
+Every character has their own account of what happened, and none of them agrees with the version in the book. The staff is found by listening rather than by searching, the NPCs are driven by AI, so a conversation can go somewhere the script did not plan for.
 
 @image assets/img/exodus-01.jpg | The camp before the crossing.
 

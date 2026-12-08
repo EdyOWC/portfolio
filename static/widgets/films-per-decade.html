@@ -126,8 +126,8 @@ chart.addEventListener('click', function (e) {
   var x = D[i], share = (x.n / TOTAL * 100).toFixed(1);
   var run = D.slice(0, i + 1).reduce(function (a, b) { return a + b.n; }, 0);
   readout.innerHTML = x.n === 0
-    ? '<b>' + x.d + 's</b> — nothing. The feature film was barely a form yet.'
-    : '<b>' + x.d + 's</b> — <span class="big">' + x.n + '</span> films, ' + share +
+    ? '<b>' + x.d + 's</b>, nothing. The feature film was barely a form yet.'
+    : '<b>' + x.d + 's</b>, <span class="big">' + x.n + '</span> films, ' + share +
       '% of the total. By the end of this decade I had seen ' + run +
       ' of the 1,022, or ' + (run / TOTAL * 100).toFixed(0) + '%.';
 });

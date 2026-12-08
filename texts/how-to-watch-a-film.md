@@ -4,7 +4,7 @@ I will try to avoid the generic mourning over classic cinema and the disrespect 
 
 After cinema was established as an art form, around 1920 in the United States, people could think of it as a way to build a completely alternative reality for about ninety minutes. To create that sphere, the mind has to forget it is watching a story, a beam of light on a screen, a fiction. We usually call this the suspension of disbelief. But how is it done?
 
-One way is a realistic plot that could happen in our world — a romance, a mafia story, a comedy with dogs and babies. If we can relate, we can forget. The editing keeps the boom mic out of frame; the acting stays minimal but expressive. No aliens, no demons, no spaceships. A large portion of Hollywood works this way.
+One way is a realistic plot that could happen in our world, a romance, a mafia story, a comedy with dogs and babies. If we can relate, we can forget. The editing keeps the boom mic out of frame; the acting stays minimal but expressive. No aliens, no demons, no spaceships. A large portion of Hollywood works this way.
 
 The other way, far more sophisticated and full of new opportunities, is technological realism. Some take that toward photorealistic CGI. I mean something else: building the ultimate theatre. A room so realistic that we feel inside the story. If the film puts us in a restaurant and someone lights a cigarette behind us, the sound comes from a speaker behind us.
 
@@ -24,11 +24,11 @@ My guess is that one person in particular has tried: one of the greatest directo
 
 @image assets/img/scorsese-irishman-headline.png | The request that started it: Scorsese asking viewers not to watch The Irishman on a phone.
 
-Watching a film on a phone can be called inconvenient — divided attention, notifications, battery anxiety, not enough light, night mode, and of course a screen perhaps a hundred times smaller than a television, or twelve and a half thousand times smaller than a cinema screen. On the other hand it carries cinema everywhere, the screen can be recorded and shared, and a scene is much easier to rewatch. Out of those trade-offs Scorsese chose to recommend against phones. I do not think that is really about technological advancement. It is a traditional position: a phone is simply against the vision of the perfect experience.
+Watching a film on a phone can be called inconvenient, divided attention, notifications, battery anxiety, not enough light, night mode, and of course a screen perhaps a hundred times smaller than a television, or twelve and a half thousand times smaller than a cinema screen. On the other hand it carries cinema everywhere, the screen can be recorded and shared, and a scene is much easier to rewatch. Out of those trade-offs Scorsese chose to recommend against phones. I do not think that is really about technological advancement. It is a traditional position: a phone is simply against the vision of the perfect experience.
 
 The intermission is nearly impossible to refuse. In an era of ninety-minute films, a two-hundred-minute film is unusual. To my mind it is one of the ways a major director says: yes, all of you make films. But I make art. Not many directors get approval for a long film. If a film is a commodity, a ninety-minute feature can earn what a three-hour one earns, at less cost. Audiences are used to the hour-and-a-half flick. We do not have to hold our bladder, bring two bottles of water, pack a sandwich. We have appointments longer than that. So when Scorsese released something that long, backlash was predictable. A friend who worked at a small cinema told me customers were shouting and begging for a break.
 
-An intermission breaks the narrative, the experience and the suspension of disbelief all at once. We check notifications, chat, go to the toilet, buy a drink. When a film is about capitalism, about the absence of trust between people, about brutally eliminating the needs of others — how can we do all the things we do in an intermission? It is simply wrong. What gets priority, our needs or the message? Seen from the perfect-experience point of view, even our discomfort is part of the realism.
+An intermission breaks the narrative, the experience and the suspension of disbelief all at once. We check notifications, chat, go to the toilet, buy a drink. When a film is about capitalism, about the absence of trust between people, about brutally eliminating the needs of others, how can we do all the things we do in an intermission? It is simply wrong. What gets priority, our needs or the message? Seen from the perfect-experience point of view, even our discomfort is part of the realism.
 
 ## Where this goes
 
@@ -36,4 +36,4 @@ I am worried about where we go from here. Do directors have the final word on th
 
 There are several multiplexes near me. In all of them the exit sign sits under the screen itself, shining upward. Some have two. In my parents' house there is a cabinet under the screen. My beloved mother insists on putting ceramics on it to hide the cables, and some of those statues hide the subtitles.
 
-The revolution of the perfect experience will not arrive in a day. It may split the whole world of media in two: those who provide a mediocre experience — noise, bad sound, subtitles out of sync — and those who provide something much better. Perhaps even the perfect one.
+The revolution of the perfect experience will not arrive in a day. It may split the whole world of media in two: those who provide a mediocre experience, noise, bad sound, subtitles out of sync, and those who provide something much better. Perhaps even the perfect one.

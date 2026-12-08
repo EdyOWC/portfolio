@@ -1,5 +1,5 @@
 /* =========================================================
-   render.mjs — the whole site generator.
+   render.mjs, the whole site generator.
    Pure functions: content.json in, { path: html } out.
    Used by build.mjs (Node) and by build.html (browser).
    ========================================================= */
@@ -101,13 +101,13 @@ function filters(pages) {
 
 /* ---------- blocks ---------- */
 
-function gate({ src, title, ratio, tall, caption, note, kind, poster, defer }, extra = '') {
-  const shape = tall ? ' gate--tall' : (ratio === '1/1' ? ' gate--square' : '');
+function gate({ src, title, ratio, tall, short, caption, note, kind, poster, defer }, extra = '') {
+  const shape = short ? ' gate--short' : (tall ? ' gate--tall' : (ratio === '1/1' ? ' gate--square' : ''));
   /* Tours and apps load straight away: the whole point is that the work runs
      inside the page. Video is deferred behind its own thumbnail, because a
      player that loads unbidden is just weight. */
   const stage = defer
-    ? `<button class="gate__open" type="button"${poster ? ` style="background-image:url(${esc(poster)})"` : ''}>
+    ? `<button class="gate__open" type="button"${poster ? ` style="background-image:${String(poster).split('|').map(x => `url(${esc(x)})`).join(',')}"` : ''}>
         <span class="gate__glyph" aria-hidden="true"></span>
         <span class="gate__label">${esc(title || 'Play')}</span>
         <span class="gate__host">${esc(kind || host(src))}</span>
@@ -186,7 +186,14 @@ function block(b, page) {
         b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}</div>`;
 
     case 'youtube':
-      return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1`, title: b.title, caption: b.caption, kind: 'YouTube', poster: `https://i.ytimg.com/vi/${b.id}/maxresdefault.jpg`, defer: true });
+      /* A Short is shot upright, so it gets an upright frame and the portrait
+         still: nothing boxed in at the sides. */
+      return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1`, title: b.title,
+        caption: b.caption, kind: 'YouTube', short: !!b.short,
+        poster: b.poster ? u(b.poster)
+          : (b.short ? `https://i.ytimg.com/vi/${b.id}/oardefault.jpg|https://i.ytimg.com/vi/${b.id}/hq720.jpg`
+                     : `https://i.ytimg.com/vi/${b.id}/maxresdefault.jpg`),
+        defer: true });
 
     case 'vimeo':
       return gate({ src: `https://player.vimeo.com/video/${b.id}`, title: b.title, caption: b.caption, kind: 'Vimeo', defer: true });
@@ -444,14 +451,14 @@ export function renderPage(data, page) {
   const section = data.sections.find(x => x.id === page.section);
   const navHref = section ? u(section.slug) : u('/');
 
-  /* Some works are not articles about a thing — they are the thing. Those
+  /* Some works are not articles about a thing, they are the thing. Those
      set layout:"landing" and get their own hero instead of the title block,
      so arriving here is arriving at the work itself. */
   if (page.layout === 'landing') {
     const bs = page.blocks || [];
     return [
       head(data, {
-        title: `${page.title} — ${s.name}`,
+        title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
         image: page.cover, lang: page.lang || s.lang, theme: page.theme
@@ -482,7 +489,7 @@ export function renderPage(data, page) {
 
   return [
     head(data, {
-      title: `${page.title} — ${s.name}`,
+      title: `${page.title}, ${s.name}`,
       description: page.description || s.description,
       path: `${page.slug}/index.html`,
       image: page.cover,
@@ -517,7 +524,7 @@ export function renderSection(data, section) {
   const pages = data.pages.filter(p => p.section === section.id).sort(byYear);
   return [
     head(data, {
-      title: `${section.title} — ${s.name}`,
+      title: `${section.title}, ${s.name}`,
       description: section.intro || s.description,
       path: `${section.slug}/index.html`
     }),
@@ -538,7 +545,7 @@ export function renderSection(data, section) {
 /* ---------- the chain reaction ---------- */
 /* Each station is one link. The mechanism is inline SVG so it can be
    animated with a class, and every part that moves is driven by a CSS
-   transition — the page stays still for anyone who asks it to. */
+   transition, the page stays still for anyone who asks it to. */
 /* ---------------------------------------------------------------
    The bench. Eight pieces of kit, each one standing for the work it
    made. Drawn as one set: same weight of line, same flat fills, the
@@ -722,7 +729,7 @@ export function renderHome(data) {
   const diarySection = data.sections.find(x => x.id === 'diaries');
 
   return [
-    head(data, { title: `${s.name} — ${s.tagline}`, description: s.description, path: 'index.html' }),
+    head(data, { title: `${s.name}, ${s.tagline}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
     `<main id="main">
   <div class="splat" aria-hidden="true" data-src="${u('assets/video/')}"></div>
@@ -767,7 +774,7 @@ export function renderAboutIndex(data) {
   const s = data.site;
   const pages = data.pages.filter(p => p.section === 'about');
   return [
-    head(data, { title: `About — ${s.name}`, description: s.description, path: 'about/index.html' }),
+    head(data, { title: `About, ${s.name}`, description: s.description, path: 'about/index.html' }),
     mast(data, '/about'),
     `<main id="main"><div class="wrap">
   <div class="phead">
@@ -789,7 +796,7 @@ export function renderAboutIndex(data) {
 export function renderContact(data) {
   const s = data.site;
   return [
-    head(data, { title: `Contact — ${s.name}`, description: `Get in touch with ${s.name}, ${s.location}.`, path: 'contact/index.html' }),
+    head(data, { title: `Contact, ${s.name}`, description: `Get in touch with ${s.name}, ${s.location}.`, path: 'contact/index.html' }),
     mast(data, '/contact'),
     `<main id="main"><div class="wrap">
   <div class="phead">
@@ -829,7 +836,7 @@ export function renderContact(data) {
 export function renderThanks(data) {
   const s = data.site;
   return [
-    head(data, { title: `Message sent — ${s.name}`, description: 'Thank you.', path: 'thanks/index.html' }),
+    head(data, { title: `Message sent, ${s.name}`, description: 'Thank you.', path: 'thanks/index.html' }),
     mast(data, '/contact'),
     `<main id="main"><div class="wrap"><div class="phead">
   <h1>Message sent</h1>
@@ -842,7 +849,7 @@ export function renderThanks(data) {
 export function render404(data) {
   const s = data.site;
   return [
-    head(data, { title: `Not found — ${s.name}`, description: 'Page not found.', path: '404.html' }),
+    head(data, { title: `Not found, ${s.name}`, description: 'Page not found.', path: '404.html' }),
     mast(data, ''),
     `<main id="main"><div class="wrap"><div class="phead">
   <h1>No page at this address</h1>
@@ -897,7 +904,7 @@ export function buildAll(data) {
   for (const page of data.pages) {
     /* Some works already exist as a finished page of their own. Those are
        served verbatim from static/raw/ rather than poured into the article
-       template — the page is the work, not a write-up about it. */
+       template, the page is the work, not a write-up about it. */
     if (page.rawPage) continue;
     out[`${page.slug}/index.html`] = renderPage(data, page);
   }

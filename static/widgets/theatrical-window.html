@@ -58,7 +58,7 @@ function empty() {
   root.innerHTML =
     '<div class="empty">' +
     '<p>This chart draws itself from <code>static/data/theatrical-window.csv</code>, which is still empty.</p>' +
-    '<p>Paste the seminar table in as <code>year,film,weeks</code> — one row per year, 1980 to 2024 — and the chart appears on the next build. I have not invented numbers to fill it.</p>' +
+    '<p>Paste the seminar table in as <code>year,film,weeks</code>, one row per year, 1980 to 2024, and the chart appears on the next build. I have not invented numbers to fill it.</p>' +
     '</div>';
   readout.textContent = '';
 }
@@ -89,7 +89,7 @@ function draw(rows) {
     var h = d.weeks / maxW * (H - PADT - PADB);
     svg.push('<rect class="bar" data-i="' + i + '" x="' + (PADL + i * bw) + '" y="' +
       (H - PADB - h) + '" width="' + Math.max(bw - 1.5, 1) + '" height="' + h + '">' +
-      '<title>' + d.year + ' — ' + d.film + ', ' + d.weeks + ' weeks</title></rect>');
+      '<title>' + d.year + ', ' + d.film + ', ' + d.weeks + ' weeks</title></rect>');
   });
   svg.push('</svg>');
   root.innerHTML = '<div class="chart">' + svg.join('') + '</div>';
@@ -104,7 +104,7 @@ function draw(rows) {
     var d = rows[+b.dataset.i];
     Array.prototype.forEach.call(root.querySelectorAll('.bar'), function (x) { x.classList.remove('sel'); });
     b.classList.add('sel');
-    readout.innerHTML = '<b>' + d.year + '</b> — ' + d.film + ' stayed in cinemas for <b>' +
+    readout.innerHTML = '<b>' + d.year + '</b>, ' + d.film + ' stayed in cinemas for <b>' +
       d.weeks + ' weeks</b>.';
   });
 }

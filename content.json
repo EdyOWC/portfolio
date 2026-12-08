@@ -9,7 +9,7 @@
     "email": "odedstr95@gmail.com",
     "location": "Tel Aviv, Israel",
     "ogImage": "assets/img/og-default.jpg",
-    "epigraph": "“The limit does not exist.” — Cady Heron",
+    "epigraph": "“The limit does not exist.”, Cady Heron",
     "social": [
       {
         "label": "LinkedIn",
@@ -56,7 +56,7 @@
         ],
         [
           "Training",
-          "B.A. Film and Television, M.F.A. Digital Media — Steve Tisch School, Tel Aviv University"
+          "B.A. Film and Television, M.F.A. Digital Media, Steve Tisch School, Tel Aviv University"
         ],
         [
           "Working in",
@@ -69,8 +69,8 @@
       ],
       "heroEmbed": {
         "src": "https://dzc-demo.odedstrauss.com/",
-        "title": "Dizengoff Center — 360° virtual tour demo",
-        "caption": "Dizengoff Center, Tel Aviv — twenty-five panoramas, one entrance to Lev Cinema.",
+        "title": "Dizengoff Center, 360° virtual tour demo",
+        "caption": "Dizengoff Center, Tel Aviv, twenty-five panoramas, one entrance to Lev Cinema.",
         "href": "/dizengoff-center-virtual-tour-demo",
         "poster": "assets/img/dizengoff-cover.jpg"
       },
@@ -111,7 +111,7 @@
           "slug": "past-events",
           "accent": "#F59E0B",
           "label": "Interactive exhibition",
-          "caption": "Exhibitions, festivals, competitions — the things that had an audience.",
+          "caption": "Exhibitions, festivals, competitions, the things that had an audience.",
           "hit": {
             "x": 48,
             "y": 9,
@@ -133,7 +133,7 @@
             "Education"
           ],
           "caption": "Guess Who, played with the 120 members of the Knesset.",
-          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker — gender, region, list, committees, attendance. The board follows the seating of the plenum. Runs live at guesswhoknesset.com.",
+          "blurb": "A free browser game: the computer picks a member of the Knesset and you narrow it down with yes/no questions through the Speaker, gender, region, list, committees, attendance. The board follows the seating of the plenum. Runs live at guesswhoknesset.com.",
           "hit": {
             "x": 13,
             "y": 35,
@@ -222,7 +222,7 @@
       "slug": "media-diaries",
       "title": "Media Diaries",
       "heading": "Media Diaries",
-      "intro": "I studied digital media and film. These are notes on projects, events, data and the state of the industry — some in English, some in Hebrew.",
+      "intro": "I studied digital media and film. These are notes on projects, events, data and the state of the industry, some in English, some in Hebrew.",
       "layout": "poster"
     },
     {
@@ -246,7 +246,7 @@
     {
       "slug": "dizengoff-center-virtual-tour-demo",
       "section": "work",
-      "title": "Dizengoff Center — Virtual tour demo",
+      "title": "Dizengoff Center: Virtual tour demo",
       "year": "2026",
       "tags": [
         "360°",
@@ -254,13 +254,13 @@
         "Commercial"
       ],
       "featured": true,
-      "description": "A 360° virtual tour demo shot inside Dizengoff Center, Tel Aviv — 25 panoramas from the entrance to Lev Cinema.",
+      "description": "A 360° virtual tour demo shot inside Dizengoff Center, Tel Aviv, 25 panoramas from the entrance to Lev Cinema.",
       "cover": "assets/img/dizengoff-cover.png",
       "blocks": [
         {
           "type": "text",
           "dir": "rtl",
-          "body": "אני מקים עסק חדש לסיורים וירטואליים ב-360. לאחר שצילמתי הופעות במצלמת 360, חופה עבור חברים, ראיונות משפחתיים, טיולים, וכמה פרויקטים אינטראקטיביים — אני יוצא לדרך חדשה והחלטתי לקפוץ למים העמוקים.\n\nהחלטתי שהמקום הטוב ביותר להתחיל ממנו הוא דיזנגוף סנטר — מקום שהזמן עובד לטובתו ותמיד נראה צעיר, חדשני ובועט.\n\nביקשתי ממחלקת השיווק אישור לצלם הדגמה קצרה במרחב הקניון — מאחת הכניסות ועד לקולנוע לב. משהו כמו 25 תמונות, שעה של צילום. חבר שהגיע לעזור פתר התנגדויות של בעלי חנויות וסקרנים אחרים, ומנע ניסיונות לגנוב. בצילום כל תמונה היינו צריכים להתחבא כדי לא להופיע בכולן.\n\nאחר כך פניתי למעצבת גראפית שאני מכיר כדי להסתיר מצלמות אבטחה, לטשטש פנים של מבקרים בקניון וגם כדי להעלים את החצובה עליה המצלמה עמדה.\n\nלבסוף סידרתי את התמונות בפלטפורמה לסיורים וירטואליים וחיברתי ביניהן. אתם מוזמנים לקפוץ לביקור בסנטר:"
+          "body": "אני מקים עסק חדש לסיורים וירטואליים ב-360. לאחר שצילמתי הופעות במצלמת 360, חופה עבור חברים, ראיונות משפחתיים, טיולים, וכמה פרויקטים אינטראקטיביים, אני יוצא לדרך חדשה והחלטתי לקפוץ למים העמוקים.\n\nהחלטתי שהמקום הטוב ביותר להתחיל ממנו הוא דיזנגוף סנטר, מקום שהזמן עובד לטובתו ותמיד נראה צעיר, חדשני ובועט.\n\nביקשתי ממחלקת השיווק אישור לצלם הדגמה קצרה במרחב הקניון, מאחת הכניסות ועד לקולנוע לב. משהו כמו 25 תמונות, שעה של צילום. חבר שהגיע לעזור פתר התנגדויות של בעלי חנויות וסקרנים אחרים, ומנע ניסיונות לגנוב. בצילום כל תמונה היינו צריכים להתחבא כדי לא להופיע בכולן.\n\nאחר כך פניתי למעצבת גראפית שאני מכיר כדי להסתיר מצלמות אבטחה, לטשטש פנים של מבקרים בקניון וגם כדי להעלים את החצובה עליה המצלמה עמדה.\n\nלבסוף סידרתי את התמונות בפלטפורמה לסיורים וירטואליים וחיברתי ביניהן. אתם מוזמנים לקפוץ לביקור בסנטר:"
         }
       ],
       "rawPage": "raw/dizengoff-center-virtual-tour-demo.html",
@@ -288,11 +288,11 @@
         },
         {
           "type": "text",
-          "body": "Guess Who Knesset is a free browser game. The computer picks one of the 120 members of the Knesset and you narrow it down with yes/no questions — gender, where they are from, which list they ran on, which committees they sit on, which languages they speak. The board follows the seating of the plenum rather than a flat grid, so a game teaches the shape of the house along with the faces in it."
+          "body": "Guess Who Knesset is a free browser game. The computer picks one of the 120 members of the Knesset and you narrow it down with yes/no questions, gender, where they are from, which list they ran on, which committees they sit on, which languages they speak. The board follows the seating of the plenum rather than a flat grid, so a game teaches the shape of the house along with the faces in it."
         },
         {
           "type": "text",
-          "body": "It is built for Hebrew speakers and runs right to left, with the flip-down card shelves of the board game it is named after. It carries no bloc labels and takes no side. The point is to get to know a parliament that turns over a great deal from one election to the next — which is also why the name carries no Knesset number: the game outlives any one of them."
+          "body": "It is built for Hebrew speakers and runs right to left, with the flip-down card shelves of the board game it is named after. It carries no bloc labels and takes no side. The point is to get to know a parliament that turns over a great deal from one election to the next, which is also why the name carries no Knesset number: the game outlives any one of them."
         },
         {
           "type": "text",
@@ -313,7 +313,7 @@
     {
       "slug": "memory-room-vr",
       "section": "work",
-      "title": "Memory Room — VR",
+      "title": "Memory Room: VR",
       "year": "2025",
       "tags": [
         "VR",
@@ -330,16 +330,16 @@
         },
         {
           "type": "text",
-          "body": "“Memory Room” is an interactive virtual reality experience that was submitted as my final project in the Digital Media program at Tel Aviv University’s Tisch Film School. The project was supported by the Blavatnik Foundation.\n\n“Memory Room” features the semi-autobiographical story of myself, as a soldier who fought in the Iron Swords war in the Gaza strip. In the beginning, Ofra tells us that her son, Oded, was killed in action during the war. She organized his room as a memorial space for him — something not widely done in Israel, although very discussed by media. We, as players, can visit Oded’s room. We can play his CD collection, read his notes, wear his sunglasses, light a candle and even hear his official life story voiced by Dan Kaner. Every item in the room was made from real objects in my bedroom at my parents’ house."
+          "body": "“Memory Room” is an interactive virtual reality experience that was submitted as my final project in the Digital Media program at Tel Aviv University’s Tisch Film School. The project was supported by the Blavatnik Foundation.\n\n“Memory Room” features the semi-autobiographical story of myself, as a soldier who fought in the Iron Swords war in the Gaza strip. In the beginning, Ofra tells us that her son, Oded, was killed in action during the war. She organized his room as a memorial space for him, something not widely done in Israel, although very discussed by media. We, as players, can visit Oded’s room. We can play his CD collection, read his notes, wear his sunglasses, light a candle and even hear his official life story voiced by Dan Kaner. Every item in the room was made from real objects in my bedroom at my parents’ house."
         },
         {
           "type": "youtube",
           "id": "nmSn8veBRbw",
-          "title": "Memory Room — VR walkthrough"
+          "title": "Memory Room, VR walkthrough"
         },
         {
           "type": "text",
-          "body": "During that visit we hear Ofra’s notes regarding our behaviour — she may encourage us to do something or tell us more about Oded’s life. By walking outside the room, we learn that Oded wasn’t the first one in the family to fall in a war: Ofra’s brother, Reuveni, was killed a few decades earlier. Combining these two tragedies, we also wonder about her character as a sister and a mother, old scars and new wounds."
+          "body": "During that visit we hear Ofra’s notes regarding our behaviour, she may encourage us to do something or tell us more about Oded’s life. By walking outside the room, we learn that Oded wasn’t the first one in the family to fall in a war: Ofra’s brother, Reuveni, was killed a few decades earlier. Combining these two tragedies, we also wonder about her character as a sister and a mother, old scars and new wounds."
         },
         {
           "type": "gallery",
@@ -356,7 +356,7 @@
         },
         {
           "type": "text",
-          "body": "Unlike other memorial spaces, this experience invites us to do, and by doing we reveal a hidden plot: Oded’s inside thoughts and self-disappointments, his locked-away will, Ofra’s inner thoughts while waiting for any kind of news, and the end of the story. The more we do, the more we discover.\n\nIn reality, after serving nine months in the war across three tours, I was finally able to create my project for my master’s degree. The previous concept I had pre-war was very ambitious, and titled by a few of my lecturers “the biggest project ever pitched in our program”. From that idea remained only the [demo for a futuristic apartment](/one-world-city). It was influenced by Covid-19 as the most important event of our times. After October 7th, when 1,163 people were massacred, including my high school teacher Ravid Katz, I was called for duty. Although my political views didn’t change, the artistic needs along with the attention for topics changed. So many projects were asking how to honour and remember, using mostly the physical environment. Therefore, my decision to create another project emerged.\n\nI see myself as a person who allows others to joke with him. I thought that if I chose a real soldier who died, visitors would feel uncomfortable moving objects in the room, even though it can reset with a simple press of a button. In addition, I had a unique story to tell — the will is real. I wrote it in the first days of war to ensure that my belongings would do good. By telling my squad about that paper, they stopped ignoring me and started to care for me. We came from polarized parts of society, and were united by fear, beliefs, goals, and laughter (with hours of backgammon games).\n\nFor more on the user-experience design of the project, see my [UX diaries](/memory-room)."
+          "body": "Unlike other memorial spaces, this experience invites us to do, and by doing we reveal a hidden plot: Oded’s inside thoughts and self-disappointments, his locked-away will, Ofra’s inner thoughts while waiting for any kind of news, and the end of the story. The more we do, the more we discover.\n\nIn reality, after serving nine months in the war across three tours, I was finally able to create my project for my master’s degree. The previous concept I had pre-war was very ambitious, and titled by a few of my lecturers “the biggest project ever pitched in our program”. From that idea remained only the [demo for a futuristic apartment](/one-world-city). It was influenced by Covid-19 as the most important event of our times. After October 7th, when 1,163 people were massacred, including my high school teacher Ravid Katz, I was called for duty. Although my political views didn’t change, the artistic needs along with the attention for topics changed. So many projects were asking how to honour and remember, using mostly the physical environment. Therefore, my decision to create another project emerged.\n\nI see myself as a person who allows others to joke with him. I thought that if I chose a real soldier who died, visitors would feel uncomfortable moving objects in the room, even though it can reset with a simple press of a button. In addition, I had a unique story to tell, the will is real. I wrote it in the first days of war to ensure that my belongings would do good. By telling my squad about that paper, they stopped ignoring me and started to care for me. We came from polarized parts of society, and were united by fear, beliefs, goals, and laughter (with hours of backgammon games).\n\nFor more on the user-experience design of the project, see my [UX diaries](/memory-room)."
         },
         {
           "type": "gallery",
@@ -427,7 +427,7 @@
       "blocks": [
         {
           "type": "text",
-          "body": "In 2023 I co-directed the exhibit and competition of Digital Media at the Tel Aviv International Student Film Festival (TISFF), held at the Tel Aviv Cinematheque. Collaborating with Naomi Marchese, our team — a technical producer and ten volunteers — curated a selection of VR experiences, short animated films and video games. The role let me develop skills in managing and presenting a wide range of digital media projects."
+          "body": "In 2023 I co-directed the exhibit and competition of Digital Media at the Tel Aviv International Student Film Festival (TISFF), held at the Tel Aviv Cinematheque. Collaborating with Naomi Marchese, our team, a technical producer and ten volunteers, curated a selection of VR experiences, short animated films and video games. The role let me develop skills in managing and presenting a wide range of digital media projects."
         },
         {
           "type": "gallery",
@@ -540,7 +540,7 @@
         },
         {
           "type": "todo",
-          "body": "Two things on this page still need you. Five images are referenced (exodus-01 to exodus-05); Adobe's CDN is unreachable from the build, so they need uploading. And all three videos above are hosted on Adobe's servers — re-upload them to YouTube and switch the blocks to @youtube before you cancel."
+          "body": "Two things on this page still need you. Five images are referenced (exodus-01 to exodus-05); Adobe's CDN is unreachable from the build, so they need uploading. And all three videos above are hosted on Adobe's servers, re-upload them to YouTube and switch the blocks to @youtube before you cancel."
         }
       ],
       "text": "exodus",
@@ -559,7 +559,7 @@
         "Experimental film",
         "Research"
       ],
-      "description": "An experimental short film about the single frame as the atom of cinema — 840 frames, each the most memorable moment of every film I have seen.",
+      "description": "An experimental short film about the single frame as the atom of cinema, 840 frames, each the most memorable moment of every film I have seen.",
       "cover": "assets/img/mvp-cover.jpg",
       "blocks": [
         {
@@ -601,23 +601,23 @@
         {
           "type": "youtube",
           "id": "8UrkKGNJp20",
-          "title": "Roko’s Basilisk — part 1",
+          "title": "Roko’s Basilisk, part 1",
           "caption": "חלק 1 בחוויה האינטראקטיבית"
         },
         {
           "type": "text",
-          "body": "Using the Tobii eye tracker, we can navigate to see different parts of the frame — like a head turn — and choose the path of the narrative we wish to watch, as a branching story."
+          "body": "Using the Tobii eye tracker, we can navigate to see different parts of the frame, like a head turn, and choose the path of the narrative we wish to watch, as a branching story."
         },
         {
           "type": "gallery",
           "images": [
             {
               "src": "assets/img/roko-01.jpg",
-              "alt": "Roko’s Basilisk — the chair"
+              "alt": "Roko’s Basilisk, the chair"
             },
             {
               "src": "assets/img/roko-02.jpg",
-              "alt": "Roko’s Basilisk — eye tracking setup"
+              "alt": "Roko’s Basilisk, eye tracking setup"
             }
           ]
         },
@@ -705,7 +705,7 @@
         "Editing",
         "Data video"
       ],
-      "description": "Fifteen years of work in one page — from a garage olive-oil commercial in 2012 to interactive art in Unity.",
+      "description": "Fifteen years of work in one page, from a garage olive-oil commercial in 2012 to interactive art in Unity.",
       "cover": "assets/img/old-works-cover.jpg",
       "blocks": [
         {
@@ -745,9 +745,9 @@
         {
           "type": "embed",
           "src": "https://www-ccv.adobe.io/v1/player/ccv/NM_vcx6e83_/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Running bars — sizes of cities in Israel",
+          "title": "Running bars, sizes of cities in Israel",
           "ratio": "16/9",
-          "caption": "2020. I discovered a video format called running bars and watched several a day for weeks. Most were about army sizes or best-selling products outside my country, so I made one about the sizes of cities in Israel. The census updates roughly every five years, which made it hard. About a month of work — and it shows things like the rise and fall of Haifa.",
+          "caption": "2020. I discovered a video format called running bars and watched several a day for weeks. Most were about army sizes or best-selling products outside my country, so I made one about the sizes of cities in Israel. The census updates roughly every five years, which made it hard. About a month of work, and it shows things like the rise and fall of Haifa.",
           "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
         },
         {
@@ -763,7 +763,7 @@
           "src": "https://www-ccv.adobe.io/v1/player/ccv/8tF9hSz-hog/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
           "title": "Family at the sea",
           "ratio": "16/9",
-          "caption": "2014. One day my extended family went to the sea. I noticed my cousin digging a hole while my father watched for a moment before walking away. At home I started experimenting with the digital image — no formal training, pure experimentation. Breaking away from realism felt avant-garde.",
+          "caption": "2014. One day my extended family went to the sea. I noticed my cousin digging a hole while my father watched for a moment before walking away. At home I started experimenting with the digital image, no formal training, pure experimentation. Breaking away from realism felt avant-garde.",
           "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
         },
         {
@@ -792,14 +792,14 @@
         },
         {
           "type": "text",
-          "body": "Roaming from filmmaking, curating for festivals and cinema clubs, to the other end of making AI art, rolling out as a creative technologist and UX designer. His work deals with love, fear, the desire for inventions, and the quest for the unknown future.\n\nAfter graduating from Tel Aviv University with a B.A. at the Steve Tisch School of Film and Television, he continued to an M.F.A. in Digital Media directing and producing. While doing so, Oded was a research assistant to Dr. David Gurevitz on his book “Kafka’s America” (2024), a teaching assistant at the College of Management, and a representative of the students’ association at TAU.\n\nRecently he completed two projects: the first is about torture, using a DIY chair, 180-degree film and an eye-tracking controller; the second is an experimental short film containing an enormous number of frames, testing the ability to recognize content and to appreciate the frame as the basic unit of cinema.\n\nAlthough Oded feels festivals are his territory — he won two prizes for a short film at the age of 18 — his other nature is experimenting with new ideas about the cinematic world, whether messing with the shape and length of frames or with the affordances of XR and AI.\n\nAs a game developer, Oded led a team to create [Exodus](/exodus), a short video game where we save the Israelites by finding Moses’ staff through conversations with AI NPCs who each tell their version of the biblical exodus. It is not his first time as a team leader."
+          "body": "Roaming from filmmaking, curating for festivals and cinema clubs, to the other end of making AI art, rolling out as a creative technologist and UX designer. His work deals with love, fear, the desire for inventions, and the quest for the unknown future.\n\nAfter graduating from Tel Aviv University with a B.A. at the Steve Tisch School of Film and Television, he continued to an M.F.A. in Digital Media directing and producing. While doing so, Oded was a research assistant to Dr. David Gurevitz on his book “Kafka’s America” (2024), a teaching assistant at the College of Management, and a representative of the students’ association at TAU.\n\nRecently he completed two projects: the first is about torture, using a DIY chair, 180-degree film and an eye-tracking controller; the second is an experimental short film containing an enormous number of frames, testing the ability to recognize content and to appreciate the frame as the basic unit of cinema.\n\nAlthough Oded feels festivals are his territory, he won two prizes for a short film at the age of 18, his other nature is experimenting with new ideas about the cinematic world, whether messing with the shape and length of frames or with the affordances of XR and AI.\n\nAs a game developer, Oded led a team to create [Exodus](/exodus), a short video game where we save the Israelites by finding Moses’ staff through conversations with AI NPCs who each tell their version of the biblical exodus. It is not his first time as a team leader."
         },
         {
           "type": "credits",
           "rows": [
             [
               "Roles",
-              "From scriptwriting to code writing and everything in between — turning an idea or a dream into a meaningful experience for a broad audience"
+              "From scriptwriting to code writing and everything in between, turning an idea or a dream into a meaningful experience for a broad audience"
             ],
             [
               "Tools",
@@ -874,7 +874,7 @@
         },
         {
           "type": "text",
-          "body": "During four years of academic study I received several scholarships that let me give back to the community.\n\n2020: Perach — I taught science to children.\n\n2021–2022: Walking Together — tutoring freshmen at TAU.\n\n2023–2024: AICEO — lecturing about cinema to elderly people as part of the Jeckes Organization, where I still help from time to time.\n\nMy contributions were further recognized through scholarships awarded for my service in the IDF as an ex-combat soldier. In 2014, right after Operation Protective Edge, I dedicated half a year to pre-military service in Ashdod as a youth movement guide."
+          "body": "During four years of academic study I received several scholarships that let me give back to the community.\n\n2020: Perach, I taught science to children.\n\n2021–2022: Walking Together, tutoring freshmen at TAU.\n\n2023–2024: AICEO, lecturing about cinema to elderly people as part of the Jeckes Organization, where I still help from time to time.\n\nMy contributions were further recognized through scholarships awarded for my service in the IDF as an ex-combat soldier. In 2014, right after Operation Protective Edge, I dedicated half a year to pre-military service in Ashdod as a youth movement guide."
         },
         {
           "type": "gallery",
@@ -907,7 +907,7 @@
         "Kangaruu360"
       ],
       "featured": true,
-      "description": "A short attempt at a 360° tour of my apartment — Kuula first, then Marzipano, and lately my own Kangaruu360.",
+      "description": "A short attempt at a 360° tour of my apartment, Kuula first, then Marzipano, and lately my own Kangaruu360.",
       "cover": "assets/img/virtual-tour-cover-2.jpg",
       "blocks": [
         {
@@ -940,7 +940,7 @@
             {
               "src": "assets/img/vt-1.jpg",
               "alt": "360° frame of the apartment, straight out of the camera",
-              "caption": "from: Kuula — equirectangular, before the tour software cuts it into tiles."
+              "caption": "from: Kuula, equirectangular, before the tour software cuts it into tiles."
             },
             {
               "src": "assets/img/vt-2.jpg",
@@ -981,7 +981,7 @@
     {
       "slug": "jeanne-dielman-floor-plan",
       "section": "lab",
-      "title": "Jeanne Dielman — Floor Plan",
+      "title": "Jeanne Dielman: Floor Plan",
       "year": "2026",
       "tags": [
         "Reconstruction",
@@ -994,10 +994,10 @@
         {
           "type": "embed",
           "src": "https://jeanne-dielman.netlify.app/",
-          "title": "Jeanne Dielman — floor plan",
+          "title": "Jeanne Dielman, floor plan",
           "tall": true,
           "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL — I guessed it from the project name. Replace it with the real one if it differs."
+          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
         },
         {
           "type": "todo",
@@ -1024,7 +1024,7 @@
         {
           "type": "text",
           "dir": "ltr",
-          "body": "People started making laughs about Nolan standard — watching the film on tiny screens, outdoors or just projecting the film on objects."
+          "body": "People started making laughs about Nolan standard, watching the film on tiny screens, outdoors or just projecting the film on objects."
         },
         {
           "type": "image",
@@ -1051,7 +1051,8 @@
           "type": "youtube",
           "id": "tQe0NgqA4T0",
           "title": "The Potatodyssey",
-          "caption": ""
+          "caption": "",
+          "short": true
         },
         {
           "type": "credits",
@@ -1084,7 +1085,7 @@
         "Cinema",
         "Charts"
       ],
-      "description": "Film data visualisation — Best Picture budgets and directors’ runtimes. The charts are live; drag and hover them.",
+      "description": "Film data visualisation, Best Picture budgets and directors’ runtimes. The charts are live; drag and hover them.",
       "cover": "assets/img/lab-cutting-room.jpg",
       "blocks": [
         {
@@ -1093,7 +1094,7 @@
           "title": "The Cutting Room",
           "tall": true,
           "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL — I guessed it from the project name. Replace it with the real one if it differs."
+          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
         },
         {
           "type": "todo",
@@ -1155,7 +1156,7 @@
           "title": "Punch Analyzer",
           "tall": true,
           "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL — I guessed it from the project name. Replace it with the real one if it differs."
+          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
         },
         {
           "type": "todo",
@@ -1233,7 +1234,7 @@
         {
           "type": "todo",
           "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מהעמוד המקורי. שווה לשנות את ה-slug למשהו קריא — ולהוסיף redirect מהישן."
+          "body": "העתק לכאן את הטקסט מהעמוד המקורי. שווה לשנות את ה-slug למשהו קריא, ולהוסיף redirect מהישן."
         }
       ],
       "cover": "assets/img/diary-16a4650c788ab5.jpg",
@@ -1349,7 +1350,7 @@
       "title": "הוט 2026: כנס האופטימיות של הקולנוע",
       "year": "2026",
       "lang": "he",
-      "description": "דו\"ח מאירוע חשיפת סרטי 2026 של הוט סינמה — מה מפיצים מבטיחים לשנה הבאה.",
+      "description": "דו\"ח מאירוע חשיפת סרטי 2026 של הוט סינמה, מה מפיצים מבטיחים לשנה הבאה.",
       "blocks": [],
       "text": "hot-2026",
       "tags": [
@@ -1383,9 +1384,9 @@
     {
       "slug": "memory-room",
       "section": "diaries",
-      "title": "Memory Room — UX diaries",
+      "title": "Memory Room: UX diaries",
       "year": "2025",
-      "description": "The UX and world-building behind Memory Room — the candle, the notes, the shirts, the QR code in VR and the balls you shoot by speaking.",
+      "description": "The UX and world-building behind Memory Room, the candle, the notes, the shirts, the QR code in VR and the balls you shoot by speaking.",
       "blocks": [],
       "text": "memory-room",
       "tags": [
@@ -1436,7 +1437,7 @@
     {
       "slug": "information-and-media-it-sounds-better-in-hebrew",
       "section": "diaries",
-      "title": "Information and Media — It Sounds Better in Hebrew",
+      "title": "Information and Media: It Sounds Better in Hebrew",
       "year": "2026",
       "description": "A diary entry.",
       "blocks": [
@@ -1457,7 +1458,7 @@
       "section": "diaries",
       "title": "1022 Films",
       "year": "2025",
-      "description": "Every film I have ever seen, counted and sorted by decade — and what the shape of that curve says.",
+      "description": "Every film I have ever seen, counted and sorted by decade, and what the shape of that curve says.",
       "blocks": [],
       "cover": "assets/img/diary-1022-films.jpg",
       "tags": [
@@ -1534,9 +1535,9 @@
     {
       "slug": "rokus-basilisk-1",
       "section": "diaries",
-      "title": "Roko’s Basilisk — diary",
+      "title": "Roko’s Basilisk: diary",
       "year": "2022",
-      "description": "The UX thinking behind the eye-tracked interrogation chair — and why the music loops every nine seconds.",
+      "description": "The UX thinking behind the eye-tracked interrogation chair, and why the music loops every nine seconds.",
       "blocks": [],
       "text": "rokus-basilisk-diary",
       "tags": [

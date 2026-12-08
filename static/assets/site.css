@@ -1342,7 +1342,11 @@ body[data-theme="chat"] {
   background: #63F183;
   color: var(--ink);
 }
-body[data-theme="chat"]::before { background: #63F183; }
+body[data-theme="chat"]::before {
+  background: #63F183 url("img/chat-doodles.jpg") repeat top left;
+  background-size: 740px auto;
+  opacity: 1;
+}
 body[data-theme="chat"]::after { content: none; }
 body[data-theme="chat"] .mast { background: rgba(99,241,131,.93); border-bottom: 1px solid var(--rule); }
 body[data-theme="chat"] .mast__name,
@@ -1370,3 +1374,21 @@ body[data-theme="chat"] .gate__bar a:hover, body[data-theme="chat"] .gate__bar b
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .bigbtn a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(2,42,85,.28); }
+
+/* An upright video sits in an upright frame, filled edge to edge, with the
+   play mark of the service it comes from. */
+.gate--short { max-width: 420px; margin-inline: auto; }
+.gate--short .gate__stage { aspect-ratio: 9 / 16; }
+.gate--short .gate__open { background-size: cover; background-position: center; }
+.gate--short .gate__label, .gate--short .gate__host { display: none; }
+.gate--short .gate__glyph {
+  width: 72px; height: 50px; border: 0; border-radius: 14px;
+  background: #FF0033; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.gate--short .gate__glyph::before {
+  content: ''; position: absolute; inset: 0; margin: auto;
+  width: 0; height: 0; border: 0;
+  border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+  transform: translateX(3px);
+}
+.gate--short .gate__open:hover .gate__glyph { transform: scale(1.08); background: #FF1A47; }
