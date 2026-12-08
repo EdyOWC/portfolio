@@ -1166,16 +1166,69 @@
       "title": "Crowdsourced Photogrammetry",
       "year": "2026",
       "tags": [
-        "360°"
+        "360°",
+        "Photogrammetry",
+        "3D"
       ],
-      "description": "Building 3D models from crowd-sourced photographs.",
+      "description": "Can you rebuild the Statue of Liberty in 3D from pictures other people already took?",
       "cover": "assets/img/lab-photogrammetry.gif",
       "blocks": [
         {
-          "type": "todo",
-          "body": "Paste the text from odedstrauss.com/crowdsourced-photogrammetry here. A model-viewer embed would work well on this page."
+          "type": "text",
+          "dir": "ltr",
+          "body": "We are flooded with images! Just open Instagram Stories and see for yourself. Honestly, how many times this week have you seen something cute, funny, or infuriating that you felt compelled to photograph? Perhaps you even uploaded it to the internet for \"eternal safekeeping.\""
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "When I travel abroad and reach hyper-touristic sites, I know there's no real reason for me to photograph the statue or the fountain. You can find infinite images of the Eiffel Tower, the Berlin Wall, the Colosseum in Rome, or the Sydney Opera House online, in gift shops, and in movies. Me taking a picture there won't make a bit of difference. I prefer to take in the atmosphere and move on to something authentic, something that will teach me something about the city, the world, and myself."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "From this starting point, a question emerged: \"Is it possible to reconstruct a 3D model of the Statue of Liberty using only media found online?\" To me, as someone who doesn't work in 3D modeling but appreciates the craft, high-quality models are the vanguard of modern media. You can do so many unique things with them, and the \"weight\" of a good model can be far more significant than that of a simple photo."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "At this stage, I had to define where the media mining would take place. I enlisted the help of two friends, Shaked Regev and Raz Manash. The idea was for each of us to mine from as many sources as possible: YouTube videos, Google Images, social media, Google Earth, Google Street View, and more."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "Because I wanted to gather the largest mass of sources possible, it turned out that one of us was less \"efficient\" at collecting bulk files. In this case, it was me; I manually screenshotted Google Street View and contributed only 9 images. Meanwhile, with a few simple clicks, one of my friends managed to download a two-and-a-half-minute video file containing 3,500 frames. After converting the video into individual images using VLC Player, we had 3,509 photos to feed into Reality Scan. The software is designed to take images with high overlap and reconstruct the 3D model depicted within them."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "After a long processing run, several issues emerged. I tried running it again and deleting unnecessary areas. The first discovery, which wasn't entirely surprising, was that the software easily reconstructed the front of the statue, but not the back. On one hand, this reveals a clear bias: most people photograph the statue from the front. On the other hand, it's a bit ironic considering the back of the statue isn't particularly complex."
+        },
+        {
+          "type": "image",
+          "src": "assets/img/sol-model.jpg",
+          "width": 480,
+          "alt": "The reconstructed 3D model of the Statue of Liberty",
+          "caption": "The Statue of Liberty 3D model, based on 3,500 images from video. 1.5M polygons. Made with Reality Scan."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "During the preparation for this experiment, I discovered I wasn't the first to have this idea. A 2009 study titled [Building Rome in a Day](https://grail.cs.washington.edu/rome/) did exactly what I was thinking of, but on a much larger scale. Using less sophisticated tools but significantly more labor, they collected about a million images from the web to digitally reconstruct parts of the city of Rome. They succeeded brilliantly."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "In the era of Big Data, I'm certainly not the first to say that there are incredible things we can do with online information. What my team did here is just another small taste of how today, you can choose not to take a photo and still create media. And yes, AI certainly has a part to play in that:"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/sol-tripo.jpg",
+          "width": 700,
+          "alt": "A text-to-model version of the Statue of Liberty",
+          "caption": "[Tripo](https://studio.tripo3d.ai/)'s \"Text to Model\" version of the Statue of Liberty."
         }
-      ]
+      ],
+      "opener": false
     },
     {
       "slug": "punch-analyzer",
@@ -1183,23 +1236,99 @@
       "title": "Punch Analyzer",
       "year": "2026",
       "tags": [
-        "Analysis",
-        "Comedy",
-        "Charts"
+        "Data visualization",
+        "UX",
+        "Tool"
       ],
-      "description": "A web system for analysing comedy content. The dashboard runs in the page.",
+      "description": "A room full of people, one big red button each, and a graph of exactly when a comedy lands.",
       "cover": "assets/img/lab-punch.jpg",
       "blocks": [
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "**The challenge.** I wanted to quantify \"funny.\" The goal was to gather a group of people to watch a comedy film and capture their reactions in real-time. I needed to know: Do jokes land at the same time for everyone? What is the \"punchline density\" of a film? Which scenes are the undisputed crowd-pleasers?"
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "After researching with Gemini, I realized that existing professional tools for continuous response measurement were either prohibitively expensive or not designed for simple, multi-user mobile interaction."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "**The solution.** Using a \"vibe coding\" approach, collaborating with Gemini for architecture and Claude for rapid code generation, I built a fully functional, cloud-synced analytics suite in just 3 hours."
+        },
+        {
+          "type": "heading",
+          "body": "The architecture"
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "**1. The remote (mobile UI).** Designed for zero friction. Users join via a session code, enter their name, and are presented with a single, massive red button. No distractions, just a tactile interface that records \"start\" and \"end\" timestamps of every laugh, complete with haptic feedback."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "**2. The host (control centre).** The director's view. The tester loads a local video file, monitors the real-time heartbeat of connected users, and triggers the session. As the movie plays, a live sidebar streams incoming punches from the audience, synced perfectly to the video's current playtime."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "**3. The analyzer (data visualisation).** This is where the magic happens. Post-screening, the system generates a dynamic heatmap graph. It doesn't just count clicks; it calculates audience overlap. The mountain graph grows taller and more opaque when the consensus is high, visually identifying the funniest peaks of the film. Data can also be exported to CSV for deep-dive statistical analysis."
+        },
+        {
+          "type": "image",
+          "src": "assets/img/punch-analyzer-ui.jpg",
+          "width": 640,
+          "alt": "The analyzer screen: punch intensity over movie time, top moments and participants",
+          "caption": "The analyzer: punch intensity across the film, the top moments, and who laughed when."
+        },
         {
           "type": "button",
           "href": "https://punch-analyzer.netlify.app/",
           "label": "Open Punch Analysis"
         },
         {
-          "type": "todo",
-          "body": "Paste the write-up for this project here, or move it into texts/<name>.md and set \"text\" on this page."
+          "type": "heading",
+          "body": "Beyond comedy"
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "While built for humour, the system is a versatile framework for any simultaneous audience marking:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**UX research:** marking UI friction points during a demo.",
+            "**Media analysis:** spotting product placements or specific character behaviours.",
+            "**Education:** students marking points of confusion during a lecture."
+          ]
+        },
+        {
+          "type": "credits",
+          "rows": [
+            [
+              "Logic and architecture",
+              "Gemini"
+            ],
+            [
+              "UI and UX code",
+              "Claude Sonnet 4.6"
+            ],
+            [
+              "Backend",
+              "Firebase"
+            ],
+            [
+              "Hosting",
+              "Netlify"
+            ]
+          ]
         }
-      ]
+      ],
+      "opener": false
     },
     {
       "slug": "black-box-experiment",
@@ -1209,14 +1338,60 @@
       "tags": [
         "Cinema"
       ],
-      "description": "A one-hour experiment.",
+      "description": "Five films, each behind a black box that keeps shrinking. How much of a frame do you need?",
       "cover": "assets/img/lab-blackbox.jpg",
       "blocks": [
         {
-          "type": "todo",
-          "body": "Paste the text from odedstrauss.com/black-box-experiment here."
+          "type": "text",
+          "dir": "ltr",
+          "body": "This is my first attempt using DaVinci Resolve software. I wanted to make this video for some time. Here we have 5 scenes from different films, with a black box centered in them. Each time the box is getting smaller (3% of the screen, then 5%, 17%, 25%, 40%, 50%, 70%). We naturally get more details on each step."
+        },
+        {
+          "type": "youtube",
+          "id": "m3JsKoDbM3Q",
+          "plain": true,
+          "title": "Black Box Experiment"
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "I want to ask some questions regarding the video:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "How much of the frame do we need to identify a film?",
+            "What helps us identify a film?",
+            "Can we spot any cinematic properties, like camera movement, from a limited part of the frame?",
+            "How small is the space dedicated to emotion in each film?"
+          ]
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "Some of the films here are very iconic, and could be identified by the colors and textures. Others show how little of the frame is dedicated to emotion or action."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "I usually hate to see how vertical platforms like Instagram crop the frame of horizontal films. However, if the margins of the frame are meaningless and we don't even look at them, why should I be so upset with that crop to highlight what each moment is really about?"
+        },
+        {
+          "type": "heading",
+          "body": "Spoilers: the films"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Shrek (2001)",
+            "Blade Runner (1982)",
+            "A Fistful Of Dollars (1964)",
+            "Barbie (2023)",
+            "Sunset Boulevard (1950)"
+          ]
         }
-      ]
+      ],
+      "opener": false
     },
     {
       "slug": "16a9ea4515d8b8",
