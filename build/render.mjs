@@ -188,10 +188,10 @@ function block(b, page) {
     case 'youtube':
       /* A Short plays in YouTube's own upright player, 315 by 560, with no
          frame of ours around it. */
-      if (b.short) {
-        return `<div class="ytshort">
-          <iframe src="https://www.youtube.com/embed/${esc(b.id)}" title="${esc(b.title || 'YouTube Short')}"
-            width="315" height="560" loading="lazy" frameborder="0"
+      if (b.short || b.plain) {
+        return `<div class="${b.short ? 'ytshort' : 'ytplain'}">
+          <iframe src="https://www.youtube.com/embed/${esc(b.id)}" title="${esc(b.title || 'YouTube')}"
+            width="${b.short ? 315 : 560}" height="${b.short ? 560 : 315}" loading="lazy" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
           ${b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}

@@ -1408,3 +1408,49 @@ body[data-theme="cream"].has-bg .mast,
 body[data-theme="cream"].has-bg .foot,
 body[data-theme="cream"].has-bg .facts,
 body[data-theme="cream"].has-bg .article { background: transparent; backdrop-filter: none; }
+
+/* a plain landscape player, no frame of ours around it */
+.ytplain { margin: clamp(1.4rem, 3vw, 2.4rem) 0; text-align: center; }
+.ytplain iframe {
+  width: min(720px, 100%); aspect-ratio: 16 / 9; height: auto;
+  border: 0; border-radius: 10px; display: inline-block;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+.ytplain .gate__cap { margin-top: .5rem; }
+
+/* =========================================================
+   Blues: a field of blues that never quite settles.
+   ========================================================= */
+
+body[data-theme="blues"] {
+  --paper:   #3F51D8;
+  --paper-2: #4659E0;
+  --paper-3: #5468E8;
+  --stage:   #3544BE;
+  --wash:    #4A5CE2;
+  --ink:     #FFFFFF;
+  --ink-2:   #DFE4FF;
+  --ink-3:   #B9C2FA;
+  --rule:    rgba(255,255,255,.26);
+  --rule-2:  rgba(255,255,255,.45);
+  --off:     rgba(255,255,255,.10);
+  --mark:    #FFD24A;
+  background: #4456DC;
+  color: var(--ink);
+}
+body[data-theme="blues"]::before {
+  background:
+    radial-gradient(900px 620px at 12% 8%,  rgba(126,216,255,.55), transparent 62%),
+    radial-gradient(780px 560px at 88% 18%, rgba(84,96,240,.70),  transparent 60%),
+    radial-gradient(1000px 700px at 70% 86%, rgba(34,47,160,.72), transparent 64%),
+    radial-gradient(700px 520px at 22% 92%, rgba(104,130,255,.60), transparent 62%),
+    linear-gradient(170deg, #5566EC 0%, #3F51D8 46%, #2E3CB4 100%);
+}
+body[data-theme="blues"]::after { content: none; }
+body[data-theme="blues"] .mast { background: rgba(58,74,214,.80); border-bottom: 1px solid var(--rule); backdrop-filter: blur(10px); }
+body[data-theme="blues"] .mast__name, body[data-theme="blues"] .mast__nav a { color: #fff; }
+body[data-theme="blues"] .nav__menu { background: #3A4AD6; border-color: var(--rule); }
+body[data-theme="blues"] .foot { background: rgba(46,60,180,.55); border-top: 1px solid var(--rule); }
+body[data-theme="blues"] .prose a { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+body[data-theme="blues"] .prose a:hover { text-decoration-color: #fff; }
+body[data-theme="blues"] .tile__frame { background: #3544BE; }
