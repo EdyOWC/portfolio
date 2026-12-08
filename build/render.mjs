@@ -173,7 +173,7 @@ function block(b, page) {
 
     /* one oversized button, the way the original page has it */
     case 'button':
-      return `<p class="bigbtn"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
+      return `<p class="bigbtn${b.tone ? ` bigbtn--${esc(b.tone)}` : ''}"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
 
     case 'gallery':
       return `<div class="gallery" data-cols="${b.columns || 2}">${b.images.map(im =>

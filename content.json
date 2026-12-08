@@ -988,19 +988,39 @@
         "Cinema",
         "Floor plan"
       ],
-      "description": "A reconstructed floor plan of the apartment at 23 Quai du Commerce, built from the film itself.",
+      "description": "כל שוט בסרט, ממוקם על גבי תוכנית הדירה.",
       "cover": "assets/img/lab-jeanne.jpg",
       "blocks": [
         {
-          "type": "button",
-          "href": "https://jeanne-dielman.netlify.app/",
-          "label": "Open the floor plan"
+          "type": "text",
+          "dir": "rtl",
+          "body": "ב-1975 יצרה שנטל אקרמן את \"ז'אן דילמן\", סרט שחצי יובל אחר כך [הוכרז כסרט הטוב ביותר בסקר העשור השמיני של מגזין סייט-אנד-סאונד](https://www.bfi.org.uk/news/revealed-results-2022-sight-sound-greatest-films-all-time-poll). מהרגע שראיתי אותו ידעתי ש... אני לא מתחבר. מה שכן, מצאתי בו משהו מעניין- הצילום הסטטי מציג את הדירה היטב, כאשר כמעט כל שוט מקביל או בזווית 90 מעלות לשוטים האחרים. בנוסף, בסיום כל שוט יש שנייה-שתיים בהן אין אף דמות אדם בפריים, מה שמאפשר לצלם את המסך ולהכין תרשים נקי מאיפה כל שוט צולם כולל תמונה לדוגמה."
         },
         {
-          "type": "todo",
-          "body": "Paste the write-up for this project here, or move it into texts/<name>.md and set \"text\" on this page."
+          "type": "text",
+          "dir": "rtl",
+          "body": "שני דברים שאפשר לעשות עם זה- 1. להלביש את זוויות הצילום על גבי הפלור-פלאן שיצרו כבר לפניי, ובכך לשפר את הבנת המרחב. 2. אם הטכנולוגיה מאפשרת, סיור וירטואלי ב-360. זה מעניין כי אני מאמין שהם לא שיערו ש-51 שנים לאחר יצירת הסרט יהיה אפשר לעשות את זה."
+        },
+        {
+          "type": "text",
+          "dir": "rtl",
+          "body": "אם אפשר להחיות סרט שרבים לא נהנו לצפות בו ולהפוך אותו למעניין, ולו מהסיבות הטכניות (אשר בתורן יהפכו לשיח על הרעיונות הפמיניסטיים שהסרט מבקש להעלות), אזי אפשר לבצע המון התאמות בסרטים ישנים על מנת שיתאימו וימשיכו להצית את הדמיון. בדיוק כפי שעשו בטרנד [צילומי מאחורי הקלעים של \"מלחמת הכוכבים\"](https://www.tiktok.com/@ineffable.ai22/video/7578233358472252694) מוקדם יותר השנה, וכפי ש-[\"מראה שחורה\" ניסתה להלהיב אותנו על סרטי בילוש משנות ה-40](https://en.wikipedia.org/wiki/Hotel_Reverie)."
+        },
+        {
+          "type": "button",
+          "href": "https://jeanne-dielman.netlify.app/",
+          "label": "To the Site",
+          "tone": "teal"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/jeanne-floorplan.jpg",
+          "width": 560,
+          "alt": "תוכנית הדירה של ז'אן דילמן",
+          "caption": "Floor Plan by Iñaki Aliste Lizarralde"
         }
-      ]
+      ],
+      "lang": "he"
     },
     {
       "slug": "the-potatodyssey",
