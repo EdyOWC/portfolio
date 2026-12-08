@@ -1403,5 +1403,8 @@ body.has-bg::before {
 /* a milky wash lets the picture through; the words get their own panel so
    they stay readable over it */
 body[data-theme="cream"].has-bg { --veil: rgba(252,250,245,.62); }
-body[data-theme="cream"].has-bg .mast { background: rgba(252,250,245,.86); backdrop-filter: blur(8px); }
-body[data-theme="cream"].has-bg .foot { background: rgba(252,250,245,.86); }
+/* one layer, nothing else tinted: no bands, no boxes, no second shade */
+body[data-theme="cream"].has-bg .mast,
+body[data-theme="cream"].has-bg .foot,
+body[data-theme="cream"].has-bg .facts,
+body[data-theme="cream"].has-bg .article { background: transparent; backdrop-filter: none; }
