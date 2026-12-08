@@ -1090,11 +1090,10 @@
       "blocks": [
         {
           "type": "embed",
-          "src": "https://the-cutting-room.netlify.app/",
+          "src": "https://interactive.odedstrauss.com/",
           "title": "The Cutting Room",
           "tall": true,
-          "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
+          "caption": "Running live. Use the full-screen button if it feels cramped."
         },
         {
           "type": "todo",

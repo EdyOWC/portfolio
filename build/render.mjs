@@ -126,7 +126,7 @@ function gate({ src, title, ratio, tall, caption, note, kind, poster, defer }, e
     </div>
   </div>
   ${caption ? `<p class="gate__cap"${isHe(caption) ? ' dir="rtl"' : ''}>${inline(caption)}</p>` : ''}
-  ${note ? `<p class="gate__note">Note to self: ${esc(note)}</p>` : ''}
+  ${note ? `<!-- note: ${esc(note).replace(/--+/g, '-')} -->` : ''}
 </div>`;
 }
 
@@ -249,8 +249,10 @@ function block(b, page) {
     case 'link':
       return `<p><a class="cta" href="${esc(b.href)}"${/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a></p>`;
 
+    /* Reminders stay in the content file and out of the page: a visitor
+       should never read the scaffolding. */
     case 'todo':
-      return `<div class="todo"${dirAttr(b, page)}><strong>Not migrated yet.</strong> ${esc(b.body)}</div>`;
+      return `<!-- todo: ${esc(b.body).replace(/--+/g, '-')} -->`;
 
     default:
       return '';
