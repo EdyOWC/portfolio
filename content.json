@@ -1021,7 +1021,8 @@
         }
       ],
       "lang": "he",
-      "bg": "assets/img/jeanne-kitchen.jpg"
+      "bg": "assets/img/jeanne-kitchen.jpg",
+      "theme": "cream"
     },
     {
       "slug": "the-potatodyssey",
