@@ -1386,3 +1386,19 @@ body[data-theme="chat"] .gate__bar a:hover, body[data-theme="chat"] .gate__bar b
 
 .bigbtn--teal a { background: #0F9EAE; }
 .bigbtn--teal a:hover { box-shadow: 0 10px 24px rgba(15,158,174,.3); }
+
+/* The year reads on the left and the title on the right, whichever way the
+   title itself runs. */
+.nav__menu a { direction: ltr; }
+.nav__t { flex: 1; text-align: right; }
+.nav__y { order: -1; }
+
+/* A page can carry a picture behind it, held back so the words stay first */
+body.has-bg::before {
+  background-image:
+    linear-gradient(rgba(14,15,19,.90), rgba(14,15,19,.94)),
+    var(--bg);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}

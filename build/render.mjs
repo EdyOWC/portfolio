@@ -323,7 +323,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme }) {
+function head(data, { title, description, path, image, lang, theme, bg }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -350,7 +350,7 @@ function head(data, { title, description, path, image, lang, theme }) {
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
-<body${theme ? ` data-theme="${esc(theme)}"` : ''}>
+<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg" style="--bg:url('${esc(u(bg))}')"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
@@ -371,8 +371,8 @@ function mast(data, current) {
     return `<div class="nav__has" data-menu>
       <a href="${u(n.href)}"${here} aria-expanded="false" aria-controls="menu-${i}">${esc(n.label)}</a>
       <div class="nav__menu" id="menu-${i}" role="group" aria-label="${esc(n.label)}">
-        ${pages.slice(0, 8).map(p => `<a href="${dest(p)}"${away(p)}${p.lang === 'he' ? ' dir="rtl"' : ''}>
-          <span class="nav__t">${esc(p.title)}</span><span class="nav__y">${esc(p.year || '')}</span></a>`).join('')}
+        ${pages.slice(0, 8).map(p => `<a href="${dest(p)}"${away(p)}>
+          <span class="nav__y">${esc(p.year || '')}</span><span class="nav__t"${p.lang === 'he' ? ' dir="rtl"' : ''}>${esc(p.title)}</span></a>`).join('')}
         <a class="nav__all" href="${u(n.href)}">${pages.length > 8 ? `All ${pages.length}` : 'See the section'} →</a>
       </div>
     </div>`;
@@ -470,7 +470,7 @@ export function renderPage(data, page) {
         title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
-        image: page.cover, lang: page.lang || s.lang, theme: page.theme
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg
       }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
@@ -503,7 +503,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme
+      theme: page.theme, bg: page.bg
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">
