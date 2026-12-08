@@ -1375,20 +1375,12 @@ body[data-theme="chat"] .gate__bar a:hover, body[data-theme="chat"] .gate__bar b
 }
 .bigbtn a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(2,42,85,.28); }
 
-/* An upright video sits in an upright frame, filled edge to edge, with the
-   play mark of the service it comes from. */
-.gate--short { max-width: 420px; margin-inline: auto; }
-.gate--short .gate__stage { aspect-ratio: 9 / 16; }
-.gate--short .gate__open { background-size: cover; background-position: center; }
-.gate--short .gate__label, .gate--short .gate__host { display: none; }
-.gate--short .gate__glyph {
-  width: 72px; height: 50px; border: 0; border-radius: 14px;
-  background: #FF0033; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+/* An upright video plays in the upright player it was made for */
+.ytshort { margin: clamp(1.4rem, 3vw, 2.4rem) 0; text-align: center; }
+.ytshort iframe {
+  width: min(315px, 100%); aspect-ratio: 9 / 16; height: auto;
+  border: 0; border-radius: 12px; display: inline-block;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
 }
-.gate--short .gate__glyph::before {
-  content: ''; position: absolute; inset: 0; margin: auto;
-  width: 0; height: 0; border: 0;
-  border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
-  transform: translateX(3px);
-}
-.gate--short .gate__open:hover .gate__glyph { transform: scale(1.08); background: #FF1A47; }
+.ytshort .gate__cap { margin-top: .5rem; }
+

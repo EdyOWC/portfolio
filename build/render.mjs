@@ -101,8 +101,8 @@ function filters(pages) {
 
 /* ---------- blocks ---------- */
 
-function gate({ src, title, ratio, tall, short, caption, note, kind, poster, defer }, extra = '') {
-  const shape = short ? ' gate--short' : (tall ? ' gate--tall' : (ratio === '1/1' ? ' gate--square' : ''));
+function gate({ src, title, ratio, tall, caption, note, kind, poster, defer }, extra = '') {
+  const shape = tall ? ' gate--tall' : (ratio === '1/1' ? ' gate--square' : '');
   /* Tours and apps load straight away: the whole point is that the work runs
      inside the page. Video is deferred behind its own thumbnail, because a
      player that loads unbidden is just weight. */
@@ -186,13 +186,20 @@ function block(b, page) {
         b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}</div>`;
 
     case 'youtube':
-      /* A Short is shot upright, so it gets an upright frame and the portrait
-         still: nothing boxed in at the sides. */
+      /* A Short plays in YouTube's own upright player, 315 by 560, with no
+         frame of ours around it. */
+      if (b.short) {
+        return `<div class="ytshort">
+          <iframe src="https://www.youtube.com/embed/${esc(b.id)}" title="${esc(b.title || 'YouTube Short')}"
+            width="315" height="560" loading="lazy" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          ${b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}
+        </div>`;
+      }
       return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1`, title: b.title,
-        caption: b.caption, kind: 'YouTube', short: !!b.short,
-        poster: b.poster ? u(b.poster)
-          : (b.short ? `https://i.ytimg.com/vi/${b.id}/oardefault.jpg|https://i.ytimg.com/vi/${b.id}/hq720.jpg`
-                     : `https://i.ytimg.com/vi/${b.id}/maxresdefault.jpg`),
+        caption: b.caption, kind: 'YouTube',
+        poster: b.poster ? u(b.poster) : `https://i.ytimg.com/vi/${b.id}/maxresdefault.jpg`,
         defer: true });
 
     case 'vimeo':
