@@ -992,12 +992,9 @@
       "cover": "assets/img/lab-jeanne.jpg",
       "blocks": [
         {
-          "type": "embed",
-          "src": "https://jeanne-dielman.netlify.app/",
-          "title": "Jeanne Dielman, floor plan",
-          "tall": true,
-          "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
+          "type": "button",
+          "href": "https://jeanne-dielman.netlify.app/",
+          "label": "Open the floor plan"
         },
         {
           "type": "todo",
@@ -1089,17 +1086,12 @@
       "cover": "assets/img/lab-cutting-room.jpg",
       "blocks": [
         {
-          "type": "embed",
-          "src": "https://interactive.odedstrauss.com/",
-          "title": "The Cutting Room",
-          "tall": true,
-          "caption": "Running live. Use the full-screen button if it feels cramped."
-        },
-        {
           "type": "todo",
           "body": "Paste the write-up for this project here, or move it into texts/<name>.md and set \"text\" on this page."
         }
-      ]
+      ],
+      "href": "https://interactive.odedstrauss.com/",
+      "newTab": true
     },
     {
       "slug": "360-to-vr",
@@ -1150,12 +1142,9 @@
       "cover": "assets/img/lab-punch.jpg",
       "blocks": [
         {
-          "type": "embed",
-          "src": "https://punch-analyzer.netlify.app/",
-          "title": "Punch Analyzer",
-          "tall": true,
-          "caption": "Running live. Use the full-screen button if it feels cramped.",
-          "note": "Check this URL, I guessed it from the project name. Replace it with the real one if it differs."
+          "type": "button",
+          "href": "https://punch-analyzer.netlify.app/",
+          "label": "Open Punch Analysis"
         },
         {
           "type": "todo",
