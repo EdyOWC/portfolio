@@ -1416,7 +1416,10 @@ body[data-theme="cream"].has-bg .article { background: transparent; backdrop-fil
   border: 0; border-radius: 10px; display: inline-block;
   box-shadow: 0 10px 30px rgba(0,0,0,.22);
 }
-.ytplain .gate__cap { margin-top: .5rem; }
+.ytplain .gate__cap {
+  margin-top: .5rem; max-width: min(720px, 100%); margin-inline: auto;
+  text-align: left;            /* starts at the player's left edge */
+}
 
 /* =========================================================
    Blues: a field of blues that never quite settles.
