@@ -154,7 +154,7 @@ function block(b, page) {
         `<div><span class="k">${inline(k)}</span><span class="v">${inline(v)}</span></div>`).join('')}</div>`;
 
     case 'image':
-      return `<figure class="shot"><img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
+      return `<figure class="shot"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}><img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
         b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}</figure>`;
 
     case 'pair':
@@ -170,6 +170,10 @@ function block(b, page) {
           <img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
           ${im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}
         </figure>`).join('')}</div>${b.caption ? `<p class="reel__cap">${inline(b.caption)}</p>` : ''}</div>`;
+
+    /* one oversized button, the way the original page has it */
+    case 'button':
+      return `<p class="bigbtn"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
 
     case 'gallery':
       return `<div class="gallery" data-cols="${b.columns || 2}">${b.images.map(im =>

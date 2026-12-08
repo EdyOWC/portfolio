@@ -1321,3 +1321,52 @@ body[data-theme="cream"] .gate__bar a:hover, body[data-theme="cream"] .gate__bar
 .reel__item img { user-select: none; -webkit-user-drag: none; }
 
 
+
+/* =========================================================
+   Chat green: for the piece that lives inside a messenger.
+   ========================================================= */
+
+body[data-theme="chat"] {
+  --paper:   #63F183;
+  --paper-2: #55E777;
+  --paper-3: #47DC6B;
+  --stage:   #4FE271;
+  --wash:    #5CEC7E;
+  --ink:     #06240F;
+  --ink-2:   #0B3A1A;
+  --ink-3:   #16562B;
+  --rule:    rgba(6,36,15,.22);
+  --rule-2:  rgba(6,36,15,.38);
+  --off:     rgba(6,36,15,.08);
+  --mark:    #022A55;
+  background: #63F183;
+  color: var(--ink);
+}
+body[data-theme="chat"]::before { background: #63F183; }
+body[data-theme="chat"]::after { content: none; }
+body[data-theme="chat"] .mast { background: rgba(99,241,131,.93); border-bottom: 1px solid var(--rule); }
+body[data-theme="chat"] .mast__name,
+body[data-theme="chat"] .mast__nav a:hover,
+body[data-theme="chat"] .mast__nav a[aria-current="page"] { color: var(--ink); }
+body[data-theme="chat"] .mast__nav a { color: var(--ink-2); }
+body[data-theme="chat"] .nav__menu { background: #76F493; border-color: var(--rule); }
+body[data-theme="chat"] .foot { background: #55E777; border-top: 1px solid var(--rule); }
+body[data-theme="chat"] .tile__frame,
+body[data-theme="chat"] .gate, body[data-theme="chat"] .embed { background: #47DC6B; border-color: var(--rule); }
+body[data-theme="chat"] .prose a { color: var(--mark); text-decoration-color: var(--mark); }
+
+/* the one big button the page is built around */
+body[data-theme="chat"] .blockquote, body[data-theme="chat"] .gate__bar a,
+body[data-theme="chat"] .gate__bar button { color: var(--ink); border-color: var(--rule-2); background: #76F493; }
+body[data-theme="chat"] .gate__bar a:hover, body[data-theme="chat"] .gate__bar button:hover { background: var(--mark); color: #fff; border-color: var(--mark); }
+
+.bigbtn { text-align: center; margin: clamp(1.6rem, 4vw, 2.8rem) 0; }
+.bigbtn a {
+  display: inline-block; text-decoration: none;
+  background: #022A55; color: #fff;
+  font-family: var(--sans, inherit); font-weight: 700;
+  font-size: clamp(1.4rem, 3.4vw, 2.3rem); line-height: 1.1;
+  padding: .55em 1.1em; border-radius: 100px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.bigbtn a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(2,42,85,.28); }

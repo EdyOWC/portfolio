@@ -1010,15 +1010,69 @@
       "section": "lab",
       "title": "The Potatodyssey",
       "year": "2026",
-      "tags": [],
-      "description": "A one-hour experiment.",
+      "tags": [
+        "Cinema"
+      ],
+      "description": "Nolan says IMAX 70mm. I say a 256-colour GIF, buried in a chat that will not stop talking.",
       "cover": "assets/img/lab-potato-2.jpg",
       "blocks": [
         {
-          "type": "todo",
-          "body": "Paste the text from odedstrauss.com/the-potatodyssey here."
+          "type": "text",
+          "dir": "ltr",
+          "body": "\"The way Nolan intended\" is now a phrase. If you want to see The Odyssey, and of course you do, you are supposed to see it on IMAX 70mm theatre. It doesn't matter that there are only 50 theatres like that worldwide…"
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "People started making laughs about Nolan standard — watching the film on tiny screens, outdoors or just projecting the film on objects."
+        },
+        {
+          "type": "image",
+          "src": "assets/img/potato-ui.png",
+          "alt": "The WhatsApp-like interface, with Alex sending the GIF and then talking over it",
+          "width": 620
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "So here is my take!\nI got a pirate copy from the local Mexican-Russian torrent website that I like, converted it to a silent GIF (256X144, 10fps, only 256 color-range) and made a WhatsApp-like user interface. In the UI, your friend Alex is sending you the gif and continues yapping, interrupting you from seeing the gif itself. Every new message sent is dragging the UI to show you the message, forcing you to drag back to the place where the gif is."
+        },
+        {
+          "type": "text",
+          "dir": "ltr",
+          "body": "You can try the little project here:"
+        },
+        {
+          "type": "button",
+          "href": "https://the-potatodyssey.netlify.app/",
+          "label": "Try The Potatodyssey"
+        },
+        {
+          "type": "youtube",
+          "id": "tQe0NgqA4T0",
+          "title": "The Potatodyssey",
+          "caption": ""
+        },
+        {
+          "type": "credits",
+          "rows": [
+            [
+              "Shutter Encoder",
+              "conversion mkv > mp4"
+            ],
+            [
+              "Adobe Premiere",
+              "conversion mp4 > gif"
+            ],
+            [
+              "Claude",
+              "UI build"
+            ]
+          ]
         }
-      ]
+      ],
+      "theme": "chat",
+      "opener": false
     },
     {
       "slug": "the-cutting-room",
@@ -1071,8 +1125,7 @@
       "title": "Crowdsourced Photogrammetry",
       "year": "2026",
       "tags": [
-        "Photogrammetry",
-        "3D"
+        "360°"
       ],
       "description": "Building 3D models from crowd-sourced photographs.",
       "cover": "assets/img/lab-photogrammetry.gif",
@@ -1115,7 +1168,9 @@
       "section": "lab",
       "title": "Black Box Experiment",
       "year": "2026",
-      "tags": [],
+      "tags": [
+        "Cinema"
+      ],
       "description": "A one-hour experiment.",
       "cover": "assets/img/lab-blackbox.jpg",
       "blocks": [
