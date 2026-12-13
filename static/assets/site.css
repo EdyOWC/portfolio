@@ -1508,7 +1508,7 @@ body.has-bg--tile::before {
     var(--mark, none),
     var(--bg);
   background-size: auto, 498px 172px, 498px 172px;
-  background-position: center, 996px 1376px, top left;
+  background-position: center, 498px 1376px, top left;
   background-repeat: no-repeat, no-repeat, repeat;
 }
 body.has-bg--tile { position: relative; }
@@ -1516,7 +1516,7 @@ body.has-bg--tile { position: relative; }
   body.has-bg--tile::before {
     background-image:
       linear-gradient(var(--veil), var(--veil)),
-      var(--mark, none),
+      var(--mark-m, var(--mark, none)),
       var(--bg);
     background-position: center, 0 1376px, top left;
   }
