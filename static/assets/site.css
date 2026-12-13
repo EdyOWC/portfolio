@@ -1412,12 +1412,12 @@ body[data-theme="cream"].has-bg .article { background: transparent; backdrop-fil
 /* a plain landscape player, no frame of ours around it */
 .ytplain { margin: clamp(1.4rem, 3vw, 2.4rem) 0; text-align: center; }
 .ytplain iframe {
-  width: min(720px, 100%); aspect-ratio: 16 / 9; height: auto;
+  width: min(var(--yt, 720px), 100%); aspect-ratio: 16 / 9; height: auto;
   border: 0; border-radius: 10px; display: inline-block;
   box-shadow: 0 10px 30px rgba(0,0,0,.22);
 }
 .ytplain .gate__cap {
-  margin-top: .5rem; max-width: min(720px, 100%); margin-inline: auto;
+  margin-top: .5rem; max-width: min(var(--yt, 720px), 100%); margin-inline: auto;
   text-align: left;            /* starts at the player's left edge */
 }
 
@@ -1597,3 +1597,57 @@ body[data-theme="paper"] li::marker { color: var(--mark); }
   pointer-events: none;
 }
 .punchfx--ring { top: 0; bottom: auto; }
+
+/* =========================================================
+   Box: the page the Black Box Experiment had, a neutral grey
+   sheet with navy type, and room for a black frame to read on.
+   ========================================================= */
+
+body[data-theme="box"] {
+  --paper:   #EEEEEE;
+  --paper-2: #E6E6E6;
+  --paper-3: #DEDEDE;
+  --stage:   #E2E2E2;
+  --wash:    #F4F4F4;
+  --ink:     #16181D;
+  --ink-2:   #1C3D89;
+  --ink-3:   #5B6372;
+  --rule:    rgba(22,24,29,.16);
+  --rule-2:  rgba(22,24,29,.30);
+  --off:     rgba(28,61,137,.05);
+  --mark:    #1C3D89;
+  background: #EEEEEE;
+  color: var(--ink);
+}
+body[data-theme="box"]::before { background: #EEEEEE; }
+body[data-theme="box"]::after { content: none; }
+
+body[data-theme="box"] .mast { background: #FFFFFF; border-bottom: 1px solid var(--rule); }
+body[data-theme="box"] .mast__name { color: var(--ink); }
+body[data-theme="box"] .mast__nav a { color: var(--ink-2); }
+body[data-theme="box"] .mast__nav a:hover,
+body[data-theme="box"] .mast__nav a[aria-current="page"] { color: var(--mark); border-bottom-color: var(--mark); }
+body[data-theme="box"] .nav__menu { background: #FFFFFF; border-color: var(--rule); }
+body[data-theme="box"] .prose { color: var(--ink-2); }
+body[data-theme="box"] .prose a { color: var(--mark); text-decoration-color: var(--mark); }
+body[data-theme="box"] .article h2 { border-bottom-color: var(--ink); }
+body[data-theme="box"] li::marker { color: var(--mark); }
+body[data-theme="box"] .shot img, body[data-theme="box"] .pair img { background: #E2E2E2; }
+body[data-theme="box"] .tile__frame { background: #DEDEDE; }
+body[data-theme="box"] .foot { background: #E6E6E6; border-top: 1px solid var(--rule); }
+body[data-theme="box"] .gate, body[data-theme="box"] .embed { background: #E2E2E2; border-color: var(--rule); }
+body[data-theme="box"] .btn, body[data-theme="box"] .gate__go {
+  background: var(--ink); color: #EEEEEE; border-color: var(--ink);
+}
+body[data-theme="box"] .credits { border-top-color: var(--ink); }
+
+/* The page draws its own black box: everything between the masthead and
+   the footer sits inside the frame, which is the argument of the piece. */
+body.has-frame main {
+  border: 10px solid #000;
+  margin: clamp(1rem, 2.4vw, 2rem);
+  padding: clamp(1.2rem, 3vw, 2.6rem) 0;
+}
+@media (max-width: 700px) {
+  body.has-frame main { border-width: 7px; margin: .7rem; }
+}

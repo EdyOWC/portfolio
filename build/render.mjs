@@ -210,7 +210,7 @@ function block(b, page) {
       /* A Short plays in YouTube's own upright player, 315 by 560, with no
          frame of ours around it. */
       if (b.short || b.plain) {
-        return `<div class="${b.short ? 'ytshort' : 'ytplain'}">
+        return `<div class="${b.short ? 'ytshort' : 'ytplain'}"${!b.short && b.width ? ` style="--yt:${parseInt(b.width, 10)}px"` : ''}>
           <iframe src="https://www.youtube.com/embed/${esc(b.id)}" title="${esc(b.title || 'YouTube')}"
             width="${b.short ? 315 : 560}" height="${b.short ? 560 : 315}" loading="lazy" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -344,7 +344,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx }) {
+function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx, frame }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -371,7 +371,10 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
-<body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
+<body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${
+  [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : ''].filter(Boolean).length
+    ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : ''].filter(Boolean).join(' ')}"` : ''
+}${bg ? ` style="--bg:url('${esc(u(bg))}')${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
@@ -491,7 +494,7 @@ export function renderPage(data, page) {
         title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
-        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx, frame: page.frame
       }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
@@ -524,7 +527,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx
+      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx, frame: page.frame
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">

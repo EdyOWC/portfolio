@@ -1368,7 +1368,8 @@
           "type": "youtube",
           "id": "m3JsKoDbM3Q",
           "plain": true,
-          "title": "Black Box Experiment"
+          "title": "Black Box Experiment",
+          "width": 560
         },
         {
           "type": "text",
@@ -1409,7 +1410,9 @@
           ]
         }
       ],
-      "opener": false
+      "opener": false,
+      "theme": "box",
+      "frame": true
     },
     {
       "slug": "16a9ea4515d8b8",
