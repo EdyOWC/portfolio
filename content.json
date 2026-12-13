@@ -1203,10 +1203,11 @@
           "side": "right",
           "dir": "ltr",
           "image": {
-            "src": "assets/img/sol-model.gif",
+            "src": "assets/img/sol-model.mp4",
             "alt": "The reconstructed Statue of Liberty model, turning",
             "caption": "The Statue of Liberty 3D model, based on 3,500 images from video. 1.5M polygons. Made with Reality Scan.",
-            "width": 380
+            "width": 420,
+            "poster": "assets/img/sol-model-poster.jpg"
           },
           "body": "After a long processing run, several issues emerged. I tried running it again and deleting unnecessary areas. The first discovery, which wasn't entirely surprising, was that the software easily reconstructed the front of the statue, but not the back. On one hand, this reveals a clear bias: most people photograph the statue from the front. On the other hand, it's a bit ironic considering the back of the statue isn't particularly complex."
         },
@@ -1217,13 +1218,13 @@
         },
         {
           "type": "aside",
-          "side": "left",
+          "side": "right",
           "dir": "ltr",
           "image": {
             "src": "assets/img/sol-tripo.jpg",
             "alt": "A text-to-model version of the Statue of Liberty",
             "caption": "[Tripo](https://studio.tripo3d.ai/)'s \"Text to Model\" version of the Statue of Liberty.",
-            "width": 400
+            "width": 420
           },
           "body": "In the era of Big Data, I'm certainly not the first to say that there are incredible things we can do with online information. What my team did here is just another small taste of how today, you can choose not to take a photo and still create media. And yes, AI certainly has a part to play in that:"
         }

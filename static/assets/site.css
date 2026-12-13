@@ -1483,7 +1483,7 @@ body.has-bg--tile::before {
 .beside__txt > p:first-child { margin-top: 0; }
 .beside__txt > p:last-child { margin-bottom: 0; }
 .beside__fig { margin: 0; }
-.beside__fig img {
+.beside__fig img, .beside__fig video {
   width: 100%; height: auto; display: block;
   border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22);
 }
@@ -1499,20 +1499,24 @@ body.has-bg--tile::before {
    it appears once, and only at a multiple of the tile so the letters land
    on the brick face and not across the mortar. */
 body.has-bg--tile::before {
+  /* the wall travels with the page, so the cut brick is only found by
+     someone who reads all the way down to it */
+  position: absolute; inset: 0 0 auto 0; height: 100%;
   background-image:
     linear-gradient(var(--veil), var(--veil)),
     var(--mark, none),
     var(--bg);
   background-size: auto, 498px 172px, 498px 172px;
-  background-position: center, 498px 344px, top left;
+  background-position: center, 498px 1376px, top left;
   background-repeat: no-repeat, no-repeat, repeat;
 }
+body.has-bg--tile { position: relative; }
 @media (max-width: 560px) {
   body.has-bg--tile::before {
     background-image:
       linear-gradient(var(--veil), var(--veil)),
       var(--mark-m, var(--mark, none)),
       var(--bg);
-    background-position: center, 0 344px, top left;
+    background-position: center, 0 1376px, top left;
   }
 }

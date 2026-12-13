@@ -160,7 +160,11 @@ function block(b, page) {
     /* a picture alongside the words it belongs to, stacking on a phone */
     case 'aside': {
       const im = b.image || {};
-      const fig = `<figure class="beside__fig"><img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async">${
+      const moving = /\.(mp4|webm)$/i.test(im.src || '');
+      const media = moving
+        ? `<video src="${u(im.src)}"${im.poster ? ` poster="${u(im.poster)}"` : ''} autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.alt || '')}"></video>`
+        : `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async">`;
+      const fig = `<figure class="beside__fig">${media}${
         im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
       const words = `<div class="beside__txt"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
         b.body.split(/\n{2,}/).map(par => `<p>${inline(par)}</p>`).join('')}</div>`;
