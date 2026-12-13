@@ -494,8 +494,9 @@
 
     addEventListener('pointerdown', function (e) {
       target += 1.15;                                   /* the punch itself */
-      rings.push({ x: e.clientX, y: e.clientY, t: 0 });
-      if (rings.length > 6) rings.shift();
+      rings.push({ x: e.clientX, y: e.clientY, t: 0, lead: 1 });
+      rings.push({ x: e.clientX, y: e.clientY, t: -0.10, lead: 0 });
+      while (rings.length > 10) rings.shift();
     }, { passive: true });
 
     var ring = document.createElement('canvas');
@@ -545,24 +546,26 @@
       rx.clearRect(0, 0, innerWidth, innerHeight);
       for (var k = rings.length - 1; k >= 0; k--) {
         var r = rings[k];
-        r.t += 0.045;
+        r.t += 0.0115;                                  /* a sound takes its time */
         if (r.t >= 1) { rings.splice(k, 1); continue; }
-        var e = 1 - Math.pow(1 - r.t, 3);
-        var R = 8 + e * 94;
+        if (r.t <= 0) continue;                         /* the second wave, still behind */
+        var e = 1 - Math.pow(1 - r.t, 2.4);
+        var R = 10 + e * 320;                           /* and it carries across the page */
         /* not a drawn circle but a ring of rounded lobes, the way a sound
            carries: even all the way round, and settling as it travels */
-        var lobes = 10, amp = 0.11 * (1 - r.t), spin = r.t * 0.5;
+        var lobes = 16, amp = 0.085 * (1 - r.t), spin = r.t * 0.8;
         rx.beginPath();
-        for (var a = 0; a <= 72; a++) {
-          var th = a / 72 * Math.PI * 2;
+        for (var a = 0; a <= 160; a++) {
+          var th = a / 160 * Math.PI * 2;
           var rr = R * (1 + amp * Math.cos(lobes * th + spin));
           var px = r.x + rr * Math.cos(th), py = r.y + rr * Math.sin(th);
           a ? rx.lineTo(px, py) : rx.moveTo(px, py);
         }
         rx.closePath();
         rx.lineJoin = 'round';
-        rx.strokeStyle = 'rgba(216,32,28,' + (0.45 * (1 - r.t)).toFixed(3) + ')';
-        rx.lineWidth = 2.5 * (1 - r.t) + 0.4;
+        var fade = Math.pow(1 - r.t, 1.5) * (r.lead ? 0.5 : 0.24);
+        rx.strokeStyle = 'rgba(216,32,28,' + fade.toFixed(3) + ')';
+        rx.lineWidth = (r.lead ? 2.4 : 1.6) * (1 - r.t) + 0.4;
         rx.stroke();
       }
       requestAnimationFrame(frame);
