@@ -1217,9 +1217,9 @@
       "opener": false,
       "bg": "assets/img/brick-wall.jpg",
       "bgTile": true,
-      "bgMark": "assets/img/brick-carved.png",
-      "bgMarkM": "assets/img/brick-carved-m.png",
-      "bgMark2": "assets/img/brick-carved-2.png"
+      "bgMark": "assets/img/cut-paulson-v2.png",
+      "bgMarkM": "assets/img/cut-paulson-m-v2.png",
+      "bgMark2": "assets/img/cut-quality-v2.png"
     },
     {
       "slug": "punch-analyzer",
