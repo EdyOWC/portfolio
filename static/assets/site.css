@@ -1659,8 +1659,10 @@ body.has-frame main {
 }
 
 /* Room left on purpose, so a spoiler is met only once it is scrolled to. */
-.spacer { height: var(--h, 70vh); }
-@media (max-width: 700px) { .spacer { height: calc(var(--h, 70vh) * .7); } }
+/* Not ".spacer": that name already belongs to the strut inside a gate's
+   toolbar, and giving it a height stretched every embed on the site. */
+.standoff { height: var(--h, 70vh); }
+@media (max-width: 700px) { .standoff { height: calc(var(--h, 70vh) * .7); } }
 
 /* A spoiler the reader has to ask for: shut until it is opened, and it
    never occupies the page until then. */
