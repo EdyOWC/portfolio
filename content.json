@@ -1503,20 +1503,15 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה על צילום מחאה ב-360.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט. דף שמתאים לבלוק embed של סיור 360."
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-360.jpg",
       "tags": [
         "Cinema",
         "UX",
         "XR"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "protest-360"
     },
     {
       "slug": "heritageoffilm",
@@ -1525,20 +1520,15 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה על הקולנוע הישראלי.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מ-odedstrauss.com/heritageoffilm"
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-heritageoffilm.jpg",
       "tags": [
         "Data",
         "Cinema",
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "heritageoffilm"
     },
     {
       "slug": "169c575dd48513",
@@ -1546,18 +1536,14 @@
       "title": "Mechanical Fathers and Virtual Sons",
       "year": "2026",
       "description": "A diary entry.",
-      "blocks": [
-        {
-          "type": "todo",
-          "body": "Paste the text from the original page here. Worth renaming this slug to something readable and adding a redirect from the old one."
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-169c575dd48513.jpg",
       "tags": [
         "UX",
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "mechanical-fathers"
     },
     {
       "slug": "hot-2026",
@@ -1582,19 +1568,14 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מ-odedstrauss.com/pureimage"
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-pureimage.jpg",
       "tags": [
         "Cinema",
         "UX"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "pureimage"
     },
     {
       "slug": "memory-room",
@@ -1655,18 +1636,14 @@
       "title": "Information and Media: It Sounds Better in Hebrew",
       "year": "2026",
       "description": "A diary entry.",
-      "blocks": [
-        {
-          "type": "todo",
-          "body": "Paste the text from the original page here."
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-information-and-media-it-sounds-better-in-hebrew.jpg",
       "tags": [
         "Data",
         "Cinema"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "information-and-media"
     },
     {
       "slug": "1022-films",
