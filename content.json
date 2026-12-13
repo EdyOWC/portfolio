@@ -1396,6 +1396,10 @@
           "body": "I usually hate to see how vertical platforms like Instagram crop the frame of horizontal films. However, if the margins of the frame are meaningless and we don't even look at them, why should I be so upset with that crop to highlight what each moment is really about?"
         },
         {
+          "type": "spacer",
+          "vh": 78
+        },
+        {
           "type": "heading",
           "body": "Spoilers: the films"
         },

@@ -1651,3 +1651,7 @@ body.has-frame main {
 @media (max-width: 700px) {
   body.has-frame main { border-width: 7px; margin: .7rem; }
 }
+
+/* Room left on purpose, so a spoiler is met only once it is scrolled to. */
+.spacer { height: var(--h, 70vh); }
+@media (max-width: 700px) { .spacer { height: calc(var(--h, 70vh) * .7); } }

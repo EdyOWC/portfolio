@@ -187,6 +187,11 @@ function block(b, page) {
           ${im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}
         </figure>`).join('')}</div>${b.caption ? `<p class="reel__cap">${inline(b.caption)}</p>` : ''}</div>`;
 
+    /* Deliberate emptiness: room the reader has to scroll through, so what
+       follows cannot be caught out of the corner of an eye. */
+    case 'spacer':
+      return `<div class="spacer" style="--h:${b.vh ? parseInt(b.vh, 10) : 70}vh" aria-hidden="true"></div>`;
+
     /* a short aside to the reader: something they should know before they
        click, set apart from the argument of the page */
     case 'note':
