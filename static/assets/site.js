@@ -444,4 +444,119 @@
 
   });
 
+
+  /* ------------------------------------------------------------------
+     The page measures its reader the way the tool measures an audience:
+     a thin trace along the bottom of the window that rises with movement
+     and spikes when you click, with a ring at the cursor for the punch.
+     Desktop pointers only, and nothing at all if motion is unwelcome.
+     ------------------------------------------------------------------ */
+  if (document.body.dataset.fx === 'punch'
+      && matchMedia('(hover: hover) and (pointer: fine)').matches
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    var cv = document.createElement('canvas');
+    cv.className = 'punchfx';
+    document.body.appendChild(cv);
+    var cx = cv.getContext('2d');
+
+    var H = 70, dpr = Math.min(devicePixelRatio || 1, 2);
+    var N = 0, buf = [], level = 0, target = 0;
+    var lastY = scrollY, lastX = 0, lastPy = 0, moved = 0, inside = false;
+    var rings = [];
+
+    function size() {
+      var w = innerWidth;
+      cv.width = w * dpr; cv.height = H * dpr;
+      cv.style.width = w + 'px'; cv.style.height = H + 'px';
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(80, Math.round(w / 3));
+      if (n !== N) { buf = new Array(n).fill(0); N = n; }
+    }
+    size();
+    addEventListener('resize', size);
+
+    addEventListener('scroll', function () {
+      target += Math.min(Math.abs(scrollY - lastY) / 90, 0.55);
+      lastY = scrollY;
+    }, { passive: true });
+
+    addEventListener('pointermove', function (e) {
+      inside = true;
+      if (lastX) {
+        var d = Math.hypot(e.clientX - lastX, e.clientY - lastPy);
+        moved += Math.min(d / 260, 0.22);
+      }
+      lastX = e.clientX; lastPy = e.clientY;
+    }, { passive: true });
+
+    addEventListener('pointerleave', function () { inside = false; });
+
+    addEventListener('pointerdown', function (e) {
+      target += 1.15;                                   /* the punch itself */
+      rings.push({ x: e.clientX, y: e.clientY, t: 0 });
+      if (rings.length > 6) rings.shift();
+    }, { passive: true });
+
+    var ring = document.createElement('canvas');
+    ring.className = 'punchfx punchfx--ring';
+    document.body.appendChild(ring);
+    var rx = ring.getContext('2d');
+    function sizeRing() {
+      ring.width = innerWidth * dpr; ring.height = innerHeight * dpr;
+      ring.style.width = innerWidth + 'px'; ring.style.height = innerHeight + 'px';
+      rx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeRing();
+    addEventListener('resize', sizeRing);
+
+    function frame() {
+      target += inside ? moved : 0;
+      moved = 0;
+      target *= 0.86;                                   /* the laugh dies down */
+      level += (target - level) * 0.35;
+      buf.push(Math.max(level, 0)); buf.shift();
+
+      var w = innerWidth;
+      cx.clearRect(0, 0, w, H);
+      var step = w / (N - 1), base = H - 6;
+
+      cx.beginPath();
+      cx.moveTo(0, base);
+      for (var i = 0; i < N; i++) cx.lineTo(i * step, base - Math.min(buf[i], 1.6) * (H - 14));
+      cx.lineTo(w, base);
+      var g = cx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(216,32,28,.26)');
+      g.addColorStop(1, 'rgba(216,32,28,0)');
+      cx.fillStyle = g; cx.fill();
+
+      cx.beginPath();
+      for (var j = 0; j < N; j++) {
+        var y = base - Math.min(buf[j], 1.6) * (H - 14);
+        j ? cx.lineTo(j * step, y) : cx.moveTo(0, y);
+      }
+      cx.strokeStyle = 'rgba(216,32,28,.72)'; cx.lineWidth = 1.4; cx.stroke();
+
+      /* at rest the page keeps nothing of this: the trace fades away */
+      var peak = 0;
+      for (var q = 0; q < N; q++) if (buf[q] > peak) peak = buf[q];
+      cv.style.opacity = Math.min(1, peak * 6).toFixed(3);
+
+      rx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var k = rings.length - 1; k >= 0; k--) {
+        var r = rings[k];
+        r.t += 0.045;
+        if (r.t >= 1) { rings.splice(k, 1); continue; }
+        var e = 1 - Math.pow(1 - r.t, 3);
+        rx.beginPath();
+        rx.arc(r.x, r.y, 8 + e * 90, 0, Math.PI * 2);
+        rx.strokeStyle = 'rgba(216,32,28,' + (0.45 * (1 - r.t)).toFixed(3) + ')';
+        rx.lineWidth = 2.5 * (1 - r.t) + 0.4;
+        rx.stroke();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
 })();

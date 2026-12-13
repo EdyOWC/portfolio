@@ -344,7 +344,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2 }) {
+function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -371,7 +371,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
-<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
+<body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
@@ -491,7 +491,7 @@ export function renderPage(data, page) {
         title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
-        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx
       }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
@@ -524,7 +524,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2
+      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">

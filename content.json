@@ -1345,7 +1345,8 @@
         }
       ],
       "opener": false,
-      "theme": "paper"
+      "theme": "paper",
+      "fx": "punch"
     },
     {
       "slug": "black-box-experiment",

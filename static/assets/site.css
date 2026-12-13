@@ -1590,3 +1590,10 @@ body[data-theme="paper"] li::marker { color: var(--mark); }
   font-size: var(--step--1); line-height: 1.55; color: var(--ink-2);
 }
 .note strong { color: var(--mark); }
+
+/* The reader's own trace, drawn over the page and never in its way. */
+.punchfx {
+  position: fixed; left: 0; bottom: 0; z-index: 60;
+  pointer-events: none;
+}
+.punchfx--ring { top: 0; bottom: auto; }
