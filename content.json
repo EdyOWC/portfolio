@@ -1296,6 +1296,11 @@
           "body": "**3. The analyzer (data visualisation).** This is where the magic happens. Post-screening, the system generates a dynamic heatmap graph. It doesn't just count clicks; it calculates audience overlap. The mountain graph grows taller and more opaque when the consensus is high, visually identifying the funniest peaks of the film. Data can also be exported to CSV for deep-dive statistical analysis."
         },
         {
+          "type": "note",
+          "dir": "ltr",
+          "body": "**The platform is being rebuilt at the moment.** The live version may be down, or missing parts of what is described here, until the work is finished."
+        },
+        {
           "type": "button",
           "href": "https://punch-analyzer.netlify.app/",
           "label": "Open Punch Analysis"

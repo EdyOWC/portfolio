@@ -187,6 +187,11 @@ function block(b, page) {
           ${im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}
         </figure>`).join('')}</div>${b.caption ? `<p class="reel__cap">${inline(b.caption)}</p>` : ''}</div>`;
 
+    /* a short aside to the reader: something they should know before they
+       click, set apart from the argument of the page */
+    case 'note':
+      return `<p class="note"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${inline(b.body)}</p>`;
+
     /* one oversized button, the way the original page has it */
     case 'button':
       return `<p class="bigbtn${b.tone ? ` bigbtn--${esc(b.tone)}` : ''}"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
