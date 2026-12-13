@@ -1465,7 +1465,9 @@
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "film-funds"
+      "text": "film-funds",
+      "bg": "assets/img/diary-16a4650c788ab5.jpg",
+      "veil": "rgba(13,14,18,.91)"
     },
     {
       "slug": "art-basterds",
