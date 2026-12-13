@@ -1477,9 +1477,10 @@ body.has-bg--tile::before {
   grid-template-columns: 1fr var(--fig, 340px);
   gap: clamp(1.2rem, 3vw, 2.2rem);
   align-items: start;
-  margin: clamp(1.4rem, 3vw, 2.4rem) 0;
+  margin: 0 0 1.6rem;
 }
 .beside--left { grid-template-columns: var(--fig, 340px) 1fr; }
+.beside__txt > p { margin: 0 0 1.6rem; }
 .beside__txt > p:first-child { margin-top: 0; }
 .beside__txt > p:last-child { margin-bottom: 0; }
 .beside__fig { margin: 0; }
@@ -1507,7 +1508,7 @@ body.has-bg--tile::before {
     var(--mark, none),
     var(--bg);
   background-size: auto, 498px 172px, 498px 172px;
-  background-position: center, 498px 1376px, top left;
+  background-position: center, 996px 1376px, top left;
   background-repeat: no-repeat, no-repeat, repeat;
 }
 body.has-bg--tile { position: relative; }
@@ -1515,7 +1516,7 @@ body.has-bg--tile { position: relative; }
   body.has-bg--tile::before {
     background-image:
       linear-gradient(var(--veil), var(--veil)),
-      var(--mark-m, var(--mark, none)),
+      var(--mark, none),
       var(--bg);
     background-position: center, 0 1376px, top left;
   }
