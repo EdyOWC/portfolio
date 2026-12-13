@@ -1457,3 +1457,13 @@ body[data-theme="blues"] .foot { background: rgba(46,60,180,.55); border-top: 1p
 body[data-theme="blues"] .prose a { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
 body[data-theme="blues"] .prose a:hover { text-decoration-color: #fff; }
 body[data-theme="blues"] .tile__frame { background: #3544BE; }
+
+/* a wall rather than a photograph: the picture tiles at its own size and
+   sits well back, so the text stays the easiest thing on the page */
+body.has-bg--tile { --veil: rgba(13,10,12,.62); }
+body.has-bg--tile::before {
+  background-image: linear-gradient(var(--veil), var(--veil)), var(--bg);
+  background-size: auto, 498px 172px;
+  background-position: center, top left;
+  background-repeat: no-repeat, repeat;
+}

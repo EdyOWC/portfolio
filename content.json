@@ -1205,9 +1205,9 @@
         },
         {
           "type": "image",
-          "src": "assets/img/sol-model.jpg",
-          "width": 480,
-          "alt": "The reconstructed 3D model of the Statue of Liberty",
+          "src": "assets/img/sol-model.gif",
+          "width": 620,
+          "alt": "The reconstructed Statue of Liberty model, turning",
           "caption": "The Statue of Liberty 3D model, based on 3,500 images from video. 1.5M polygons. Made with Reality Scan."
         },
         {
@@ -1228,7 +1228,9 @@
           "caption": "[Tripo](https://studio.tripo3d.ai/)'s \"Text to Model\" version of the Statue of Liberty."
         }
       ],
-      "opener": false
+      "opener": false,
+      "bg": "assets/img/brick-wall.jpg",
+      "bgTile": true
     },
     {
       "slug": "punch-analyzer",

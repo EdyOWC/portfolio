@@ -323,7 +323,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg }) {
+function head(data, { title, description, path, image, lang, theme, bg, bgTile }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -350,7 +350,7 @@ function head(data, { title, description, path, image, lang, theme, bg }) {
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
-<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg" style="--bg:url('${esc(u(bg))}')"` : ''}>
+<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
@@ -470,7 +470,7 @@ export function renderPage(data, page) {
         title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
-        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile
       }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
@@ -503,7 +503,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme, bg: page.bg
+      theme: page.theme, bg: page.bg, bgTile: page.bgTile
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">
