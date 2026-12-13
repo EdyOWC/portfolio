@@ -1601,19 +1601,14 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מהעמוד המקורי."
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-multimedia-auschwitz-lfgiohio.jpg",
       "tags": [
         "Cinema",
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "multimedia-auschwitz"
     },
     {
       "slug": "jaguar-411-the-secrets-of-ar",
