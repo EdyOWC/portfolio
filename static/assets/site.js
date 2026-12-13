@@ -494,9 +494,19 @@
 
     addEventListener('pointerdown', function (e) {
       target += 1.15;                                   /* the punch itself */
-      rings.push({ x: e.clientX, y: e.clientY, t: 0, lead: 1 });
-      rings.push({ x: e.clientX, y: e.clientY, t: -0.10, lead: 0 });
-      while (rings.length > 10) rings.shift();
+      /* a laugh does not leave in a neat circle: a handful of fronts go
+         their own way, each one or two or three lines travelling together */
+      var fronts = [], n = 2 + Math.floor(Math.random() * 4);
+      for (var f = 0; f < n; f++) {
+        fronts.push({
+          a: Math.random() * Math.PI * 2,
+          w: 0.26 + Math.random() * 0.46,
+          layers: 1 + Math.floor(Math.random() * 3),
+          sp: 0.82 + Math.random() * 0.4
+        });
+      }
+      rings.push({ x: e.clientX, y: e.clientY, t: 0, fronts: fronts });
+      while (rings.length > 8) rings.shift();
     }, { passive: true });
 
     var ring = document.createElement('canvas');
@@ -546,27 +556,30 @@
       rx.clearRect(0, 0, innerWidth, innerHeight);
       for (var k = rings.length - 1; k >= 0; k--) {
         var r = rings[k];
-        r.t += 0.0115;                                  /* a sound takes its time */
+        r.t += 0.0055;                                  /* it takes its time */
         if (r.t >= 1) { rings.splice(k, 1); continue; }
-        if (r.t <= 0) continue;                         /* the second wave, still behind */
-        var e = 1 - Math.pow(1 - r.t, 2.4);
-        var R = 10 + e * 320;                           /* and it carries across the page */
-        /* not a drawn circle but a ring of rounded lobes, the way a sound
-           carries: even all the way round, and settling as it travels */
-        var lobes = 16, amp = 0.085 * (1 - r.t), spin = r.t * 0.8;
-        rx.beginPath();
-        for (var a = 0; a <= 160; a++) {
-          var th = a / 160 * Math.PI * 2;
-          var rr = R * (1 + amp * Math.cos(lobes * th + spin));
-          var px = r.x + rr * Math.cos(th), py = r.y + rr * Math.sin(th);
-          a ? rx.lineTo(px, py) : rx.moveTo(px, py);
+        rx.lineCap = 'round'; rx.lineJoin = 'round';
+        for (var fi = 0; fi < r.fronts.length; fi++) {
+          var fr = r.fronts[fi];
+          var e = 1 - Math.pow(1 - Math.min(r.t * fr.sp, 1), 2.2);
+          var R = 6 + e * 132;
+          var amp = 0.075 * (1 - r.t), spin = r.t * 0.7;
+          for (var L = 0; L < fr.layers; L++) {
+            var RR = R - L * 12;
+            if (RR < 5) continue;
+            rx.beginPath();
+            for (var a2 = 0; a2 <= 56; a2++) {
+              var th = fr.a - fr.w + (a2 / 56) * fr.w * 2;
+              var rr = RR * (1 + amp * Math.cos(16 * th + spin));
+              var px = r.x + rr * Math.cos(th), py = r.y + rr * Math.sin(th);
+              a2 ? rx.lineTo(px, py) : rx.moveTo(px, py);
+            }
+            var fade = Math.pow(1 - r.t, 1.4) * (0.52 - L * 0.14);
+            rx.strokeStyle = 'rgba(216,32,28,' + fade.toFixed(3) + ')';
+            rx.lineWidth = (2.1 - L * 0.5) * (1 - r.t) + 0.35;
+            rx.stroke();
+          }
         }
-        rx.closePath();
-        rx.lineJoin = 'round';
-        var fade = Math.pow(1 - r.t, 1.5) * (r.lead ? 0.5 : 0.24);
-        rx.strokeStyle = 'rgba(216,32,28,' + fade.toFixed(3) + ')';
-        rx.lineWidth = (r.lead ? 2.4 : 1.6) * (1 - r.t) + 0.4;
-        rx.stroke();
       }
       requestAnimationFrame(frame);
     }
