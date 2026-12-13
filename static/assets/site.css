@@ -1511,7 +1511,7 @@ body.has-bg--tile::before {
   background-size: auto, 498px 172px, 498px 172px, 498px 172px;
   /* the courses run from the middle of the page, so a cut brick keeps the
      same place beside the words whatever the window is doing */
-  background-position: center, calc(50% + 249px) 1548px, calc(50% - 498px) 2064px, center top;
+  background-position: center, calc(50% + 249px) 1548px, calc(50% - 498px) 2236px, center top;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 body.has-bg--tile { position: relative; }
@@ -1522,6 +1522,6 @@ body.has-bg--tile { position: relative; }
       var(--mark-m, var(--mark, none)),
       var(--mark2, none),
       var(--bg);
-    background-position: center, center 1376px, calc(50% - 498px) 2064px, center top;
+    background-position: center, center 1376px, calc(50% - 498px) 2236px, center top;
   }
 }
