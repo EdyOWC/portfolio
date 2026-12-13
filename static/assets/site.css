@@ -1525,3 +1525,57 @@ body.has-bg--tile { position: relative; }
     background-position: center, center 1376px, calc(50% - 498px) 2236px, center top;
   }
 }
+
+/* =========================================================
+   Paper: a white page with one red note in it, for work whose
+   own interface is black and red.
+   ========================================================= */
+
+body[data-theme="paper"] {
+  --paper:   #FFFFFF;
+  --paper-2: #F7F6F5;
+  --paper-3: #EFEDEC;
+  --stage:   #F2F0EF;
+  --wash:    #FAF9F8;
+  --ink:     #121212;
+  --ink-2:   #3A3838;
+  --ink-3:   #6E6B6B;
+  --rule:    rgba(18,18,18,.14);
+  --rule-2:  rgba(18,18,18,.28);
+  --off:     rgba(216,32,28,.05);
+  --mark:    #D8201C;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+body[data-theme="paper"]::before { background: #FFFFFF; }
+body[data-theme="paper"]::after { content: none; }
+
+body[data-theme="paper"] .mast {
+  background: rgba(255,255,255,.93); border-bottom: 1px solid var(--rule);
+}
+body[data-theme="paper"] .mast__name { color: var(--ink); }
+body[data-theme="paper"] .mast__nav a { color: var(--ink-2); }
+body[data-theme="paper"] .mast__nav a:hover,
+body[data-theme="paper"] .mast__nav a[aria-current="page"] { color: var(--mark); border-bottom-color: var(--mark); }
+body[data-theme="paper"] .nav__menu { background: #FFFFFF; border-color: var(--rule); }
+
+body[data-theme="paper"] .prose a { color: var(--ink); text-decoration-color: var(--mark); }
+body[data-theme="paper"] .prose a:hover { color: var(--mark); }
+body[data-theme="paper"] .prose strong { color: var(--mark); font-weight: 600; }
+body[data-theme="paper"] h1 .lede, body[data-theme="paper"] .lede { color: var(--ink-2); }
+body[data-theme="paper"] .article h2 { border-bottom-color: var(--mark); }
+body[data-theme="paper"] .shot img, body[data-theme="paper"] .pair img,
+body[data-theme="paper"] .beside__fig img { background: #F2F0EF; }
+body[data-theme="paper"] .tile__frame { background: #EFEDEC; }
+body[data-theme="paper"] .foot { background: #F7F6F5; border-top: 1px solid var(--rule); }
+body[data-theme="paper"] .gate, body[data-theme="paper"] .embed { background: #F2F0EF; border-color: var(--rule); }
+body[data-theme="paper"] .btn, body[data-theme="paper"] .gate__go {
+  background: var(--ink); color: #FFFFFF; border-color: var(--ink);
+}
+body[data-theme="paper"] .credits { border-top-color: var(--mark); }
+body[data-theme="paper"] .credits .k { color: var(--mark); }
+body[data-theme="paper"] .facts { border-color: var(--rule); }
+/* one red button, the same one the audience presses */
+body[data-theme="paper"] .bigbtn a { background: var(--mark); color: #fff; }
+body[data-theme="paper"] .bigbtn a:hover { box-shadow: 0 10px 26px rgba(216,32,28,.32); }
+body[data-theme="paper"] li::marker { color: var(--mark); }

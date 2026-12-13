@@ -166,7 +166,7 @@ function block(b, page) {
         : `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async">`;
       const fig = `<figure class="beside__fig">${media}${
         im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
-      const words = `<div class="beside__txt"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
+      const words = `<div class="beside__txt prose"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
         b.body.split(/\n{2,}/).map(par => `<p>${inline(par)}</p>`).join('')}</div>`;
       return `<div class="beside${b.side === 'left' ? ' beside--left' : ''}"${
         im.width ? ` style="--fig:${parseInt(im.width, 10)}px"` : ''}>${

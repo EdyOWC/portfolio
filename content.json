@@ -1254,9 +1254,29 @@
           "body": "The architecture"
         },
         {
-          "type": "text",
+          "type": "aside",
+          "side": "right",
           "dir": "ltr",
+          "image": {
+            "src": "assets/img/punch-remote.jpg",
+            "width": 260,
+            "alt": "The remote on a phone: one large red button",
+            "caption": "The remote. One button, and nothing else to look at."
+          },
           "body": "**1. The remote (mobile UI).** Designed for zero friction. Users join via a session code, enter their name, and are presented with a single, massive red button. No distractions, just a tactile interface that records \"start\" and \"end\" timestamps of every laugh, complete with haptic feedback."
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "src": "assets/img/punch-host-idle.jpg",
+              "caption": "Before the screening: the host waits for the room to join."
+            },
+            {
+              "src": "assets/img/punch-host-live.jpg",
+              "caption": "Running: punches arrive against the film’s own clock."
+            }
+          ]
         },
         {
           "type": "text",
@@ -1264,16 +1284,16 @@
           "body": "**2. The host (control centre).** The director's view. The tester loads a local video file, monitors the real-time heartbeat of connected users, and triggers the session. As the movie plays, a live sidebar streams incoming punches from the audience, synced perfectly to the video's current playtime."
         },
         {
-          "type": "text",
+          "type": "aside",
+          "side": "left",
           "dir": "ltr",
+          "image": {
+            "src": "assets/img/punch-analysis.jpg",
+            "width": 460,
+            "alt": "The analysis screen: punch intensity over movie time, top moments, participants",
+            "caption": "Punch intensity across the film, the top moments, and who laughed when."
+          },
           "body": "**3. The analyzer (data visualisation).** This is where the magic happens. Post-screening, the system generates a dynamic heatmap graph. It doesn't just count clicks; it calculates audience overlap. The mountain graph grows taller and more opaque when the consensus is high, visually identifying the funniest peaks of the film. Data can also be exported to CSV for deep-dive statistical analysis."
-        },
-        {
-          "type": "image",
-          "src": "assets/img/punch-analyzer-ui.jpg",
-          "width": 640,
-          "alt": "The analyzer screen: punch intensity over movie time, top moments and participants",
-          "caption": "The analyzer: punch intensity across the film, the top moments, and who laughed when."
         },
         {
           "type": "button",
@@ -1319,7 +1339,8 @@
           ]
         }
       ],
-      "opener": false
+      "opener": false,
+      "theme": "paper"
     },
     {
       "slug": "black-box-experiment",
@@ -1411,20 +1432,15 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה על מדיה ונתונים.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מ-odedstrauss.com/donttrusttheirwords"
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-donttrusttheirwords.jpg",
       "rank": 1,
       "tags": [
         "Cinema",
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "donttrusttheirwords"
     },
     {
       "slug": "16a4650c788ab5",
@@ -1433,13 +1449,7 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה על מימון קולנוע בישראל.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מהעמוד המקורי. שווה לשנות את ה-slug למשהו קריא, ולהוסיף redirect מהישן."
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-16a4650c788ab5.jpg",
       "coverPos": "78% 82%",
       "rank": 3,
@@ -1447,7 +1457,8 @@
         "Cinema",
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "film-funds"
     },
     {
       "slug": "art-basterds",
@@ -1456,18 +1467,13 @@
       "year": "2026",
       "lang": "he",
       "description": "רשימה.",
-      "blocks": [
-        {
-          "type": "todo",
-          "dir": "rtl",
-          "body": "העתק לכאן את הטקסט מ-odedstrauss.com/art-basterds"
-        }
-      ],
+      "blocks": [],
       "cover": "assets/img/diary-art-basterds.gif",
       "tags": [
         "Opinions"
       ],
-      "hideDesc": true
+      "hideDesc": true,
+      "text": "art-basterds"
     },
     {
       "slug": "media-visions-further-other-and-completely-new",
