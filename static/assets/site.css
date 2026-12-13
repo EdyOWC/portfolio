@@ -1655,3 +1655,43 @@ body.has-frame main {
 /* Room left on purpose, so a spoiler is met only once it is scrolled to. */
 .spacer { height: var(--h, 70vh); }
 @media (max-width: 700px) { .spacer { height: calc(var(--h, 70vh) * .7); } }
+
+/* A spoiler the reader has to ask for: shut until it is opened, and it
+   never occupies the page until then. */
+.reveal { margin: clamp(1.6rem, 4vw, 3rem) 0; }
+.reveal > summary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  cursor: pointer; list-style: none;
+  padding: .7rem 1.3rem;
+  border: 2px solid currentColor; border-radius: 999px;
+  font-size: var(--step--1); font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: background .18s ease, color .18s ease;
+}
+.reveal > summary::-webkit-details-marker { display: none; }
+.reveal > summary::after {
+  content: "+"; font-weight: 400; font-size: 1.15em; line-height: 0;
+}
+.reveal[open] > summary::after { content: "\2212"; }
+.reveal > summary:hover { background: var(--ink); color: var(--paper); }
+.reveal > summary:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+.reveal__body { margin-top: 1.1rem; }
+.reveal[open] .reveal__body { animation: reveal-in .28s ease both; }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal[open] .reveal__body { animation: none; }
+}
+
+/* Big enough to register before the eye reaches what follows. */
+.article h2.shout {
+  font-size: clamp(2.6rem, 9vw, 5.4rem);
+  font-weight: 600; letter-spacing: -.02em; line-height: 1;
+  text-align: center; border-bottom: 0;
+  margin: 0 0 1.8rem; padding: 0; max-width: 100%;
+}
+.article h2.shout::before, .article h2.shout::after {
+  content: "\2014\2014"; display: block;
+  font-size: 1rem; letter-spacing: .4em; opacity: .45; font-weight: 400;
+}
+.article h2.shout::before { margin-bottom: .5rem; }
+.article h2.shout::after  { margin-top: .5rem; }

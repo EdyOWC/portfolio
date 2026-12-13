@@ -139,7 +139,8 @@ function block(b, page) {
       return `<div class="prose"${dirAttr(b, page)}>${paras(b.body)}</div>`;
 
     case 'heading':
-      return `<h2${dirAttr(b, page)}>${inline(b.body)}</h2>`;
+      /* a warning has to register before it is read, so it can be set large */
+      return `<h2${b.big ? ' class="shout"' : ''}${dirAttr(b, page)}>${inline(b.body)}</h2>`;
 
     case 'quote':
       return `<blockquote class="quote"${dirAttr(b, page)}>${paras(b.body)}${b.cite ? `<cite>${esc(b.cite)}</cite>` : ''}</blockquote>`;
@@ -186,6 +187,17 @@ function block(b, page) {
           <img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
           ${im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}
         </figure>`).join('')}</div>${b.caption ? `<p class="reel__cap">${inline(b.caption)}</p>` : ''}</div>`;
+
+    /* Something the reader has to ask for. Closed by default, and it opens
+       on its own without script, so the spoiler is never on screen by
+       accident. */
+    case 'reveal':
+      return `<details class="reveal"${dirAttr(b, page)}>
+        <summary>${inline(b.label || 'Show')}</summary>
+        <div class="reveal__body">${
+          b.items ? `<ul>${b.items.map(it => `<li>${inline(it)}</li>`).join('')}</ul>` : ''
+        }${b.body ? paras(b.body) : ''}</div>
+      </details>`;
 
     /* Deliberate emptiness: room the reader has to scroll through, so what
        follows cannot be caught out of the corner of an eye. */
