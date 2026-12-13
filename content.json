@@ -1199,16 +1199,16 @@
           "body": "Because I wanted to gather the largest mass of sources possible, it turned out that one of us was less \"efficient\" at collecting bulk files. In this case, it was me; I manually screenshotted Google Street View and contributed only 9 images. Meanwhile, with a few simple clicks, one of my friends managed to download a two-and-a-half-minute video file containing 3,500 frames. After converting the video into individual images using VLC Player, we had 3,509 photos to feed into Reality Scan. The software is designed to take images with high overlap and reconstruct the 3D model depicted within them."
         },
         {
-          "type": "text",
+          "type": "aside",
+          "side": "right",
           "dir": "ltr",
+          "image": {
+            "src": "assets/img/sol-model.gif",
+            "alt": "The reconstructed Statue of Liberty model, turning",
+            "caption": "The Statue of Liberty 3D model, based on 3,500 images from video. 1.5M polygons. Made with Reality Scan.",
+            "width": 380
+          },
           "body": "After a long processing run, several issues emerged. I tried running it again and deleting unnecessary areas. The first discovery, which wasn't entirely surprising, was that the software easily reconstructed the front of the statue, but not the back. On one hand, this reveals a clear bias: most people photograph the statue from the front. On the other hand, it's a bit ironic considering the back of the statue isn't particularly complex."
-        },
-        {
-          "type": "image",
-          "src": "assets/img/sol-model.gif",
-          "width": 620,
-          "alt": "The reconstructed Statue of Liberty model, turning",
-          "caption": "The Statue of Liberty 3D model, based on 3,500 images from video. 1.5M polygons. Made with Reality Scan."
         },
         {
           "type": "text",
@@ -1216,21 +1216,23 @@
           "body": "During the preparation for this experiment, I discovered I wasn't the first to have this idea. A 2009 study titled [Building Rome in a Day](https://grail.cs.washington.edu/rome/) did exactly what I was thinking of, but on a much larger scale. Using less sophisticated tools but significantly more labor, they collected about a million images from the web to digitally reconstruct parts of the city of Rome. They succeeded brilliantly."
         },
         {
-          "type": "text",
+          "type": "aside",
+          "side": "left",
           "dir": "ltr",
+          "image": {
+            "src": "assets/img/sol-tripo.jpg",
+            "alt": "A text-to-model version of the Statue of Liberty",
+            "caption": "[Tripo](https://studio.tripo3d.ai/)'s \"Text to Model\" version of the Statue of Liberty.",
+            "width": 400
+          },
           "body": "In the era of Big Data, I'm certainly not the first to say that there are incredible things we can do with online information. What my team did here is just another small taste of how today, you can choose not to take a photo and still create media. And yes, AI certainly has a part to play in that:"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/sol-tripo.jpg",
-          "width": 700,
-          "alt": "A text-to-model version of the Statue of Liberty",
-          "caption": "[Tripo](https://studio.tripo3d.ai/)'s \"Text to Model\" version of the Statue of Liberty."
         }
       ],
       "opener": false,
       "bg": "assets/img/brick-wall.jpg",
-      "bgTile": true
+      "bgTile": true,
+      "bgMark": "assets/img/brick-carved-d.png",
+      "bgMarkM": "assets/img/brick-carved-m.png"
     },
     {
       "slug": "punch-analyzer",

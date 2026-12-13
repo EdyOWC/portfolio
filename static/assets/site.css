@@ -1467,3 +1467,52 @@ body.has-bg--tile::before {
   background-position: center, top left;
   background-repeat: no-repeat, repeat;
 }
+
+/* A picture next to the paragraph it belongs to. The column of words keeps
+   its measure, the picture takes the rest, and on a phone they stack with
+   the picture first so it is never orphaned from its text. */
+.article > .beside { max-width: min(100%, 1000px); }
+.beside {
+  display: grid;
+  grid-template-columns: 1fr var(--fig, 340px);
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+  align-items: start;
+  margin: clamp(1.4rem, 3vw, 2.4rem) 0;
+}
+.beside--left { grid-template-columns: var(--fig, 340px) 1fr; }
+.beside__txt > p:first-child { margin-top: 0; }
+.beside__txt > p:last-child { margin-bottom: 0; }
+.beside__fig { margin: 0; }
+.beside__fig img {
+  width: 100%; height: auto; display: block;
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+.beside__fig figcaption {
+  margin-top: .5rem; font-size: .82rem; line-height: 1.5; opacity: .78;
+}
+@media (max-width: 760px) {
+  .beside, .beside--left { grid-template-columns: 1fr; }
+  .beside__fig { order: -1; }
+}
+
+/* One brick in the wall was cut by hand. It sits on a layer of its own so
+   it appears once, and only at a multiple of the tile so the letters land
+   on the brick face and not across the mortar. */
+body.has-bg--tile::before {
+  background-image:
+    linear-gradient(var(--veil), var(--veil)),
+    var(--mark, none),
+    var(--bg);
+  background-size: auto, 498px 172px, 498px 172px;
+  background-position: center, 498px 344px, top left;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+@media (max-width: 560px) {
+  body.has-bg--tile::before {
+    background-image:
+      linear-gradient(var(--veil), var(--veil)),
+      var(--mark-m, var(--mark, none)),
+      var(--bg);
+    background-position: center, 0 344px, top left;
+  }
+}

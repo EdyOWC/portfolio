@@ -157,6 +157,18 @@ function block(b, page) {
       return `<figure class="shot"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}><img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
         b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}</figure>`;
 
+    /* a picture alongside the words it belongs to, stacking on a phone */
+    case 'aside': {
+      const im = b.image || {};
+      const fig = `<figure class="beside__fig"><img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async">${
+        im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
+      const words = `<div class="beside__txt"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
+        b.body.split(/\n{2,}/).map(par => `<p>${inline(par)}</p>`).join('')}</div>`;
+      return `<div class="beside${b.side === 'left' ? ' beside--left' : ''}"${
+        im.width ? ` style="--fig:${parseInt(im.width, 10)}px"` : ''}>${
+        b.side === 'left' ? fig + words : words + fig}</div>`;
+    }
+
     case 'pair':
       return `<div class="pair">${b.images.map(im =>
         `<figure><img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
@@ -323,7 +335,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg, bgTile }) {
+function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -350,7 +362,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile }
 <link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
-<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')"` : ''}>
+<body${theme ? ` data-theme="${esc(theme)}"` : ''}${bg ? ` class="has-bg${bgTile ? ' has-bg--tile' : ''}" style="--bg:url('${esc(u(bg))}')${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }
 
@@ -470,7 +482,7 @@ export function renderPage(data, page) {
         title: `${page.title}, ${s.name}`,
         description: page.description || s.description,
         path: `${page.slug}/index.html`,
-        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile
+        image: page.cover, lang: page.lang || s.lang, theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM
       }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main" class="landing"${(page.lang || s.lang) === 'he' ? ' dir="rtl"' : ''}>
@@ -503,7 +515,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme, bg: page.bg, bgTile: page.bgTile
+      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">
