@@ -1506,10 +1506,11 @@ body.has-bg--tile::before {
   background-image:
     linear-gradient(var(--veil), var(--veil)),
     var(--mark, none),
+    var(--mark2, none),
     var(--bg);
-  background-size: auto, 498px 172px, 498px 172px;
-  background-position: center, 498px 1376px, top left;
-  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, 498px 172px, 498px 172px, 498px 172px;
+  background-position: center, 498px 1376px, 0 2064px, top left;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 body.has-bg--tile { position: relative; }
 @media (max-width: 560px) {
@@ -1517,7 +1518,8 @@ body.has-bg--tile { position: relative; }
     background-image:
       linear-gradient(var(--veil), var(--veil)),
       var(--mark-m, var(--mark, none)),
+      var(--mark2, none),
       var(--bg);
-    background-position: center, 0 1376px, top left;
+    background-position: center, 0 1376px, 0 2064px, top left;
   }
 }
