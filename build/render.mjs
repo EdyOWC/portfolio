@@ -444,7 +444,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
   /^|\s/.test(fx) && (' ' + fx + ' ').indexOf(' chains ') > -1
     ? '\n<div class="chain chain--l" aria-hidden="true"></div><div class="chain chain--r" aria-hidden="true"></div>' : ''}${
   (' ' + fx + ' ').indexOf(' smoke ') > -1
-    ? '\n<div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>' : ''}${
+    ? '\n<div class="smoke" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' cards ') > -1
     ? '\n<div class="rain" aria-hidden="true"></div>' : ''}`;
 }
