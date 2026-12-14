@@ -400,6 +400,12 @@ export function parseText(md, lang) {
       else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
       continue;
     }
+    /* "@leaf <name>" starts a new page of a page built as a book */
+    if ((m = c.match(/^@leaf\s+([\s\S]+)$/))) {
+      if (pendingAside) flushAside();
+      blocks.push({ type: 'leaf', label: m[1].trim() });
+      continue;
+    }
     /* "@aside right path =420 | caption" sets a picture beside the paragraph
        that follows it, instead of pushing the text down the page */
     if ((m = c.match(/^@aside\s+(left|right)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
@@ -665,12 +671,38 @@ export function renderPage(data, page) {
   </div>
   <div class="article">
     ${facts(data, page)}
-    ${rest.map(b => {
-      const html = block(b, page);
-      /* a block asking for the full page frame widens its wrapper too */
-      return WIDE.has(b.type)
-        ? `<div class="wide${b.wide ? ' wide--huge' : ''}">${html}</div>` : html;
-    }).join('\n    ')}
+    ${(() => {
+      const html = b => {
+        const inner = block(b, page);
+        return WIDE.has(b.type)
+          ? `<div class="wide${b.wide ? ' wide--huge' : ''}">${inner}</div>` : inner;
+      };
+      if (!rest.some(b => b.type === 'leaf')) return rest.map(html).join('\n    ');
+      /* a page built as a book: everything between two @leaf marks is one leaf,
+         and only one leaf is open at a time */
+      const leaves = [];
+      rest.forEach(b => {
+        if (b.type === 'leaf') leaves.push({ label: b.label, blocks: [] });
+        else if (leaves.length) leaves[leaves.length - 1].blocks.push(b);
+      });
+      const rtl = (page.lang || data.site.lang) === 'he';
+      const tabs = leaves.map((l, i) =>
+        `<button type="button" class="book__tab" data-go="${i}"${i ? '' : ' aria-current="true"'}>${
+          esc(l.label)}</button>`).join('');
+      const sheets = leaves.map((l, i) =>
+        `<section class="leaf" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
+      ${l.blocks.map(html).join('\n      ')}
+    </section>`).join('\n    ');
+      return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${leaves.length}">
+    <nav class="book__tabs" aria-label="${rtl ? 'חלקי המאמר' : 'Parts'}">${tabs}</nav>
+    ${sheets}
+    <div class="book__foot">
+      <button type="button" class="book__turn" data-step="-1" disabled>${rtl ? 'הקודם' : '‹ Back'}</button>
+      <span class="book__count"><b>1</b> / ${leaves.length}</span>
+      <button type="button" class="book__turn" data-step="1">${rtl ? 'הבא' : 'Next ›'}</button>
+    </div>
+  </div>`;
+    })()}
   </div>
   </div>
 </main>`,

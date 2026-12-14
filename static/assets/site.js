@@ -994,4 +994,71 @@
     }
   }
 
+
+  /* ---------- a page read as a book ----------
+     One leaf at a time, turned by the tabs, the two buttons, the arrow keys
+     or a swipe. In a Hebrew book the pages turn the other way, so the arrow
+     keys follow the language rather than the screen. */
+  var book = document.querySelector('.book');
+  if (book) {
+    var leaves = [].slice.call(book.querySelectorAll('.leaf'));
+    var tabs = [].slice.call(book.querySelectorAll('.book__tab'));
+    var turners = [].slice.call(book.querySelectorAll('.book__turn'));
+    var count = book.querySelector('.book__count b');
+    var rtl = book.dataset.rtl === '1';
+    var at = 0;
+
+    function open(n, how) {
+      n = Math.max(0, Math.min(leaves.length - 1, n));
+      if (n === at && how !== 'first') return;
+      var back = n < at;
+      at = n;
+      leaves.forEach(function (l, i) {
+        l.hidden = i !== n;
+        if (i === n) {
+          /* the new leaf slides in from the side it was turned from */
+          l.style.setProperty('--turn', ((back === rtl) ? -16 : 16) + 'px');
+          l.style.animation = 'none'; void l.offsetWidth; l.style.animation = '';
+        }
+      });
+      tabs.forEach(function (t, i) {
+        if (i === n) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      turners[0].disabled = n === 0;
+      turners[1].disabled = n === leaves.length - 1;
+      count.textContent = n + 1;
+      if (how !== 'first') {
+        var top = book.getBoundingClientRect().top + scrollY - 90;
+        if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
+        history.replaceState(null, '', '#part-' + (n + 1));
+      }
+    }
+
+    tabs.forEach(function (t) { t.addEventListener('click', function () { open(+t.dataset.go); }); });
+    turners.forEach(function (b) { b.addEventListener('click', function () { open(at + (+b.dataset.step)); }); });
+
+    addEventListener('keydown', function (e) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.metaKey || e.ctrlKey) return;
+      if (e.key === 'ArrowRight') open(at + (rtl ? -1 : 1));
+      else if (e.key === 'ArrowLeft') open(at + (rtl ? 1 : -1));
+      else return;
+      e.preventDefault();
+    });
+
+    var sx = null, sy = 0;
+    book.addEventListener('touchstart', function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    book.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;    /* a scroll, not a turn */
+      open(at + ((dx < 0) === rtl ? -1 : 1));
+    }, { passive: true });
+
+    var m = (location.hash || '').match(/^#part-(\d+)$/);
+    open(m ? Math.min(leaves.length, parseInt(m[1], 10)) - 1 : 0, 'first');
+  }
+
 })();

@@ -1447,7 +1447,8 @@
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "donttrusttheirwords"
+      "text": "donttrusttheirwords",
+      "opener": false
     },
     {
       "slug": "16a4650c788ab5",

@@ -1964,3 +1964,43 @@ body[data-theme="magic"] .foot { position: relative; z-index: 1; }
 .article > .wide--huge { max-width: none; width: min(1320px, calc(100vw - 5rem)); }
 .article > .wide--huge .gate { max-width: none; }
 @media (max-width: 1150px) { .article > .wide--huge { width: 100%; } }
+
+
+/* =========================================================
+   A page built as a book: the parts are leaves, one open at
+   a time, turned with the tabs, the buttons, arrow keys or a
+   swipe. In Hebrew the book turns the other way.
+   ========================================================= */
+.book { margin: 0; }
+.book__tabs {
+  display: flex; flex-wrap: wrap; gap: .4rem .5rem;
+  padding-bottom: .9rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--rule);
+}
+.book__tab {
+  font: inherit; font-size: .84rem; letter-spacing: .02em;
+  color: var(--ink-3); background: none; border: 1px solid transparent;
+  border-radius: 999px; padding: .26rem .8rem; cursor: pointer;
+}
+.book__tab:hover { color: var(--ink); border-color: var(--rule); }
+.book__tab[aria-current="true"] {
+  color: var(--ink); border-color: var(--rule-2); background: var(--off);
+}
+.leaf { min-height: 30vh; animation: leaf-in .34s cubic-bezier(.2,.7,.3,1) both; }
+.leaf[hidden] { display: none; }
+@keyframes leaf-in {
+  from { opacity: 0; transform: translateX(var(--turn, 14px)) rotateY(2deg); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } }
+.book__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+}
+.book__turn {
+  font: inherit; font-size: .9rem; color: var(--ink); background: var(--off);
+  border: 1px solid var(--rule-2); border-radius: 999px; padding: .42rem 1.1rem; cursor: pointer;
+}
+.book__turn:hover { border-color: var(--ink-3); }
+.book__turn[disabled] { opacity: .35; cursor: default; }
+.book__count { font-size: .84rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.book__count b { color: var(--ink); font-weight: 600; }
