@@ -1505,6 +1505,9 @@ body.has-bg--tile::before {
   width: 100%; height: auto; display: block;
   border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22);
 }
+/* a cut-out has no edges of its own: no card, no corners, no shadow, on any
+   screen, and nothing to open up under a pointer either */
+.beside__fig img[src$=".png"] { background: none; border-radius: 0; box-shadow: none; }
 /* A picture set beside the words opens up when the reader goes to it, so a
    detail worth seeing is not stuck at column width. */
 @media (hover: hover) and (pointer: fine) {
@@ -1517,11 +1520,8 @@ body.has-bg--tile::before {
     transform: scale(1.42); transform-origin: 100% 16%;
     box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
-  /* a cut-out sits on the page itself, with no card behind it, and has no
-   edges to open up, so it does not grow under the pointer either */
-.beside__fig img[src$=".png"] { background: none; border-radius: 0; box-shadow: none; }
-.beside__fig:hover img[src$=".png"] { transform: none; box-shadow: none; }
-.beside__fig figcaption { transition: opacity .3s; }
+  .beside__fig:hover img[src$=".png"] { transform: none; box-shadow: none; }
+  .beside__fig figcaption { transition: opacity .3s; }
   .beside__fig:hover figcaption { opacity: 0; }   /* the picture has the floor */
   .beside--left .beside__fig:hover img, .beside--left .beside__fig:hover video {
     transform-origin: 0 16%;

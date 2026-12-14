@@ -683,7 +683,11 @@
   if (document.body.dataset.fx === 'popcorn'
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var figs = [].slice.call(document.querySelectorAll('.article figure'))
-      .filter(function (f) { return f.querySelector('img, video'); });
+      .filter(function (f) {
+        var m = f.querySelector('img, video');
+        /* the bucket has popcorn of its own */
+        return m && !/htw-popcorn/.test(m.getAttribute('src') || '');
+      });
 
     if (figs.length) {
       var SIZE = function () { return innerWidth < 760 ? 20 : 26; };
@@ -711,13 +715,12 @@
         /* the ledge is the picture's own top edge, not the figure box around it */
         var w = m.offsetWidth || fig.clientWidth, mo = m.offsetLeft || 0, size = SIZE();
         var frac = /scorsese-irishman-headline/.test(src) ? 0.80
-                 : /htw-popcorn/.test(src) ? 0.34 + Math.random() * 0.3     /* on the mound */
                  : 0.18 + Math.random() * 0.64;
         var lx = mo + w * frac - size / 2, ly = (m.offsetTop || 0) - size + 4;
         var sx = mo + w + 90 + Math.random() * 70, sy = ly - 150 - Math.random() * 70;
         var cxp = (sx + lx) / 2, cyp = Math.min(sy, ly) - 70;
 
-        var el = make(); fig.appendChild(el); flying++; fig.__hasK = true;
+        var el = make(); fig.appendChild(el); flying++; fig.__hasK = true; fig.__had = true;
         var t0 = performance.now(), dur = 1150 + Math.random() * 450;
         var spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 300);
         var rest = Math.random() * 24 - 12;
@@ -742,7 +745,7 @@
         if (k.fell) {                                   /* off the ledge, in the air */
           k.vy += 0.52 * s; k.x += k.vx * s; k.y += k.vy * s; k.rot += k.spin * s;
           k.el.style.transform = 'translate(' + k.x.toFixed(1) + 'px,' + k.y.toFixed(1) + 'px) rotate(' + k.rot.toFixed(1) + 'deg)';
-          if (k.y > innerHeight + 60) { k.el.remove(); k.fig.__hasK = false; return false; }
+          if (k.y > innerHeight + 60) { k.el.remove(); return false; }
           return true;
         }
         if (Math.abs(k.vx) > 0.04) {
@@ -852,7 +855,7 @@
       var queue = [];
       (function serve() {
         setTimeout(function () {
-          queue = queue.filter(function (f) { return !f.__hasK; });
+          queue = queue.filter(function (f) { return !f.__had; });
           if (!flying) {
             /* a picture waiting out of sight keeps its place in the queue */
             for (var i = 0; i < queue.length; i++) {
@@ -863,8 +866,9 @@
         }, 900 + Math.random() * 1400);
       })();
 
+      /* a picture is served once and once only, however often it scrolls past */
       function want(fig) {
-        if (fig.__hasK || queue.indexOf(fig) > -1) return;
+        if (fig.__had || queue.indexOf(fig) > -1) return;
         queue.push(fig);
       }
 
@@ -875,10 +879,7 @@
         figs.forEach(function (f) { io.observe(f); });
       } else figs.forEach(want);
 
-      /* a picture whose kernel was swept away gets another one, unhurriedly */
-      setInterval(function () {
-        figs.filter(function (f) { return !f.__hasK && inView(f); }).slice(0, 1).forEach(want);
-      }, 9000);
+
     }
   }
 
