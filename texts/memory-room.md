@@ -86,7 +86,7 @@ I must admit a few things-
 
 Although it was partly misunderstood and maybe not well-designed, I think that using voice as an input to shoot particles can be interesting in shooting games or adventure games for many uses.
 
-@pair assets/img/mr-character.mp4 || assets/img/mr-library.mp4
+@pair assets/img/mr-character.mp4 || assets/img/mr-library-full.mp4
 
 Building my bedroom as a virtual environment was quite interesting for me. I sat for hours in my actual bedroom measuring things, trying to make the composition right. I wanted to make it as accurate as possible. Then I began taking pictures- the floor-tile, the covers of books and CDs, the color of walls, the outer view from the window, the color of the red box… while copying the notes I used Photoshop to copy the locations of the pinholes of each paper and aligned the virtual pins with the holes. I got the generous help of Iris Fainberg, a brilliant graphic designer, to have all the covers of the CDs; I used Meshy.AI and Tripo to make the characters from pictures (Oded) and description alone (Ofra).
 
