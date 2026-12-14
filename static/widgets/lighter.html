@@ -208,11 +208,21 @@
     }, 1500);
     tell('Holding the trigger. Bring the flame to the wick.');
   }
+  function fade(a, ms) {                 /* let go and the sound dies with the flame */
+    var step = 16, v = a.volume;
+    var t = setInterval(function () {
+      v -= step / ms;
+      if (v <= 0.02) { clearInterval(t); a.pause(); a.currentTime = 0; a.volume = 1; }
+      else a.volume = v;
+    }, step);
+  }
   function release() {
     if (!light.held) return;
     light.held = false; light.lit = false;
     c.classList.remove('holding');
-    clearTimeout(burnTimer); burn.pause();
+    clearTimeout(burnTimer);
+    if (!burn.paused) fade(burn, 140);
+    if (!ignite.paused) fade(ignite, 130);
     tell(candle.lit ? 'The candle is lit.' : 'The candle is unlit.');
   }
 

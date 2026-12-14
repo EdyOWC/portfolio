@@ -1508,6 +1508,12 @@ body.has-bg--tile::before {
 /* a cut-out has no edges of its own: no card, no corners, no shadow, on any
    screen, and nothing to open up under a pointer either */
 .beside__fig img[src$=".png"] { background: none; border-radius: 0; box-shadow: none; }
+/* the rail: everything set beside the words, stacked */
+.beside__rail { display: grid; gap: 1.1rem; align-content: start; }
+.beside__rail .beside__fig { margin: 0; }
+.beside__fig audio { width: 100%; height: 38px; display: block; border-radius: 999px; background: var(--off); }
+.beside__tube { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.beside__tube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* A picture set beside the words opens up when the reader goes to it, so a
    detail worth seeing is not stuck at column width. */
 @media (hover: hover) and (pointer: fine) {
@@ -1517,14 +1523,14 @@ body.has-bg--tile::before {
   }
   .beside__fig:hover { z-index: 6; }
   .beside__fig:hover img, .beside__fig:hover video {
-    transform: scale(1.42); transform-origin: 100% 16%;
+    transform: scale(1.42); transform-origin: 0 0;      /* out to the right and down */
     box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
   .beside__fig:hover img[src$=".png"] { transform: none; box-shadow: none; }
   .beside__fig figcaption { transition: opacity .3s; }
   .beside__fig:hover figcaption { opacity: 0; }   /* the picture has the floor */
   .beside--left .beside__fig:hover img, .beside--left .beside__fig:hover video {
-    transform-origin: 0 16%;
+    transform-origin: 100% 0;                           /* and out to the left there */
   }
 }
 .beside__fig figcaption {

@@ -12,6 +12,11 @@ I believe that an innovative experience is one that has unique ways to let us in
 
 ## 1. Candle – proximity and microphone.
 
+@aside right assets/img/mr-lighter-shot.jpg =340
+@aside right assets/img/mr-ignition-burn.jpg
+@aside right assets/audio/lighter-ignite.mp3 | ignition + burn (per click)
+@aside right assets/audio/lighter-burn.mp3 | burn (while keeping pressing)
+
 When we see a candle in a space dedicated to someone, we usually look for matches or a lighter. I think that it is not just a pyromaniac urge- it is a way to participate without saying a word. So, there's no wonder that people would see a candle and search for a lighter to grab and then use. Then we ask ourselves "how do I light a candle in real life?". It's very simple, we press and hold the trigger of the lighter, usually with our thumb, and get the flame close to the wick.
 
 If the virtual lighter has physical boundaries ("collider") we can grab it; if both the flame and the wick have colliders- by making them touch each other we can activate the flame object and add a little light at the base.
@@ -20,13 +25,7 @@ The sound of a lighter is also something to consider- every lighter trigger prod
 
 Lastly, extinguishing the candle. "How do we do it in real life?" is the key question that guided me to the following solution- if we are close enough and make a sound loud enough (at least like a blow of air) the flame's object will be disabled. VR headsets nowadays contain microphones that can detect volume. With a more complex script we can detect not only proximity and loudness but also type of sounds- to exclude regular talking and to prioritize exhalation.
 
-@image assets/img/mr-lighter-shot.jpg =560
-
-@image assets/img/mr-ignition-burn.jpg =620
-
-@audio assets/audio/lighter-ignite.mp3 | ignition + burn (per click)
-
-@audio assets/audio/lighter-burn.mp3 | burn (while keeping pressing)
+@/aside
 
 @widget lighter | The same rules, here on the page: hold the trigger, bring the flame to the wick, then blow into the microphone to put it out.
 
@@ -48,6 +47,8 @@ Generally, grabbing is probably the most basic trigger action possible in VR, li
 
 ## 4. Life story and photos – grab to play
 
+@aside right youtube:nmSn8veBRbw:108 =420
+
 One last thing about the grab action. Grabbing in VR is mostly about the visual sense- we grab and see a change. In reality, it is more about the sense of touch- we feel the material, its temperature, etc. usually to mimic that, there is a small vibration when we collide with objects.
 
 But grab can also affect the sense of hearing. When we grab an object that contains a lot of text, it is commonly desired that we will hear a voice reading it. We might want to hear it several times, or the voice starts over every time that we grab the object (if we've missed something). It is important that no other dialog will interrupt us from hearing that dialog, that may be useful for the plot.
@@ -58,9 +59,13 @@ In the project, there are several items that are played when grabbed. If we grab
 
 When we get to the photos from my mandatory service, we can look at them. When grabbed, that man with the guitar will start strumming. By the way, you will not hear him singing, although the original video does have that, due to the concept of gradual exposure to the character of Oded- there is always something missing at any point until the very end of the experience (much like the shark in Jaws).
 
-@youtube nmSn8veBRbw
+@/aside
 
 ## 5. Visitors' book – QR code in VR
+
+@aside right assets/img/mr-pipeline.jpg =340
+@aside right assets/img/mr-qr.png
+@aside right assets/img/mr-visitors-book.jpg
 
 While finalizing the project I realized that it will be part of exhibitions, meaning that when one person visits the room, others will watch it on a screen. I wanted to give them something to do as well; if they will unlock their phones and scan the QR code on the cover of the Visitors' book, they will see a Google form that invites them to share a memory regarding Oded. After sending their answer and reloading the game, the answer will appear as a new page in the book.
 
@@ -68,9 +73,7 @@ This makes the experience unique by expanding the possibilities of interaction f
 
 The pipeline for making this function includes creating a questionnaire in [Google forms](https://workspace.google.com/products/forms/) as a CSV file, converted by [Sheet.Best](https://sheetbest.com/) to JSON file, which can be used in an API inside Unity Game Engine. Using this technology, it is possible to update games' data without opening the editor program.
 
-@image assets/img/mr-pipeline.jpg =560
-
-@pair assets/img/mr-qr.png || assets/img/mr-visitors-book.jpg
+@/aside
 
 ## 6. Yellow balls – speak to shoot
 

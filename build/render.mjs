@@ -167,19 +167,34 @@ function block(b, page) {
 
     /* a picture alongside the words it belongs to, stacking on a phone */
     case 'aside': {
-      const im = b.image || {};
-      const moving = /\.(mp4|webm)$/i.test(im.src || '');
-      const media = moving
-        ? `<video src="${u(im.src)}"${im.poster ? ` poster="${u(im.poster)}"` : ''} autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.alt || '')}"></video>`
-        : `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async">`;
-      const fig = `<figure class="beside__fig">${media}${
-        im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
+      /* A rail of things set beside the words: pictures, loops, recordings,
+         or an embedded video, stacked in one column next to the paragraphs. */
+      const rail = (b.media || []).map(im => {
+        const src = im.src || '';
+        let el;
+        if (/^youtube:/.test(src)) {
+          const [, id, start] = src.match(/^youtube:([\w-]+)(?::(\d+))?$/) || [];
+          el = `<div class="beside__tube"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0${
+            start ? `&amp;start=${start}` : ''}" title="${esc(im.caption || 'Video')}" loading="lazy"
+            allow="autoplay; picture-in-picture" allowfullscreen
+            sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>`;
+        } else if (/\.(mp3|m4a|wav|ogg)$/i.test(src)) {
+          el = `<audio controls preload="none" src="${u(src)}"></audio>`;
+        } else if (/\.(mp4|webm)$/i.test(src)) {
+          el = `<video src="${u(src)}"${im.poster ? ` poster="${u(im.poster)}"` : ''} autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`;
+        } else {
+          el = `<img src="${u(src)}" alt="${esc(im.caption || '')}" loading="lazy" decoding="async">`;
+        }
+        return `<figure class="beside__fig">${el}${
+          im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
+      }).join('');
+      const fig = `<div class="beside__rail">${rail}</div>`;
       const words = `<div class="beside__txt prose"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
         b.body.split(/\n{2,}/).map(par =>
           `<p${isHe(par) !== (b.dir === 'rtl') ? ` dir="${isHe(par) ? 'rtl' : 'ltr'}"` : ''}>${inline(par)}</p>`
         ).join('')}</div>`;
       return `<div class="beside${b.side === 'left' ? ' beside--left' : ''}"${
-        im.width ? ` style="--fig:${parseInt(im.width, 10)}px"` : ''}>${
+        b.width ? ` style="--fig:${parseInt(b.width, 10)}px"` : ''}>${
         b.side === 'left' ? fig + words : words + fig}</div>`;
     }
 
@@ -328,10 +343,17 @@ export function parseText(md, lang) {
   let pendingAside = null;
   const flushAside = () => {
     const p = pendingAside; pendingAside = null;
-    blocks.push({ type: 'aside', side: p.side, dir: p.dir,
-      image: { src: p.src, alt: p.caption, caption: p.caption, width: p.width }, body: p.body.join('\n\n') });
+    blocks.push({ type: 'aside', side: p.side, dir: p.dir, width: p.width,
+      media: p.media, body: p.body.join('\n\n') });
   };
-  const chunks = md.replace(/\r/g, '').split(/\n{2,}/).map(c => c.trim()).filter(Boolean);
+  const chunks = md.replace(/\r/g, '').split(/\n{2,}/).map(c => c.trim()).filter(Boolean)
+    /* a run of @aside lines with no blank line between them is one rail */
+    .reduce((out, c) => {
+      const lines = c.split('\n').map(l => l.trim());
+      if (lines.length > 1 && lines.every(l => /^@aside\s/.test(l))) out.push(...lines);
+      else out.push(c);
+      return out;
+    }, []);
   let first = true;
   for (const c of chunks) {
     const rtl = lang === 'he' || /[\u0590-\u05FF]/.test(c);
@@ -342,8 +364,9 @@ export function parseText(md, lang) {
        turns to something else, so the column of text runs the figure's height
        instead of stopping short of it. */
     if (pendingAside && !marker) { pendingAside.body.push(c); first = false; continue; }
-    if (pendingAside) flushAside();
-    if (c === '@/aside') continue;
+    /* another @aside right after one adds to the same rail, so do not close it */
+    if (pendingAside && !/^@aside\s/.test(c)) flushAside();
+    if (c === '@/aside') { if (pendingAside) flushAside(); continue; }
 
     let m;
     if (c.startsWith('@pair ')) {
@@ -374,8 +397,16 @@ export function parseText(md, lang) {
     /* "@aside right path =420 | caption" sets a picture beside the paragraph
        that follows it, instead of pushing the text down the page */
     if ((m = c.match(/^@aside\s+(left|right)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
-      pendingAside = { side: m[1], src: m[2], width: m[3] ? parseInt(m[3], 10) : undefined,
-        caption: m[4] || '', body: [], dir: lang === 'he' ? 'rtl' : 'ltr' };
+      const item = { src: m[2], caption: m[4] || '' };
+      /* several @aside lines in a row build one rail */
+      if (pendingAside && pendingAside.side === m[1] && !pendingAside.body.length) {
+        pendingAside.media.push(item);
+        if (m[3]) pendingAside.width = parseInt(m[3], 10);
+      } else {
+        if (pendingAside) flushAside();
+        pendingAside = { side: m[1], width: m[3] ? parseInt(m[3], 10) : undefined,
+          media: [item], body: [], dir: lang === 'he' ? 'rtl' : 'ltr' };
+      }
       continue;
     }
     if ((m = c.match(/^@audio\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {

@@ -1596,7 +1596,10 @@
       "cover": "assets/img/diary-memory-room.jpg",
       "rank": 2,
       "hideDesc": true,
-      "opener": false
+      "opener": false,
+      "theme": "cream",
+      "bg": "assets/img/mr-board-3.jpg",
+      "veil": "rgba(250,247,241,.62)"
     },
     {
       "slug": "multimedia-auschwitz-lfgiohio",
