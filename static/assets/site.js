@@ -1083,10 +1083,139 @@
       }
     }
 
-    function go(step) { show(at + step); }
+    /* ---- the turn itself: a sheet swinging on the spine ----
+       Forward in Hebrew the left page lifts, so the new left page is
+       uncovered as it rises; past the upright its other side comes down
+       over the old right page. Mirrored for a book read the other way. */
+    var TURN_MS = 620, turning = false;
+
+    function colOf(sp, side) {          /* side: 'l' or 'r' */
+      var base = sp * 2;
+      if (rtl) return side === 'r' ? base : base + 1;
+      return side === 'l' ? base : base + 1;
+    }
+
+    /* one page of a leaf, clipped to a page-wide window */
+    function pageOf(leaf, col) {
+      var wrap = document.createElement('div');
+      wrap.className = 'flip__page';
+      wrap.style.width = sheet.clientWidth + 'px';
+      var c = leaf.cloneNode(true);
+      c.removeAttribute('hidden');
+      c.style.transform = 'none';
+      [].slice.call(c.querySelectorAll('iframe, video, audio, script')).forEach(function (n) {
+        n.parentNode.removeChild(n);
+      });
+      [].slice.call(c.querySelectorAll('[id]')).forEach(function (n) { n.removeAttribute('id'); });
+      wrap.appendChild(c);
+      var off = col * (page1() + gap());
+      if (rtl) { wrap.style.right = '0'; wrap.style.transform = 'translateX(' + off + 'px)'; }
+      else { wrap.style.left = '0'; wrap.style.transform = 'translateX(' + (-off) + 'px)'; }
+      return wrap;
+    }
+
+    function face(kind, leaf, col) {
+      var f = document.createElement('div');
+      f.className = 'flip__face flip__face--' + kind;
+      f.appendChild(pageOf(leaf, col));
+      return f;
+    }
+    function side(which, leaf, col) {
+      var s = document.createElement('div');
+      s.className = 'flip__side flip__side--' + which;
+      s.appendChild(pageOf(leaf, col));
+      return s;
+    }
+
+    function turn(to, dir) {
+      to = Math.max(0, Math.min(spreads.length - 1, to));
+      var from = spreads[at], nxt = spreads[to];
+      var still = !matchMedia('(min-width: 861px)').matches ||
+                  matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (turning || to === at || !from || !nxt) return;
+      if (still) { show(to); return; }
+      if (from.cover || nxt.cover) { coverTurn(to, dir); return; }
+
+      turning = true;
+      var liftRight = dir > 0 ? !rtl : rtl;
+      var flip = document.createElement('div');
+      flip.className = 'flip';
+      flip.style.left = sheet.offsetLeft + 'px';
+      flip.style.top = sheet.offsetTop + 'px';
+      flip.style.width = sheet.offsetWidth + 'px';
+      flip.style.height = sheet.offsetHeight + 'px';
+      flip.style.setProperty('--pg', page1() + 'px');
+      flip.style.setProperty('--turn-ms', TURN_MS + 'ms');
+
+      var sh = document.createElement('div');
+      sh.className = 'flip__sheet flip__sheet--' + (liftRight ? 'r' : 'l');
+      if (liftRight) {
+        flip.appendChild(side('left', from.leaf, colOf(from.sp, 'l')));
+        flip.appendChild(side('right', nxt.leaf, colOf(nxt.sp, 'r')));
+        sh.appendChild(face('front', from.leaf, colOf(from.sp, 'r')));
+        sh.appendChild(face('back', nxt.leaf, colOf(nxt.sp, 'l')));
+      } else {
+        flip.appendChild(side('left', nxt.leaf, colOf(nxt.sp, 'l')));
+        flip.appendChild(side('right', from.leaf, colOf(from.sp, 'r')));
+        sh.appendChild(face('front', from.leaf, colOf(from.sp, 'l')));
+        sh.appendChild(face('back', nxt.leaf, colOf(nxt.sp, 'r')));
+      }
+      flip.appendChild(sh);
+      sheet.parentNode.appendChild(flip);
+      show(to);
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          sh.style.transform = 'rotateY(' + (liftRight ? -180 : 180) + 'deg)';
+        });
+      });
+      setTimeout(function () {
+        if (flip.parentNode) flip.parentNode.removeChild(flip);
+        turning = false;
+      }, TURN_MS + 40);
+    }
+
+    /* the board of the cover swings on the spine too */
+    function coverTurn(to, dir) {
+      var cv = book.querySelector('.leaf--cover');
+      var open = 'rotateY(' + (rtl ? 104 : -104) + 'deg)';
+      turning = true;
+      cv.style.transformOrigin = rtl ? '100% 50%' : '0% 50%';
+      if (dir > 0) {                      /* opening: the board lifts away */
+        var ghost = cv.cloneNode(true);
+        ghost.style.pointerEvents = 'none';
+        cv.parentNode.appendChild(ghost);
+        show(to);
+        requestAnimationFrame(function () {
+          ghost.style.transition = 'transform ' + TURN_MS + 'ms cubic-bezier(.42,.02,.32,1), opacity 260ms ' + (TURN_MS - 240) + 'ms linear';
+          ghost.style.transform = open;
+          ghost.style.opacity = '0';
+        });
+        setTimeout(function () {
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          turning = false;
+        }, TURN_MS + 40);
+      } else {                            /* closing: it comes back down */
+        show(to);
+        cv.style.transition = 'none';
+        cv.style.transform = open;
+        cv.style.opacity = '0';
+        requestAnimationFrame(function () {
+          cv.style.transition = 'transform ' + TURN_MS + 'ms cubic-bezier(.42,.02,.32,1), opacity 220ms linear';
+          cv.style.transform = '';
+          cv.style.opacity = '';
+        });
+        setTimeout(function () {
+          cv.style.transition = ''; cv.style.transform = ''; cv.style.opacity = '';
+          turning = false;
+        }, TURN_MS + 40);
+      }
+    }
+
+    function go(step) { turn(at + step, step); }
     function toPart(i) {
       for (var k = 0; k < spreads.length; k++) {
-        if (spreads[k].part === i) { show(k); return; }
+        if (spreads[k].part === i) { turn(k, k < at ? -1 : 1); return; }
       }
     }
 
