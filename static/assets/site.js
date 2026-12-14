@@ -901,6 +901,8 @@
       var cssLink = document.querySelector('link[rel="stylesheet"][href*="site.css"]');
       var ROOT = cssLink ? cssLink.getAttribute('href').replace(/assets\/site\.css.*$/, '') : '';
       var falling = [], lastY = scrollY, since = 0, side = Math.random() < 0.5, spinning = false;
+      var BACK = ROOT + 'assets/img/cards/back.png';
+      new Image().src = BACK;                       /* ready before the first turn */
 
       /* the clear ground is whatever the words and pictures do not use */
       function occupied() {
@@ -936,12 +938,13 @@
         }
         var el = document.createElement('img');
         el.className = 'card';
-        el.src = ROOT + 'assets/img/cards/' + DECK[Math.floor(Math.random() * DECK.length)] + '.svg';
+        var face = ROOT + 'assets/img/cards/' + DECK[Math.floor(Math.random() * DECK.length)] + '.svg';
+        el.src = face;
         el.alt = '';
         el.style.width = w.toFixed(0) + 'px';
         rain.appendChild(el);
         falling.push({
-          el: el, w: w, h: h, behind: behind,
+          el: el, w: w, h: h, behind: behind, face: face, facing: true,
           x: band[0] + Math.random() * (band[1] - band[0]),
           y: -h - Math.random() * 120,
           vy: 1.1 + Math.random() * 1.3 + pace * 0.25,
@@ -962,8 +965,11 @@
             c.y += c.vy * s * (1 + drag * 0.5);
             c.ph += 0.016 * s; c.rot += c.spin * s; c.tilt += c.tsp * s;
             var x = c.x + Math.sin(c.ph) * c.sway * 9;
-            /* a card turning over catches the light edge on */
-            var flat = Math.abs(Math.cos(c.tilt));
+            /* a card turning over catches the light edge on, and shows its
+               back when it has gone past the turn */
+            var cos = Math.cos(c.tilt), flat = Math.abs(cos);
+            var facing = cos >= 0;
+            if (facing !== c.facing) { c.facing = facing; c.el.src = facing ? c.face : BACK; }
             c.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate('
               + c.rot.toFixed(1) + 'deg) scaleX(' + (0.25 + 0.75 * flat).toFixed(3) + ')';
             /* behind the words on a phone, so they keep their distance */
