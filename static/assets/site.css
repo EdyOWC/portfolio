@@ -1959,5 +1959,8 @@ body[data-theme="magic"] .foot { position: relative; z-index: 1; }
 }
 
 
-/* the fullest the page frame allows, for a video that is the work itself */
-.article > .gate--huge { max-width: min(100%, 1320px); }
+/* The fullest the page frame allows, for a video that is the work itself: it
+   runs from the column's left edge out to the right margin of the page. */
+.article > .wide--huge { max-width: none; width: min(1320px, calc(100vw - 5rem)); }
+.article > .wide--huge .gate { max-width: none; }
+@media (max-width: 1150px) { .article > .wide--huge { width: 100%; } }

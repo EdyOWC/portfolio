@@ -390,8 +390,10 @@ export function parseText(md, lang) {
       if (kind === 'embed') blocks.push({ type: 'embed', src: ref, title: caption || '', caption, tall: true });
       else if (kind === 'youtube') {
         const [id, start] = ref.split(':');
-        blocks.push({ type: 'youtube', id, start, caption, width, wide: /\bwide\b/.test(caption || '') ? true : undefined,
-          title: caption ? caption.replace(/\s*\bwide\b\s*/, '') : undefined });
+        const asked = /\bwide\b/.test(caption || '');
+        const text = (caption || '').replace(/\s*\bwide\b\s*/, '').trim();
+        blocks.push({ type: 'youtube', id, start, caption: text || undefined, width,
+          wide: asked || undefined, title: text || undefined });
       }
       else if (kind === 'vimeo') blocks.push({ type: 'vimeo', id: ref, caption });
       else if (kind === 'widget') blocks.push({ type: 'widget', name: ref, caption });
@@ -665,7 +667,9 @@ export function renderPage(data, page) {
     ${facts(data, page)}
     ${rest.map(b => {
       const html = block(b, page);
-      return WIDE.has(b.type) ? `<div class="wide">${html}</div>` : html;
+      /* a block asking for the full page frame widens its wrapper too */
+      return WIDE.has(b.type)
+        ? `<div class="wide${b.wide ? ' wide--huge' : ''}">${html}</div>` : html;
     }).join('\n    ')}
   </div>
   </div>
