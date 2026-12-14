@@ -692,21 +692,40 @@ export function renderPage(data, page) {
       const tabs = all.map((l, i) =>
         `<button type="button" class="book__tab${l.cover ? ' book__tab--cover' : ''}" data-go="${i}"${
           i ? '' : ' aria-current="true"'}>${esc(l.label)}</button>`).join('');
-      const sheets = all.map((l, i) =>
-        `<section class="leaf${l.cover ? ' leaf--cover' : ''}" data-leaf="${i}"${
-          i ? ' hidden' : ''} aria-label="${esc(l.label)}">
-      ${l.cover
-        ? `<span class="cover__rule" aria-hidden="true"></span>
+      /* an open book shows two pages. What is looked at goes on the page the
+         reader meets first (the right one in Hebrew); what is read goes on the
+         other. A leaf with nothing to look at keeps the facing page blank. */
+      const SHOWN = new Set(['youtube', 'vimeo', 'embed', 'image', 'pair', 'gallery',
+                             'video', 'audio', 'widget', 'carousel', 'html']);
+      const sheets = all.map((l, i) => {
+        if (l.cover) {
+          return `<section class="leaf leaf--cover" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
+      <span class="cover__rule" aria-hidden="true"></span>
       <h2 class="cover__title">${esc(page.title)}</h2>
       ${page.description ? `<p class="cover__sub">${esc(page.description)}</p>` : ''}
-      <p class="cover__by">${esc(data.site.name || '')}</p>`
-        : `${l.blocks.map(html).join('\n      ')}
-      <span class="leaf__no" aria-hidden="true">${i}</span>`}
-    </section>`).join('\n    ');
+      <p class="cover__by">${esc(data.site.name || '')}</p>
+    </section>`;
+        }
+        const shown = l.blocks.filter(b => SHOWN.has(b.type));
+        const read = l.blocks.filter(b => !SHOWN.has(b.type));
+        const first = shown.length ? shown : read;
+        const second = shown.length ? read : [];
+        return `<section class="leaf" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
+      <div class="page page--first">
+        ${first.map(html).join('\n        ')}
+        <span class="leaf__no" aria-hidden="true">${i * 2 - 1}</span>
+      </div>
+      <div class="page page--second">
+        ${second.map(html).join('\n        ')}
+        <span class="leaf__no" aria-hidden="true">${i * 2}</span>
+      </div>
+    </section>`;
+      }).join('\n    ');
       const fwd = rtl ? 'left' : 'right', back = rtl ? 'right' : 'left';
       return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${all.length}">
     <div class="book__vol">
-      <div class="book__edge" aria-hidden="true"></div>
+      <div class="book__edge book__edge--l" aria-hidden="true"></div>
+      <div class="book__edge book__edge--r" aria-hidden="true"></div>
       <div class="book__paper">
         <nav class="book__tabs" aria-label="${rtl ? 'חלקי המאמר' : 'Parts'}">${tabs}</nav>
         <div class="book__sheet">

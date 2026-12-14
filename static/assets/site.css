@@ -1988,45 +1988,44 @@ body[data-theme="magic"] .foot { position: relative; z-index: 1; }
 }
 .book__vol { position: relative; }
 /* the pages still to come, stacked under the open one */
-/* the stack sits at the free edge, opposite the binding: left in a Hebrew
-   book, right in a Latin one */
+/* an open book has read pages stacked on one side and unread on the other */
 .book__edge {
-  position: absolute; top: 10px; bottom: 3px; right: 0; width: 15px; border-radius: 0 0 3px 0;
-  background:
-    linear-gradient(270deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%),
-    repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
-  box-shadow: 3px 7px 16px rgba(0,0,0,.38);
+  position: absolute; top: 10px; bottom: 3px; width: 13px;
+  background: repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
 }
-.book[data-rtl="1"] .book__edge {
-  right: auto; left: 0; border-radius: 0 0 0 3px;
-  background:
+.book__edge--l {
+  left: 0; border-radius: 0 0 0 3px;
+  box-shadow: -3px 7px 16px rgba(0,0,0,.38);
+  background-image:
     linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%),
     repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
-  box-shadow: -3px 7px 16px rgba(0,0,0,.38);
+}
+.book__edge--r {
+  right: 0; border-radius: 0 0 3px 0;
+  box-shadow: 3px 7px 16px rgba(0,0,0,.38);
+  background-image:
+    linear-gradient(270deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%),
+    repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
 }
 .book__paper {
   position: relative; z-index: 1;
   background:
     radial-gradient(130% 90% at 50% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 62%),
     linear-gradient(180deg, var(--book-paper), var(--book-paper-2));
-  border-radius: 3px 10px 10px 3px;
-  padding: clamp(1.4rem, 3.2vw, 2.8rem) clamp(1.3rem, 3.4vw, 3rem);
+  border-radius: 10px;
+  padding: clamp(1.4rem, 3.2vw, 2.6rem) clamp(1.2rem, 3vw, 2.6rem);
   box-shadow: 0 26px 60px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.45) inset;
-  margin-right: 13px;           /* leaves the stack of pages showing */
+  margin: 0 12px;              /* both stacks stay visible */
 }
-.book[data-rtl="1"] .book__paper { border-radius: 10px 3px 3px 10px; margin-right: 0; margin-left: 13px; }
-/* the fold at the bound edge */
+/* the fold, down the middle of the spread */
 .book__spine {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 34px; pointer-events: none;
-  border-radius: 3px 0 0 3px;
-  background: linear-gradient(90deg, rgba(60,48,26,.26), rgba(60,48,26,.05) 45%,
-              rgba(255,255,255,.32) 85%, rgba(255,255,255,0));
+  position: absolute; top: 6px; bottom: 6px; left: 50%; width: 62px;
+  transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.25) 0%, rgba(60,48,26,.05) 26%, rgba(60,48,26,.30) 50%,
+    rgba(60,48,26,.05) 74%, rgba(255,255,255,.25) 100%);
 }
-.book[data-rtl="1"] .book__spine {
-  left: auto; right: 0; border-radius: 0 3px 3px 0;
-  background: linear-gradient(270deg, rgba(60,48,26,.26), rgba(60,48,26,.05) 45%,
-              rgba(255,255,255,.32) 85%, rgba(255,255,255,0));
-}
+.book[data-at="0"] .book__spine, .book[data-at="0"] .book__edge--r { opacity: 0; }
 .book__tabs {
   display: flex; flex-wrap: wrap; gap: .3rem .45rem;
   padding-bottom: .7rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule);
@@ -2174,3 +2173,28 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   max-width: none; text-align: center;
 }
 .book .leaf--cover .cover__sub, .book .leaf--cover .cover__by { max-width: 34ch; }
+
+/* ---- the spread ---- */
+.leaf {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2.6rem, 7vw, 5.5rem);
+  align-items: stretch;
+}
+.book[data-rtl="1"] .leaf { direction: rtl; }
+.leaf--cover { display: flex; }                 /* the cover is one board */
+.page { position: relative; min-height: 40vh; padding-bottom: 2.2rem; }
+.page > * { max-width: none; margin-inline: auto; }
+.page > p, .page > ul, .page > ol, .page > h2, .page > h3, .page > blockquote { max-width: 46ch; }
+.page--second:empty::after {                    /* a blank facing page */
+  content: ""; display: block; height: 40vh;
+}
+@media (max-width: 860px) {
+  .leaf { grid-template-columns: 1fr; gap: 1.4rem; }
+  .page { min-height: 0; }
+  .page--second:empty { display: none; }
+  .book__spine { display: none; }
+}
+/* inside the covers a video is a plate on the page, with no toolbar under it */
+.book .gate__bar { display: none; }
+.book .gate__frame { border-width: 1px; }
+.book .gate__cap { margin-top: .5rem; }
