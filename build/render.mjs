@@ -262,6 +262,13 @@ function block(b, page) {
 
     /* Small interactive pieces that belong to one essay. Each is a plain
        HTML file in static/widgets/, framed so its CSS cannot leak. */
+    /* a recording to listen to, with its own line of text */
+    case 'audio':
+      return `<figure class="sound">
+  <audio controls preload="none" src="${u(b.src)}"></audio>
+  ${b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}
+</figure>`;
+
     case 'widget':
       return `<figure class="widget">
   <iframe src="${u('widgets/' + b.name + '.html')}" title="${esc(b.caption || b.name)}" loading="lazy"
@@ -369,6 +376,10 @@ export function parseText(md, lang) {
     if ((m = c.match(/^@aside\s+(left|right)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
       pendingAside = { side: m[1], src: m[2], width: m[3] ? parseInt(m[3], 10) : undefined,
         caption: m[4] || '', body: [], dir: lang === 'he' ? 'rtl' : 'ltr' };
+      continue;
+    }
+    if ((m = c.match(/^@audio\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
+      blocks.push({ type: 'audio', src: m[1], caption: m[2] });
       continue;
     }
     if ((m = c.match(/^@video\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {

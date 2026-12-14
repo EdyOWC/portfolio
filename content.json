@@ -1595,7 +1595,8 @@
       ],
       "cover": "assets/img/diary-memory-room.jpg",
       "rank": 2,
-      "hideDesc": true
+      "hideDesc": true,
+      "opener": false
     },
     {
       "slug": "multimedia-auschwitz-lfgiohio",

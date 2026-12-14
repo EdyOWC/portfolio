@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A virtual lighter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&display=swap">
+<style>
+  :root { --paper:#121318; --ink:#F3F1EC; --ink-2:#C9C6BF; --ink-3:#8C8982;
+          --rule:#2C2E36; --mark:#E2703A; --off:#1B1D24; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:1rem 1.1rem 1.2rem; background:var(--paper); color:var(--ink);
+         font:400 15px/1.55 "Spectral",Georgia,serif; }
+  canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0B0C10;
+           touch-action:none; cursor:grab; }
+  canvas.holding { cursor:grabbing; }
+  .rules { display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:.75rem 0 .2rem;
+           font-size:.84em; color:var(--ink-3); letter-spacing:.01em; }
+  .rules b { color:var(--ink-2); font-weight:600; }
+  .row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:.7rem; }
+  button { font:inherit; font-size:.88em; color:var(--ink); background:var(--off);
+           border:1px solid var(--rule); border-radius:999px; padding:.4rem 1rem; cursor:pointer; }
+  button:hover { border-color:var(--ink-3); }
+  button[disabled] { opacity:.45; cursor:default; }
+  .meter { width:92px; height:7px; border-radius:999px; background:var(--off); overflow:hidden; }
+  .meter i { display:block; height:100%; width:0; background:var(--mark); }
+  .say { font-size:.84em; color:var(--ink-3); min-height:1.3em; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1360" height="560" aria-label="A candle and a lighter you can hold"></canvas>
+
+<div class="rules">
+  <span><b>Hold</b> the lighter to press its trigger</span>
+  <span><b>Drag</b> the flame onto the wick</span>
+  <span><b>Blow</b> into the microphone to put it out</span>
+</div>
+<div class="row">
+  <button id="mic">Use the microphone</button>
+  <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+  <button id="puff" disabled>Blow it out</button>
+  <button id="reset">Reset</button>
+</div>
+<p class="say" id="say">The candle is unlit.</p>
+
+<script src="_autosize.js"></script>
+<script>
+(function () {
+  var c = document.getElementById('c'), x = c.getContext('2d');
+  var W = c.width, H = c.height, DPR = 2;          // drawn at 2x, shown at half
+  var say = document.getElementById('say');
+
+  /* --- his two recordings, doing exactly what they do in the room --- */
+  var ignite = new Audio('../assets/audio/lighter-ignite.mp3');
+  var burn   = new Audio('../assets/audio/lighter-burn.mp3');
+  burn.loop = true; ignite.preload = 'auto'; burn.preload = 'auto';
+
+  var candle = { x: W * 0.34, y: H * 0.82, w: 124, h: 300, lit: false, t: 0 };
+  var wick   = { x: candle.x, y: candle.y - candle.h - 12 };
+  var light  = { x: W * 0.70, y: H * 0.46, held: false, since: 0, lit: false, grab: null };
+  var puffT  = 0, sparkT = 0;
+
+  /* ---------- the fire ---------- */
+  function flame(cx, cy, s, t, strength) {
+    var w = (9 + Math.sin(t * 7.3) * 1.5 + Math.sin(t * 17.7) * 0.8) * s;
+    var h = (30 + Math.sin(t * 5.1) * 4 + Math.sin(t * 13.3) * 2) * s * strength;
+    var lean = Math.sin(t * 2.6) * 3 * s;
+    var g = x.createRadialGradient(cx, cy - h * 0.45, 1, cx, cy - h * 0.4, h * 2.4);
+    g.addColorStop(0, 'rgba(255,196,112,.55)');
+    g.addColorStop(0.45, 'rgba(226,112,58,.14)');
+    g.addColorStop(1, 'rgba(226,112,58,0)');
+    x.globalCompositeOperation = 'lighter';
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy - h * 0.4, h * 2.4, 0, 6.3); x.fill();
+    x.globalCompositeOperation = 'source-over';
+
+    function blob(ww, hh, col, dy) {
+      x.beginPath();
+      x.moveTo(cx, cy + dy);
+      x.bezierCurveTo(cx + ww, cy - hh * 0.35 + dy, cx + ww * 0.55 + lean, cy - hh * 0.72 + dy, cx + lean, cy - hh + dy);
+      x.bezierCurveTo(cx - ww * 0.55 + lean, cy - hh * 0.72 + dy, cx - ww, cy - hh * 0.35 + dy, cx, cy + dy);
+      x.fillStyle = col; x.fill();
+    }
+    blob(w, h, 'rgba(240,138,48,.92)', 0);
+    blob(w * 0.62, h * 0.66, 'rgba(255,206,92,.95)', 0);
+    blob(w * 0.34, h * 0.3, 'rgba(126,170,255,.75)', 2 * s);   /* the blue at its foot */
+  }
+
+  function pool(cx, cy, r, a) {                      /* "a little light at the base" */
+    var g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,186,104,' + (0.30 * a) + ')');
+    g.addColorStop(1, 'rgba(255,186,104,0)');
+    x.globalCompositeOperation = 'lighter';
+    x.fillStyle = g;
+    x.save(); x.translate(cx, cy); x.scale(1, 0.34); x.beginPath(); x.arc(0, 0, r, 0, 6.3); x.fill(); x.restore();
+    x.globalCompositeOperation = 'source-over';
+  }
+
+  function drawCandle(t) {
+    var a = candle.lit ? 1 : 0.12;
+    pool(candle.x, candle.y + 10, 230, a + 0.04);
+    var g = x.createLinearGradient(candle.x - candle.w / 2, 0, candle.x + candle.w / 2, 0);
+    g.addColorStop(0, '#9B9384'); g.addColorStop(0.35, '#F0E8D7');
+    g.addColorStop(0.7, '#E4DAC6'); g.addColorStop(1, '#9A9183');
+    x.fillStyle = g;
+    x.beginPath();
+    x.moveTo(candle.x - candle.w / 2, candle.y);
+    x.lineTo(candle.x - candle.w / 2, candle.y - candle.h);
+    x.quadraticCurveTo(candle.x, candle.y - candle.h - 16, candle.x + candle.w / 2, candle.y - candle.h);
+    x.lineTo(candle.x + candle.w / 2, candle.y);
+    x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(70,64,56,.5)'; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(wick.x, wick.y + 16); x.lineTo(wick.x + 2, wick.y); x.stroke();
+    if (candle.lit) flame(wick.x + 1, wick.y, 1.25, t, 1);
+  }
+
+  function drawLighter(t) {
+    var lx = light.x, ly = light.y;
+    x.save(); x.translate(lx, ly); x.rotate(light.held ? -0.2 : -0.12); x.scale(1.28, 1.28);
+    x.fillStyle = 'rgba(0,0,0,.35)';
+    x.beginPath(); x.ellipse(6, 96, 46, 10, 0, 0, 6.3); x.fill();
+    var g = x.createLinearGradient(-40, 0, 40, 0);
+    g.addColorStop(0, '#1C3F86'); g.addColorStop(0.4, '#3E7BD8'); g.addColorStop(1, '#17347A');
+    x.fillStyle = g;
+    x.beginPath();
+    if (x.roundRect) x.roundRect(-38, -26, 76, 120, 16); else x.rect(-38, -26, 76, 120);
+    x.fill();
+    x.fillStyle = '#B9BFC8';                                  /* the metal hood */
+    x.beginPath();
+    if (x.roundRect) x.roundRect(-30, -56, 60, 34, 7); else x.rect(-30, -56, 60, 34);
+    x.fill();
+    x.fillStyle = '#8A9099';
+    for (var sl = -26; sl < 26; sl += 9) x.fillRect(sl, -52, 4, 24);   /* the wind guard */
+    x.fillStyle = '#9AA1AB'; x.fillRect(-30, -56, 60, 6);
+    x.fillStyle = light.held ? '#D8452F' : '#C7CDD6';          /* the trigger */
+    x.beginPath();
+    if (x.roundRect) x.roundRect(-13, -24 + (light.held ? 4 : 0), 26, 16, 5); else x.rect(-13, -24, 26, 16);
+    x.fill();
+    x.restore();
+    if (sparkT > 0) {                                          /* the click, before it catches */
+      for (var i = 0; i < 7; i++) {
+        var a = Math.random() * 6.3, r = Math.random() * 26 * sparkT;
+        x.fillStyle = 'rgba(255,214,120,' + sparkT + ')';
+        x.fillRect(lx + Math.cos(a) * r, ly - 74 + Math.sin(a) * r * 0.6, 4, 4);
+      }
+    }
+    if (light.lit) flame(lx + 2, ly - 74, 0.95, t + 11, 1);
+  }
+
+  function tipOfFlame() { return { x: light.x + 2, y: light.y - 74 - 30 }; }
+
+  function draw(ts) {
+    var t = ts / 1000;
+    x.clearRect(0, 0, W, H);
+    var bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0B0C10'); bg.addColorStop(1, '#16171D');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#1D1F26'; x.fillRect(0, candle.y + 8, W, H);   /* the table */
+
+    drawCandle(t);
+    drawLighter(t);
+
+    if (puffT > 0) {                                              /* the smoke after it goes out */
+      x.globalAlpha = puffT * 0.55;
+      x.strokeStyle = '#B9B6AE'; x.lineWidth = 3;
+      x.beginPath();
+      for (var i = 0; i < 26; i++) {
+        var yy = wick.y - i * 5 - (1 - puffT) * 60;
+        x.lineTo(wick.x + Math.sin(i * 0.5 + t * 2) * (4 + i * 0.5), yy);
+      }
+      x.stroke(); x.globalAlpha = 1;
+      puffT -= 0.012;
+    }
+    if (sparkT > 0) sparkT -= 0.06;
+
+    /* the collider: flame on wick lights the candle */
+    if (light.lit && !candle.lit) {
+      var tip = tipOfFlame();
+      if (Math.hypot(tip.x - wick.x, tip.y - wick.y) < 46) {
+        candle.lit = true;
+        tell('Lit. Now blow into the microphone, or press "Blow it out".');
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  function tell(m) { say.textContent = m; }
+
+  /* ---------- holding the trigger ---------- */
+  function at(e) {
+    var r = c.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+  }
+  function onLighter(p) { return Math.abs(p.x - light.x) < 110 && p.y > light.y - 130 && p.y < light.y + 150; }
+
+  var burnTimer = null;
+  function press() {
+    if (light.held) return;
+    light.held = true; sparkT = 1;
+    c.classList.add('holding');
+    try { ignite.currentTime = 0; ignite.play(); } catch (err) {}
+    setTimeout(function () { if (light.held) light.lit = true; }, 110);
+    /* the click first, the woosh for as long as the trigger is down */
+    burnTimer = setTimeout(function () {
+      if (light.held) { try { burn.currentTime = 0; burn.play(); } catch (err) {} }
+    }, 1500);
+    tell('Holding the trigger. Bring the flame to the wick.');
+  }
+  function release() {
+    if (!light.held) return;
+    light.held = false; light.lit = false;
+    c.classList.remove('holding');
+    clearTimeout(burnTimer); burn.pause();
+    tell(candle.lit ? 'The candle is lit.' : 'The candle is unlit.');
+  }
+
+  c.addEventListener('pointerdown', function (e) {
+    var p = at(e);
+    c.setPointerCapture(e.pointerId);
+    if (onLighter(p)) { light.grab = { dx: light.x - p.x, dy: light.y - p.y }; press(); }
+    else { light.grab = { dx: 0, dy: 0 }; light.x = p.x; light.y = p.y; press(); }
+  });
+  c.addEventListener('pointermove', function (e) {
+    var p = at(e);
+    near = Math.hypot(p.x - candle.x, p.y - candle.y) < 460;     /* close enough to blow it out */
+    if (!light.grab) return;
+    light.x = Math.max(60, Math.min(W - 60, p.x + light.grab.dx));
+    light.y = Math.max(120, Math.min(H - 40, p.y + light.grab.dy));
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) {
+    c.addEventListener(k, function () { light.grab = null; release(); });
+  });
+
+  /* ---------- the microphone, as the headset does it ---------- */
+  var near = true, listening = false;
+  var micBtn = document.getElementById('mic'), lvl = document.getElementById('lvl');
+  micBtn.addEventListener('click', function () {
+    if (listening) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      tell('This browser will not share a microphone. Use "Blow it out" instead.'); return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      listening = true; micBtn.textContent = 'Microphone on'; micBtn.disabled = true;
+      tell('Listening. A blow of air will do it, talking should not.');
+      var ac = new (window.AudioContext || window.webkitAudioContext)();
+      var an = ac.createAnalyser(); an.fftSize = 1024;
+      ac.createMediaStreamSource(stream).connect(an);
+      var buf = new Uint8Array(an.fftSize), quiet = 0;
+      (function listen() {
+        an.getByteTimeDomainData(buf);
+        var sum = 0;
+        for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
+        var rms = Math.sqrt(sum / buf.length);
+        lvl.style.width = Math.min(100, rms * 420) + '%';
+        if (rms > 0.17 && candle.lit && near) { blowOut('Blown out.'); quiet = 0; }
+        requestAnimationFrame(listen);
+      })();
+    }).catch(function () { tell('No microphone. Use "Blow it out" instead.'); });
+  });
+
+  function blowOut(msg) {
+    if (!candle.lit) return;
+    candle.lit = false; puffT = 1; tell(msg);
+  }
+  document.getElementById('puff').addEventListener('click', function () { blowOut('Out. Light it again?'); });
+  document.getElementById('reset').addEventListener('click', function () {
+    candle.lit = false; release(); light.x = W * 0.70; light.y = H * 0.46; puffT = 0;
+    tell('The candle is unlit.');
+  });
+  var puffBtn = document.getElementById('puff');
+  setInterval(function () { puffBtn.disabled = !candle.lit; }, 250);
+})();
+</script>
+</body>
+</html>
