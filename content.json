@@ -1467,7 +1467,8 @@
       "hideDesc": true,
       "text": "film-funds",
       "bg": "assets/img/diary-16a4650c788ab5.jpg",
-      "veil": "rgba(13,14,18,.91)"
+      "veil": "rgba(250,247,241,.80)",
+      "theme": "cream"
     },
     {
       "slug": "art-basterds",

@@ -389,8 +389,8 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
 <body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${
-  [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : ''].filter(Boolean).length
-    ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : ''].filter(Boolean).join(' ')}"` : ''
+  [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).length
+    ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).join(' ')}"` : ''
 }${bg ? ` style="--bg:url('${esc(u(bg))}')${veil ? `;--veil:${esc(veil)}` : ''}${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>`;
 }

@@ -1659,6 +1659,18 @@ body.has-frame main {
 }
 
 /* Room left on purpose, so a spoiler is met only once it is scrolled to. */
+/* A page written in Hebrew starts at the right, so the column of words sits
+   against the right edge of the page rather than the left. */
+/* Physical sides on purpose: these boxes sit in mixed directions, and in an
+   RTL box "inline-start" is the right, which would push them the wrong way. */
+body.rtl-page .phead,
+body.rtl-page .phead h1,
+body.rtl-page .phead p,
+body.rtl-page .article,
+body.rtl-page .article > *,
+body.rtl-page .crumb { margin-left: auto; margin-right: 0; }
+body.rtl-page .crumb { display: block; width: fit-content; }
+
 /* Not ".spacer": that name already belongs to the strut inside a gate's
    toolbar, and giving it a height stretched every embed on the site. */
 .standoff { height: var(--h, 70vh); }
