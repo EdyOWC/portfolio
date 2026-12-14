@@ -509,7 +509,7 @@ body[data-theme="teal"] ::selection { background: var(--mark); color: #06202C; }
 .pair figure { margin: 0; }
 /* A tall picture beside a wide one should not run away with the row, so
    both are held to one height and sit centred in their half. */
-.pair img {
+.pair img, .pair video {
   width: auto; max-width: 100%; max-height: 320px;
   display: block; margin-inline: auto;
 }

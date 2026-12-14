@@ -2,7 +2,7 @@ The UX thinking behind the experience. For the project itself, see [Roko's Basil
 
 There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone. "At gag, act," wrote my teacher Eran Hadas.
 
-@image assets/img/roko-killbill.mp4 =560 | On your back, with only your head to answer with. Kill Bill Vol. 2 (Tarantino, 2004).
+@pair assets/img/roko-killbill.mp4|On your back, with only the head left to answer with. Kill Bill Vol. 2 (Tarantino, 2004) || assets/img/roko-seale.jpg|Bobby Seale, bound and gagged in the courtroom at the trial of the Chicago Seven, 1969
 
 In Roko's Basilisk I wanted to demonstrate what it is to be unable to react in any way except by looking. First, that means there has to be an eye-tracking camera watching the user. Second, the presence of that camera means there are more vision-related options worth exploring. I had tried a branching story before, beautiful and complex, but its frame was fixed, like a cinema screen. What I had in mind was embodiment: each viewer feeling they are inside the film and wanting to explore the place they are in.
 

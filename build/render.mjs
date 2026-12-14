@@ -182,9 +182,14 @@ function block(b, page) {
     }
 
     case 'pair':
-      return `<div class="pair">${b.images.map(im =>
-        `<figure><img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
-          im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+      return `<div class="pair">${b.images.map(im => {
+        const loop = /\.(mp4|webm)$/i.test(im.src || '');
+        const media = loop
+          ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
+          : `<img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
+        return `<figure>${media}${
+          im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
+      }).join('')}</div>`;
 
     /* A carousel invites the hand: the next frame is always half in view,
        so the row reads as something to push rather than a block of images. */
