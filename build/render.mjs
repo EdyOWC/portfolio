@@ -175,7 +175,9 @@ function block(b, page) {
       const fig = `<figure class="beside__fig">${media}${
         im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
       const words = `<div class="beside__txt prose"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${
-        b.body.split(/\n{2,}/).map(par => `<p>${inline(par)}</p>`).join('')}</div>`;
+        b.body.split(/\n{2,}/).map(par =>
+          `<p${isHe(par) !== (b.dir === 'rtl') ? ` dir="${isHe(par) ? 'rtl' : 'ltr'}"` : ''}>${inline(par)}</p>`
+        ).join('')}</div>`;
       return `<div class="beside${b.side === 'left' ? ' beside--left' : ''}"${
         im.width ? ` style="--fig:${parseInt(im.width, 10)}px"` : ''}>${
         b.side === 'left' ? fig + words : words + fig}</div>`;
@@ -230,7 +232,7 @@ function block(b, page) {
         `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
 
     case 'video':
-      return `<div class="gate"><div class="gate__frame">
+      return `<div class="gate"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px"` : ''}><div class="gate__frame">
         <div class="gate__stage"><video controls preload="metadata"${b.poster ? ` poster="${u(b.poster)}"` : ''}>
           <source src="${u(b.src)}" type="video/mp4"></video></div></div>${
         b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}</div>`;
@@ -317,11 +319,24 @@ function block(b, page) {
 export function parseText(md, lang) {
   const blocks = [];
   let pendingAside = null;
+  const flushAside = () => {
+    const p = pendingAside; pendingAside = null;
+    blocks.push({ type: 'aside', side: p.side, dir: p.dir,
+      image: { src: p.src, alt: p.caption, caption: p.caption, width: p.width }, body: p.body.join('\n\n') });
+  };
   const chunks = md.replace(/\r/g, '').split(/\n{2,}/).map(c => c.trim()).filter(Boolean);
   let first = true;
   for (const c of chunks) {
     const rtl = lang === 'he' || /[\u0590-\u05FF]/.test(c);
     const dir = rtl ? 'rtl' : undefined;
+
+    const marker = /^(@|##\s|>\s|\d+\.\s|[-*]\s)/.test(c);
+    /* A picture set beside the words keeps taking paragraphs until the article
+       turns to something else, so the column of text runs the figure's height
+       instead of stopping short of it. */
+    if (pendingAside && !marker) { pendingAside.body.push(c); first = false; continue; }
+    if (pendingAside) flushAside();
+    if (c === '@/aside') continue;
 
     let m;
     if (c.startsWith('@pair ')) {
@@ -347,11 +362,12 @@ export function parseText(md, lang) {
     /* "@aside right path =420 | caption" sets a picture beside the paragraph
        that follows it, instead of pushing the text down the page */
     if ((m = c.match(/^@aside\s+(left|right)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
-      pendingAside = { side: m[1], src: m[2], width: m[3] ? parseInt(m[3], 10) : undefined, caption: m[4] || '' };
+      pendingAside = { side: m[1], src: m[2], width: m[3] ? parseInt(m[3], 10) : undefined,
+        caption: m[4] || '', body: [], dir: lang === 'he' ? 'rtl' : 'ltr' };
       continue;
     }
-    if ((m = c.match(/^@video\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
-      blocks.push({ type: 'video', src: m[1], caption: m[2] });
+    if ((m = c.match(/^@video\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
+      blocks.push({ type: 'video', src: m[1], width: m[2] ? parseInt(m[2], 10) : undefined, caption: m[3] });
       continue;
     }
     if (c.startsWith('## ')) { blocks.push({ type: 'heading', body: c.slice(3), dir }); continue; }
@@ -369,14 +385,9 @@ export function parseText(md, lang) {
     }
     if (first && c.length < 220) { blocks.push({ type: 'lede', body: c, dir }); first = false; continue; }
     first = false;
-    if (pendingAside) {
-      const p = pendingAside; pendingAside = null;
-      blocks.push({ type: 'aside', side: p.side, dir: dir || 'ltr',
-        image: { src: p.src, alt: p.caption, caption: p.caption, width: p.width }, body: c });
-      continue;
-    }
     blocks.push({ type: 'text', body: c, dir });
   }
+  if (pendingAside) flushAside();
   return blocks;
 }
 

@@ -4,9 +4,7 @@ The UX thinking behind the experience. For the project itself, see [Roko's Basil
 
 ## UX vision of the experience
 
-There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone.
-
-[**"At gag, act," wrote my teacher Eran Hadas.**](https://eranhadas.com/cells/tagacat.html)
+There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone. [**"At gag, act," wrote my teacher Eran Hadas.**](https://eranhadas.com/cells/tagacat.html)
 
 @image assets/img/roko-killbill.mp4 =560 | On your back, with only the head left to answer with. Kill Bill Vol. 2 (Tarantino, 2004)
 
@@ -28,12 +26,18 @@ Then the narrative. Is any narrative required for torture, or is it freestyle? C
 
 From my limited knowledge of the subject, one side is usually trying to force the other to say or do something, and until they do, the whole interrogation can loop over and over. A second option is that the demanded act is committed and the interrogation ends. A third, far more tragic, is that the interrogator kills the person being interrogated. So: a narrative with two endings, and a half-ending that returns us to the start for another session.
 
-@image assets/img/roko-segments.jpg =520 | The segments, worked out on paper
+@aside left assets/img/roko-segments.jpg =400 | The segments, worked out on paper
+
+קרדיטים, חדר 1, ואז בחירה בין הכבלים לאולר. חדר 2, הכסא, ואחריהם ההוראות, התמונה והמפה. בסוף שתי דרכים החוצה, כישלון או הצלחה, והחיצים עם המספרים מחזירים את הסצנה אל השנייה שבה הכל מתחיל שוב. ✻ שינוי ויזואלי מיוחד, ● בחירה על ידי הצפה, # בחירת עיכוב.
+
+Credits, room 1, and then a choice between the shackles and the knife. Room 2, the chair, and after them the instructions, the photograph and the map. At the end two ways out, failure or success, and the numbered arrows throw the scene back to the second where it all begins again. ✻ is a special visual change, ● a choice made by a bar filling up, # a choice made by holding the gaze.
+
+@/aside
 
 The loop opened another door, [**the use of music to torture people**](https://en.wikipedia.org/wiki/Music_torture_in_the_war_on_terror), which happens almost everywhere in the world. For copyright reasons I swapped "We Are the Champions" for Grieg's "In the Hall of the Mountain King". The music repeats every nine seconds.
 
 Imagine hearing that for hours.
 
-@video assets/img/roko-grieg.mp4 | Nine seconds, and then again. Grieg, "In the Hall of the Mountain King", the loop used in the piece.
+@video assets/img/roko-grieg.mp4 =330 | Nine seconds, and then again. Grieg, "In the Hall of the Mountain King", the loop used in the piece.
 
 In these days of war I want to underline that many of the techniques used in this experience are used right now, all over the world, to interrogate people, and I think it is wrong. Above all, music should not be used to hurt people. This work was made to demonstrate that everything we do is absorbed and learned by AI. If we want better relations between machines and humans, we have to start with how we treat each other.

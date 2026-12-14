@@ -586,4 +586,49 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- chains ----------
+     Hanging iron answers what the reader does: scrolling drags on it, a
+     click knocks it, and otherwise it keeps a slow breath of its own. */
+  if (document.body.dataset.fx === 'chains'
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var chains = [].slice.call(document.querySelectorAll('.chain'));
+    if (chains.length && matchMedia('(min-width: 1151px)').matches) {
+      document.body.classList.add('chains-live');
+      var links = chains.map(function (el, i) {
+        return { el: el, a: 0, v: 0, ph: i * 2.1, sp: 0.00052 + i * 0.00011, pull: i ? -1 : 1 };
+      });
+      var lastY = scrollY, t0 = performance.now();
+
+      addEventListener('scroll', function () {
+        var d = scrollY - lastY; lastY = scrollY;
+        d = Math.max(-90, Math.min(90, d));
+        links.forEach(function (c) { c.v += d * 0.0065 * c.pull; });
+      }, { passive: true });
+
+      addEventListener('pointerdown', function (e) {
+        var w = innerWidth || 1;
+        links.forEach(function (c, i) {
+          /* a knock nearer a chain shakes that one harder */
+          var near = i ? e.clientX / w : 1 - e.clientX / w;
+          c.v += (0.5 + 1.5 * near) * (0.55 + Math.random() * 0.5) * (i ? -1 : 1);
+        });
+      }, { passive: true });
+
+      (function frame(t) {
+        var dt = Math.min(34, t - t0); t0 = t;
+        var k = dt / 16.7;
+        links.forEach(function (c) {
+          c.v += Math.sin(t * c.sp + c.ph) * 0.0042 * k;   /* its own slow breath */
+          c.v -= c.a * 0.0085 * k;                          /* the weight pulling back */
+          c.v *= Math.pow(0.978, k);                        /* iron does not ring */
+          c.a += c.v * k;
+          if (c.a > 7.5) { c.a = 7.5; c.v *= -0.3; }
+          if (c.a < -7.5) { c.a = -7.5; c.v *= -0.3; }
+          c.el.style.setProperty('--sw', c.a.toFixed(3) + 'deg');
+        });
+        requestAnimationFrame(frame);
+      })(t0);
+    }
+  }
+
 })();

@@ -1733,7 +1733,7 @@ body.rtl-page .crumb { display: block; width: fit-content; }
 
 body[data-fx="chains"] .chain {
   position: fixed; top: -60px; bottom: -90px; width: 64px;
-  background: url('../assets/img/chain.svg') repeat-y top center;
+  background: url('../assets/img/chain.png') repeat-y top center;
   background-size: 64px 120px;
   opacity: .62; z-index: 0; pointer-events: none;
   transform-origin: 50% 0;
@@ -1741,6 +1741,8 @@ body[data-fx="chains"] .chain {
 }
 body[data-fx="chains"] .chain--l { left: 0;  animation: swing-l 9s ease-in-out infinite alternate; }
 body[data-fx="chains"] .chain--r { right: 0; animation: swing-r 11s ease-in-out infinite alternate; }
+/* once the script takes over, the swing answers scrolling and clicks */
+body[data-fx="chains"].chains-live .chain { animation: none; transform: rotate(var(--sw, 0deg)); }
 @keyframes swing-l { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
 @keyframes swing-r { from { transform: rotate(1.8deg); }  to { transform: rotate(-1.5deg); } }
 
