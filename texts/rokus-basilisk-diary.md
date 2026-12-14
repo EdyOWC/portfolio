@@ -1,4 +1,4 @@
-The UX thinking behind the eye-tracked interrogation chair, and why the music loops every nine seconds. For the project itself, see [Roko's Basilisk](/rokus-basilisk).
+The UX thinking behind the eye-tracked chair, and the nine-second loop. For the project itself, see [Roko's Basilisk](/rokus-basilisk).
 
 @image assets/img/roko-seale.jpg =420 | Bobby Seale, bound and gagged in the courtroom at the trial of the Chicago Seven, 1969
 
@@ -26,9 +26,7 @@ Then the narrative. Is any narrative required for torture, or is it freestyle? C
 
 From my limited knowledge of the subject, one side is usually trying to force the other to say or do something, and until they do, the whole interrogation can loop over and over. A second option is that the demanded act is committed and the interrogation ends. A third, far more tragic, is that the interrogator kills the person being interrogated. So: a narrative with two endings, and a half-ending that returns us to the start for another session.
 
-@image assets/img/roko-segments.jpg =360 | The segments, worked out on paper
-
-@image assets/img/roko-segments-en.svg =620 | The same chart, in English
+@pair fill assets/img/roko-segments.jpg|The segments, worked out on paper || assets/img/roko-segments-en.svg|The same chart, in English
 
 The loop opened another door, [**the use of music to torture people**](https://en.wikipedia.org/wiki/Music_torture_in_the_war_on_terror), which happens almost everywhere in the world. For copyright reasons I swapped "We Are the Champions" for Grieg's "In the Hall of the Mountain King". The music repeats every nine seconds.
 

@@ -618,13 +618,13 @@
       };
       addEventListener('scroll', function () {
         var d = scrollY - lastY; lastY = scrollY;
-        knock(Math.max(-90, Math.min(90, d)) * 0.026);
+        knock(Math.max(-90, Math.min(90, d)) * 0.030);
       }, { passive: true });
       addEventListener('pointerdown', function (e) {
         var w = innerWidth || 1;
         ropes.forEach(function (r, i) {
           var near = i ? e.clientX / w : 1 - e.clientX / w;   /* nearer, harder */
-          var f = (0.25 + 0.95 * near) * (1.15 + Math.random() * 0.9) * r.pull;
+          var f = (0.25 + 0.95 * near) * (1.0 + Math.random() * 0.8) * r.pull;
           r.segs[0].v += f;
           r.segs[1 + Math.floor(Math.random() * (r.segs.length - 1))].v += f * 0.5;
         });
@@ -634,30 +634,30 @@
         var dt = Math.min(34, t - t0); t0 = t;
         var k = dt / 16.7;
         ropes.forEach(function (r) {
-          r.segs[0].v += Math.sin(t * r.sp + r.ph) * 0.0052 * k;   /* its own breath */
+          r.segs[0].v += Math.sin(t * r.sp + r.ph) * 0.0026 * k;   /* its own breath */
           var segs = r.segs, prev = 0;
           for (var n = 0; n < segs.length; n++) {
             var c = segs[n];
             var up = n ? segs[n - 1].a : 0;                /* the link it hangs from */
             var dn = n + 1 < segs.length ? segs[n + 1].a : c.a;
-            c.v += (up - c.a) * 0.019 * k;                 /* pulled into line above */
-            c.v += (dn - c.a) * 0.0062 * k;                 /* and dragged by the one below */
-            c.v -= c.a * (0.0021 + n * 0.0006) * k;         /* the weight hanging true */
-            c.v *= Math.pow(0.9885 - n * 0.0016, k);        /* the tail tires first */
+            c.v += (up - c.a) * 0.0135 * k;                 /* pulled into line above */
+            c.v += (dn - c.a) * 0.0042 * k;                 /* and dragged by the one below */
+            c.v -= c.a * (0.0013 + n * 0.00035) * k;         /* the weight hanging true */
+            c.v *= Math.pow(0.9930 - n * 0.0009, k);        /* the tail tires first */
           }
           /* smooth along the line, so neighbours cannot saw against each other */
           var vs = segs.map(function (c) { return c.v; });
           for (var m = 0; m < segs.length; m++) {
             var a0 = vs[m - 1] === undefined ? vs[m] : vs[m - 1];
             var b0 = vs[m + 1] === undefined ? vs[m] : vs[m + 1];
-            segs[m].v = a0 * 0.26 + vs[m] * 0.48 + b0 * 0.26;
+            segs[m].v = a0 * 0.15 + vs[m] * 0.70 + b0 * 0.15;
           }
           for (var n2 = 0; n2 < segs.length; n2++) {
             var g = segs[n2];
             g.a += g.v * k;
             if (g.a > 9) { g.a = 9; g.v *= -0.25; }
             if (g.a < -9) { g.a = -9; g.v *= -0.25; }
-            var rel = Math.max(-2.6, Math.min(2.6, g.a - prev)); prev = g.a;
+            var rel = Math.max(-2.2, Math.min(2.2, g.a - prev)); prev = g.a;
             g.el.style.setProperty('--sw', rel.toFixed(3) + 'deg');
           }
         });

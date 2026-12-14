@@ -184,7 +184,7 @@ function block(b, page) {
     }
 
     case 'pair':
-      return `<div class="pair">${b.images.map(im => {
+      return `<div class="pair${b.fill ? ' pair--fill wide' : ''}">${b.images.map(im => {
         const loop = /\.(mp4|webm)$/i.test(im.src || '');
         const media = loop
           ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
@@ -340,8 +340,13 @@ export function parseText(md, lang) {
 
     let m;
     if (c.startsWith('@pair ')) {
-      const parts = c.slice(6).split('||').map(x => x.trim()).filter(Boolean);
-      blocks.push({ type: 'pair', images: parts.map(x => {
+      let body = c.slice(6).trim();
+      /* "@pair fill a|cap || b|cap" lets the two fill the wider column, for
+         things that have to be read rather than glanced at */
+      const fill = /^fill\s/.test(body);
+      if (fill) body = body.replace(/^fill\s+/, '');
+      const parts = body.split('||').map(x => x.trim()).filter(Boolean);
+      blocks.push({ type: 'pair', fill, images: parts.map(x => {
         const [src, cap] = x.split('|').map(y => y.trim());
         return { src, caption: cap || '' };
       }) });
