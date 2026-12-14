@@ -1716,3 +1716,32 @@ body.rtl-page .crumb { display: block; width: fit-content; }
 }
 .article h2.shout::before { margin-bottom: .5rem; }
 .article h2.shout::after  { margin-top: .5rem; }
+
+/* =========================================================
+   Chains. They hang at the edges of the window and swing, slowly and
+   out of step with each other, the way a weight on a chain does. Behind
+   everything, untouchable, and absent for anyone who asks for less motion.
+   ========================================================= */
+
+body[data-fx="chains"] .chain {
+  position: fixed; top: -40px; bottom: -80px; width: 48px;
+  background: url('../assets/img/chain.svg') repeat-y top center;
+  background-size: 48px 104px;
+  opacity: .42; z-index: 0; pointer-events: none;
+  transform-origin: 50% 0;
+  filter: drop-shadow(2px 0 6px rgba(0,0,0,.55));
+}
+body[data-fx="chains"] .chain--l { left: 0;  animation: swing-l 9s ease-in-out infinite alternate; }
+body[data-fx="chains"] .chain--r { right: 0; animation: swing-r 11s ease-in-out infinite alternate; }
+@keyframes swing-l { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
+@keyframes swing-r { from { transform: rotate(1.8deg); }  to { transform: rotate(-1.5deg); } }
+
+/* the words sit in front of the ironwork */
+body[data-fx="chains"] .mast,
+body[data-fx="chains"] main,
+body[data-fx="chains"] .foot { position: relative; z-index: 1; }
+
+@media (max-width: 1150px) { body[data-fx="chains"] .chain { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-fx="chains"] .chain { animation: none; }
+}

@@ -316,6 +316,7 @@ function block(b, page) {
    [link](url). A blank line separates paragraphs. */
 export function parseText(md, lang) {
   const blocks = [];
+  let pendingAside = null;
   const chunks = md.replace(/\r/g, '').split(/\n{2,}/).map(c => c.trim()).filter(Boolean);
   let first = true;
   for (const c of chunks) {
@@ -343,6 +344,16 @@ export function parseText(md, lang) {
       else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
       continue;
     }
+    /* "@aside right path =420 | caption" sets a picture beside the paragraph
+       that follows it, instead of pushing the text down the page */
+    if ((m = c.match(/^@aside\s+(left|right)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
+      pendingAside = { side: m[1], src: m[2], width: m[3] ? parseInt(m[3], 10) : undefined, caption: m[4] || '' };
+      continue;
+    }
+    if ((m = c.match(/^@video\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
+      blocks.push({ type: 'video', src: m[1], caption: m[2] });
+      continue;
+    }
     if (c.startsWith('## ')) { blocks.push({ type: 'heading', body: c.slice(3), dir }); continue; }
     if (c.startsWith('> ')) {
       const lines = c.split('\n');
@@ -358,6 +369,12 @@ export function parseText(md, lang) {
     }
     if (first && c.length < 220) { blocks.push({ type: 'lede', body: c, dir }); first = false; continue; }
     first = false;
+    if (pendingAside) {
+      const p = pendingAside; pendingAside = null;
+      blocks.push({ type: 'aside', side: p.side, dir: dir || 'ltr',
+        image: { src: p.src, alt: p.caption, caption: p.caption, width: p.width }, body: c });
+      continue;
+    }
     blocks.push({ type: 'text', body: c, dir });
   }
   return blocks;
@@ -407,7 +424,8 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
   [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).length
     ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).join(' ')}"` : ''
 }${bg ? ` style="--bg:url('${esc(u(bg))}')${veil ? `;--veil:${esc(veil)}` : ''}${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
-<a class="skip" href="#main">Skip to content</a>`;
+<a class="skip" href="#main">Skip to content</a>${
+  fx === 'chains' ? '\n<div class="chain chain--l" aria-hidden="true"></div><div class="chain chain--r" aria-hidden="true"></div>' : ''}`;
 }
 
 function mast(data, current) {

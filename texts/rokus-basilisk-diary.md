@@ -1,6 +1,6 @@
 The UX thinking behind the experience. For the project itself, see [Roko's Basilisk](/rokus-basilisk).
 
-There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone. "At gag, act," wrote my teacher Eran Hadas.
+There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone. "At gag, act," wrote my teacher [Eran Hadas](https://eranhadas.com/cells/tagacat.html).
 
 @pair assets/img/roko-killbill.mp4|On your back, with only the head left to answer with. Kill Bill Vol. 2 (Tarantino, 2004) || assets/img/roko-seale.jpg|Bobby Seale, bound and gagged in the courtroom at the trial of the Chicago Seven, 1969
 
@@ -16,9 +16,9 @@ To push the viewer to look around the space, I directed Roy, the actor, to walk 
 
 @pair assets/img/roko-segments.jpg|The segments, worked out on paper || assets/img/roko-fixation.jpg|Eye movement against fixation time
 
-To increase the embodiment, the viewer could chain himself to a designated chair. The chair was used in the filming and was later dressed to look as though it had come out of a harsh interrogation: nails hammered in, candle wax over everything, scratches carved into the armrests. While watching and making decisions, the viewer can see both his own armrests and the ones in the film. The other reason for the shackling is practical, it keeps the viewer in one place so the eye-tracking camera does not lose him.
+@aside right assets/img/roko-chair.jpg =380 | The chair after the filming: nails hammered in, wax over everything, scratches carved into the armrests
 
-@image assets/img/roko-chair.jpg =520 | The chair, after the filming: nails hammered in, wax over everything, scratches carved into the armrests.
+To increase the embodiment, the viewer could chain himself to a designated chair. The chair was used in the filming and was later dressed to look as though it had come out of a harsh interrogation: nails hammered in, candle wax over everything, scratches carved into the armrests. While watching and making decisions, the viewer can see both his own armrests and the ones in the film. The other reason for the shackling is practical, it keeps the viewer in one place so the eye-tracking camera does not lose him.
 
 ## Does torture have a narrative?
 
@@ -26,8 +26,10 @@ Then the narrative. Is any narrative required for torture, or is it freestyle? C
 
 From my limited knowledge of the subject, one side is usually trying to force the other to say or do something, and until they do, the whole interrogation can loop over and over. A second option is that the demanded act is committed and the interrogation ends. A third, far more tragic, is that the interrogator kills the person being interrogated. So: a narrative with two endings, and a half-ending that returns us to the start for another session.
 
-The loop opened another door, the use of music to torture people, which happens almost everywhere in the world. For copyright reasons I swapped "We Are the Champions" for Grieg's "In the Hall of the Mountain King". The music repeats every nine seconds.
+The loop opened another door, [the use of music to torture people](https://en.wikipedia.org/wiki/Music_torture_in_the_war_on_terror), which happens almost everywhere in the world. For copyright reasons I swapped "We Are the Champions" for Grieg's "In the Hall of the Mountain King". The music repeats every nine seconds.
 
 Imagine hearing that for hours.
+
+@video assets/img/roko-grieg.mp4 | Nine seconds, and then again. Grieg, "In the Hall of the Mountain King", the loop used in the piece.
 
 In these days of war I want to underline that many of the techniques used in this experience are used right now, all over the world, to interrogate people, and I think it is wrong. Above all, music should not be used to hurt people. This work was made to demonstrate that everything we do is absorbed and learned by AI. If we want better relations between machines and humans, we have to start with how we treat each other.
