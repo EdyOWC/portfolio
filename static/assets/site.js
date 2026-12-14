@@ -675,102 +675,139 @@
 
   /* ---------- popcorn ----------
      Every so often one kernel flies in from the right along an arc and comes
-     to rest on the top edge of a picture, where it stays. Over the Scorsese
-     headline it lands above the word "it". A pointer passing close enough
-     sweeps it off and it falls. One at a time, never a shower. */
+     to rest on the top edge of a picture. Over the Scorsese headline it lands
+     above the word "it". Every frame on the page is a ledge: the pointer
+     shoves a kernel along it, and because the kernel has weight, a slow nudge
+     moves it an inch and a fast swipe sends it off the end, where it falls.
+     One at a time, never a shower. */
   if (document.body.dataset.fx === 'popcorn'
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var figs = [].slice.call(document.querySelectorAll('.article figure'))
       .filter(function (f) {
         var m = f.querySelector('img, video');
-        /* a cut-out has no flat top to sit on */
         return m && !/htw-popcorn\.png$/.test(m.getAttribute('src') || '');
       });
 
     if (figs.length) {
-      var SHAPE = '<svg viewBox="0 0 20 20" aria-hidden="true">'
-        + '<g fill="#F7F0DC" stroke="#B9A071" stroke-width=".8" stroke-linejoin="round">'
-        + '<circle cx="6.6" cy="8.2" r="4.3"/><circle cx="13.2" cy="7.4" r="3.9"/>'
-        + '<circle cx="9.9" cy="12.6" r="4.7"/><circle cx="14.6" cy="12.2" r="3.3"/>'
-        + '<circle cx="5.7" cy="13" r="3.1"/></g></svg>';
-      var resting = [], flying = 0;
+      var SIZE = function () { return innerWidth < 760 ? 20 : 26; };
+      var live = [], flying = 0, ticking = false;
 
-      var seen = function (f) {
+      /* the page may be served under a base path, so take it from the stylesheet */
+      var css = document.querySelector('link[rel="stylesheet"][href*="site.css"]');
+      var BASE = css ? css.getAttribute('href').replace(/assets\/site\.css.*$/, '') : '';
+      function make() {
+        var el = document.createElement('img');
+        el.className = 'kernel'; el.alt = '';
+        el.src = BASE + 'assets/img/kernel-' + (1 + Math.floor(Math.random() * 3)) + '.png';
+        return el;
+      }
+
+      function inView(f) {
         var r = f.getBoundingClientRect();
         return r.top > 70 && r.bottom < innerHeight - 40 && r.width > 90;
-      };
+      }
 
       function land(fig) {
         var m = fig.querySelector('img, video');
         var src = m.getAttribute('src') || '';
-        var w = fig.clientWidth, size = innerWidth < 760 ? 18 : 23;
-        /* the headline has a word worth sitting over */
+        var w = fig.clientWidth, size = SIZE();
         var frac = /scorsese-irishman-headline/.test(src) ? 0.80
                  : 0.18 + Math.random() * 0.64;
-        var lx = w * frac - size / 2, ly = -size + 3;
+        var lx = w * frac - size / 2, ly = -size + 4;
         var sx = w + 90 + Math.random() * 70, sy = ly - 150 - Math.random() * 70;
         var cxp = (sx + lx) / 2, cyp = Math.min(sy, ly) - 70;
 
-        var el = document.createElement('span');
-        el.className = 'kernel'; el.innerHTML = SHAPE;
-        el.style.left = '0px'; el.style.top = '0px';
-        fig.appendChild(el); flying++;
-
+        var el = make(); fig.appendChild(el); flying++;
         var t0 = performance.now(), dur = 1150 + Math.random() * 450;
         var spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 300);
-        var rest = (Math.random() * 24 - 12);
+        var rest = Math.random() * 24 - 12;
         (function fly(t) {
           var k = Math.min(1, (t - t0) / dur);
-          var e = 1 - Math.pow(1 - k, 1.7);          /* fast out, settling in */
-          var u = 1 - e;
+          var e = 1 - Math.pow(1 - k, 1.7), u = 1 - e;
           var x = u * u * sx + 2 * u * e * cxp + e * e * lx;
           var y = u * u * sy + 2 * u * e * cyp + e * e * ly;
           el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate('
             + (spin * u + rest * e).toFixed(1) + 'deg)';
           if (k < 1) requestAnimationFrame(fly);
-          else { flying--; resting.push({ el: el, fig: fig, x: lx, y: ly, r: rest }); }
+          else {
+            flying--;
+            live.push({ el: el, fig: fig, x: lx, y: ly, vx: 0, rot: rest,
+                        size: size, mass: 0.85 + Math.random() * 0.3, fell: false });
+          }
         })(t0);
       }
 
-      /* a pointer passing close knocks one off its ledge */
-      var px = 0, py = 0;
+      function step(k, s) {
+        if (k.fell) {                                   /* off the ledge, in the air */
+          k.vy += 0.52 * s; k.x += k.vx * s; k.y += k.vy * s; k.rot += k.spin * s;
+          k.el.style.transform = 'translate(' + k.x.toFixed(1) + 'px,' + k.y.toFixed(1) + 'px) rotate(' + k.rot.toFixed(1) + 'deg)';
+          if (k.y > innerHeight + 60) { k.el.remove(); return false; }
+          return true;
+        }
+        if (Math.abs(k.vx) > 0.04) {
+          k.x += k.vx * s;
+          k.rot += k.vx * 2.6 * s;                      /* it rolls as it goes */
+          k.vx *= Math.pow(0.90, s);
+          var w = k.fig.clientWidth;
+          if (k.x + k.size < 2 || k.x > w - 2) {        /* past the end of the frame */
+            var r = k.el.getBoundingClientRect();
+            k.el.style.position = 'fixed';
+            k.x = r.left; k.y = r.top; k.vy = 0;
+            k.spin = (Math.random() - 0.5) * 10 + k.vx * 1.5;
+            k.fell = true;
+          }
+          k.el.style.transform = 'translate(' + k.x.toFixed(1) + 'px,' + k.y.toFixed(1) + 'px) rotate(' + k.rot.toFixed(1) + 'deg)';
+        } else k.vx = 0;
+        return true;
+      }
+
+      function run() {
+        if (ticking) return;
+        ticking = true;
+        var t0 = performance.now();
+        (function frame(t) {
+          var s = Math.min(34, t - t0) / 16.7; t0 = t;
+          live = live.filter(function (k) { return step(k, s); });
+          if (live.some(function (k) { return k.fell || Math.abs(k.vx) > 0.04; })) requestAnimationFrame(frame);
+          else ticking = false;
+        })(t0);
+      }
+
+      /* the pointer carries momentum into whatever it brushes */
+      var px = null, py = 0;
       addEventListener('pointermove', function (e) {
+        if (px === null) { px = e.clientX; py = e.clientY; return; }
         var dx = e.clientX - px, dy = e.clientY - py;
         px = e.clientX; py = e.clientY;
-        for (var i = resting.length - 1; i >= 0; i--) {
-          var k = resting[i], r = k.el.getBoundingClientRect();
+        if (!dx && !dy) return;
+        live.forEach(function (k) {
+          if (k.fell) return;
+          var r = k.el.getBoundingClientRect();
           var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          if (Math.hypot(e.clientX - cx, e.clientY - cy) < 24) {
-            resting.splice(i, 1);
-            fall(k, cx - r.width / 2, r.top, dx, dy);
+          /* measure to the whole path the pointer took since the last event,
+             so a quick swipe does not jump straight over the kernel */
+          var ax = px - dx, ay = py - dy;
+          var len2 = dx * dx + dy * dy;
+          var t = len2 ? Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / len2)) : 0;
+          if (Math.hypot(cx - (ax + dx * t), cy - (ay + dy * t)) > r.width * 0.8 + 10) return;
+          /* a shove cannot throw it faster than the hand that shoved it, so a
+             slow nudge inches it along and a quick swipe sends it off the end */
+          var want = Math.max(-52, Math.min(52, dx)) * 0.92 / k.mass;
+          k.vx = want > 0 ? Math.max(k.vx, want) : Math.min(k.vx, want);
+          if (dy > 7 && Math.abs(dy) > Math.abs(dx)) {  /* swatted downward */
+            var rr = k.el.getBoundingClientRect();
+            k.el.style.position = 'fixed';
+            k.x = rr.left; k.y = rr.top; k.vy = dy * 0.12;
+            k.spin = (Math.random() - 0.5) * 12; k.fell = true;
           }
-        }
+        });
+        run();
       }, { passive: true });
 
-      function fall(k, vx0, vy0, dx, dy) {
-        var el = k.el;
-        el.style.position = 'fixed';
-        el.style.left = '0px'; el.style.top = '0px';
-        var x = vx0, y = vy0;
-        var vx = Math.max(-5, Math.min(5, dx * 0.25)) + (Math.random() - 0.5);
-        var vy = Math.max(-2, dy * 0.12);
-        var rot = k.r, spin = (Math.random() - 0.5) * 16, t0 = performance.now();
-        (function drop(t) {
-          var s = Math.min(34, t - t0) / 16.7; t0 = t;
-          vy += 0.52 * s; x += vx * s; y += vy * s; rot += spin * s;
-          el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
-          if (y < innerHeight + 60) requestAnimationFrame(drop);
-          else el.remove();
-        })(t0);
-      }
-
-      /* one kernel at a time, and only onto a picture in front of the reader */
       (function tick() {
         setTimeout(function () {
-          if (resting.length < 3 && !flying) {
-            var here = figs.filter(seen).filter(function (f) {
-              return !f.querySelector('.kernel');
-            });
+          if (live.length < 3 && !flying) {
+            var here = figs.filter(inView).filter(function (f) { return !f.querySelector('.kernel'); });
             if (here.length) land(here[Math.floor(Math.random() * here.length)]);
           }
           tick();

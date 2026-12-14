@@ -1796,10 +1796,19 @@ body[data-fx="chains"] .foot { position: relative; z-index: 1; }
    top edge of a picture. The pointer can sweep it off.
    ========================================================= */
 body[data-fx="popcorn"] .article figure { position: relative; }
-.kernel {
-  position: absolute; width: 23px; height: 23px; z-index: 4;
+img.kernel, .shot img.kernel, .beside__fig img.kernel, .pair img.kernel {
+  position: absolute; width: 26px; height: 26px; max-width: none; z-index: 4; left: 0; top: 0;
+  border-radius: 0; background: none; box-shadow: none;
   pointer-events: none; will-change: transform;
   filter: drop-shadow(0 2px 4px rgba(40,30,10,.45));
 }
-.kernel svg { width: 100%; height: 100%; display: block; }
-@media (max-width: 760px) { .kernel { width: 18px; height: 18px; } }
+@media (max-width: 760px) { img.kernel { width: 20px; height: 20px; } }
+/* no card, no corner, no shadow behind a kernel, whatever the theme paints
+   on the pictures it lands on */
+body[data-fx="popcorn"] .article img.kernel {
+  background: none; border-radius: 0; box-shadow: none;
+  width: 26px; height: 26px; max-width: none;
+}
+@media (max-width: 760px) {
+  body[data-fx="popcorn"] .article img.kernel { width: 20px; height: 20px; }
+}
