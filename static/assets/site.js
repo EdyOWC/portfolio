@@ -917,9 +917,9 @@
 
       function deal(pace) {
         var wide = roomy();
-        if (falling.length > (wide ? 13 : 6)) return;
+        if (falling.length > (wide ? 13 : 2)) return;
         var box = occupied();
-        var w = wide ? 48 + Math.random() * 40 : 34 + Math.random() * 20, h = w * 1.4;
+        var w = wide ? 48 + Math.random() * 40 : 26 + Math.random() * 14, h = w * 1.4;
         var band = side ? [-w * 0.35, Math.max(-w * 0.35, box.left - w - 14)]
                         : [box.right + 10, innerWidth - w * 0.65];
         side = !side;
@@ -928,7 +928,10 @@
         var behind = false;
         if (band[1] <= band[0]) {
           if (wide) return;
-          band = [-w * 0.3, innerWidth - w * 0.7];
+          /* on a phone they keep to the edges of the screen, framing the
+             column rather than crossing it */
+          band = side ? [-w * 0.45, innerWidth * 0.10]
+                      : [innerWidth * 0.90 - w * 0.55, innerWidth - w * 0.45];
           behind = true;
         }
         var el = document.createElement('img');
@@ -964,7 +967,7 @@
             c.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate('
               + c.rot.toFixed(1) + 'deg) scaleX(' + (0.25 + 0.75 * flat).toFixed(3) + ')';
             /* behind the words on a phone, so they keep their distance */
-            c.el.style.opacity = ((0.5 + 0.45 * flat) * (c.behind ? 0.62 : 1)).toFixed(2);
+            c.el.style.opacity = ((0.5 + 0.45 * flat) * (c.behind ? 0.5 : 1)).toFixed(2);
             if (c.y > innerHeight + c.h) { c.el.remove(); return false; }
             return true;
           });
@@ -979,7 +982,8 @@
         var d = scrollY - lastY; lastY = scrollY;
         since += Math.abs(d);
         drag = Math.min(2.6, drag + Math.abs(d) * 0.012);
-        while (since > 230) { since -= 230; deal(Math.min(3, Math.abs(d) / 14)); }
+        var every = roomy() ? 230 : 520;
+        while (since > every) { since -= every; deal(Math.min(3, Math.abs(d) / 14)); }
       }, { passive: true });
     }
   }
