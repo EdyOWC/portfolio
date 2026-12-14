@@ -894,7 +894,8 @@
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var rain = document.querySelector('.rain');
     var column = document.querySelector('.article');
-    if (rain && column && matchMedia('(min-width: 1000px)').matches) {
+    if (rain && column) {
+      var roomy = function () { return innerWidth >= 1000; };
       var DECK = ['7S','QD','5C','7C','KD','5S','2D','KH','4S','9D','9S','3S','8C','2C','9H','QS','JC','10C',
                   '7D','7D','7D','7D','7D'];     /* the trick card, more often */
       var cssLink = document.querySelector('link[rel="stylesheet"][href*="site.css"]');
@@ -915,13 +916,21 @@
       }
 
       function deal(pace) {
-        if (falling.length > 13) return;
+        var wide = roomy();
+        if (falling.length > (wide ? 13 : 6)) return;
         var box = occupied();
-        var w = 48 + Math.random() * 40, h = w * 1.4;
+        var w = wide ? 48 + Math.random() * 40 : 34 + Math.random() * 20, h = w * 1.4;
         var band = side ? [-w * 0.35, Math.max(-w * 0.35, box.left - w - 14)]
                         : [box.right + 10, innerWidth - w * 0.65];
         side = !side;
-        if (band[1] <= band[0]) return;
+        /* a phone has no clear ground beside the words, so they fall behind
+           them instead, smaller and fewer */
+        var behind = false;
+        if (band[1] <= band[0]) {
+          if (wide) return;
+          band = [-w * 0.3, innerWidth - w * 0.7];
+          behind = true;
+        }
         var el = document.createElement('img');
         el.className = 'card';
         el.src = ROOT + 'assets/img/cards/' + DECK[Math.floor(Math.random() * DECK.length)] + '.svg';
@@ -929,7 +938,7 @@
         el.style.width = w.toFixed(0) + 'px';
         rain.appendChild(el);
         falling.push({
-          el: el, w: w, h: h,
+          el: el, w: w, h: h, behind: behind,
           x: band[0] + Math.random() * (band[1] - band[0]),
           y: -h - Math.random() * 120,
           vy: 1.1 + Math.random() * 1.3 + pace * 0.25,
@@ -954,7 +963,8 @@
             var flat = Math.abs(Math.cos(c.tilt));
             c.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate('
               + c.rot.toFixed(1) + 'deg) scaleX(' + (0.25 + 0.75 * flat).toFixed(3) + ')';
-            c.el.style.opacity = (0.5 + 0.45 * flat).toFixed(2);
+            /* behind the words on a phone, so they keep their distance */
+            c.el.style.opacity = ((0.5 + 0.45 * flat) * (c.behind ? 0.62 : 1)).toFixed(2);
             if (c.y > innerHeight + c.h) { c.el.remove(); return false; }
             return true;
           });

@@ -1865,23 +1865,28 @@ body[data-theme="magic"] .article, body[data-theme="magic"] .phead, body[data-th
 body[data-theme="magic"] .credits { border-top-color: var(--rule-2); }
 
 /* the smoke itself: three sheets of it, each drifting up at its own pace */
-.smoke { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.smoke span {
-  position: absolute; left: -15%; right: -15%; top: -40%; bottom: -40%;
-  background-image: url('../assets/img/smoke-tile-2.png');
-  background-repeat: repeat;
-  will-change: transform;
+/* The mask lives on the layer, not on the sheets, so each sheet can be much
+   taller than the screen: a sheet has to carry a whole tile of slack above and
+   below, or the end of its climb leaves bare ground at the bottom of a phone. */
+.smoke {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, rgba(0,0,0,.80) 72%, rgba(0,0,0,.42) 93%, transparent 100%);
           mask-image: linear-gradient(to top, #000 0%, #000 42%, rgba(0,0,0,.80) 72%, rgba(0,0,0,.42) 93%, transparent 100%);
 }
-.smoke span:nth-child(1) { background-size: 1100px 1100px; opacity: .92; animation: smoke-up 71s linear infinite; }
-.smoke span:nth-child(2) { background-size: 760px 760px;  opacity: .78; animation: smoke-up2 47s linear infinite; }
-.smoke span:nth-child(3) { background-size: 1500px 1500px; opacity: .70; animation: smoke-up3 103s linear infinite; }
-.smoke span:nth-child(4) { background-size: 620px 620px;  opacity: .55; animation: smoke-up4 33s linear infinite; }
+.smoke span {
+  position: absolute; left: -15%; right: -15%;
+  background-image: url('../assets/img/smoke-tile-2.png');
+  background-repeat: repeat;
+  will-change: transform;
+}
+.smoke span:nth-child(1) { top: -1100px; height: calc(100% + 2200px); background-size: 1100px 1100px; opacity: .92; animation: smoke-up 71s linear infinite; }
+.smoke span:nth-child(2) { top: -760px;  height: calc(100% + 1520px); background-size: 760px 760px;   opacity: .78; animation: smoke-up2 47s linear infinite; }
+.smoke span:nth-child(3) { top: -1500px; height: calc(100% + 3000px); background-size: 1500px 1500px; opacity: .70; animation: smoke-up3 103s linear infinite; }
+.smoke span:nth-child(4) { top: -620px;  height: calc(100% + 1240px); background-size: 620px 620px;   opacity: .55; animation: smoke-up4 33s linear infinite; }
+@keyframes smoke-up  { from { transform: translate3d(0,0,0) } to { transform: translate3d(-40px,-1100px,0) } }
+@keyframes smoke-up2 { from { transform: translate3d(0,0,0) } to { transform: translate3d(55px,-760px,0) } }
+@keyframes smoke-up3 { from { transform: translate3d(0,0,0) } to { transform: translate3d(-25px,-1500px,0) } }
 @keyframes smoke-up4 { from { transform: translate3d(0,0,0) } to { transform: translate3d(-70px,-620px,0) } }
-@keyframes smoke-up  { from { transform: translate3d(0,0,0) }        to { transform: translate3d(-40px,-1100px,0) } }
-@keyframes smoke-up2 { from { transform: translate3d(0,0,0) }        to { transform: translate3d(55px,-760px,0) } }
-@keyframes smoke-up3 { from { transform: translate3d(0,0,0) }        to { transform: translate3d(-25px,-1500px,0) } }
 @media (prefers-reduced-motion: reduce) { .smoke span { animation: none; } }
 
 /* everything the reader reads sits in front of the smoke */
