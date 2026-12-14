@@ -2256,3 +2256,9 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
 .flip__page > .leaf { height: 100%; transform: none !important; transition: none !important; }
 .flip__page * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .flip { display: none; } }
+
+/* a phone gives each sentence its own line, so a page is read and not waded through */
+@media (max-width: 860px) {
+  .book .sn { display: block; }
+  .book .sn + .sn { margin-top: .8em; }
+}

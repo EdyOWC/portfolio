@@ -708,9 +708,42 @@ export function renderPage(data, page) {
       /* The text runs on: it fills the page the reader meets first, carries
          over to the facing page and, if there is more, onto the next spread.
          The browser does the setting, in columns the width of a page. */
+      /* On a phone a paragraph of several sentences reads as a wall, so each
+         sentence is wrapped and set on its own line there. The words, their
+         order and their punctuation are untouched; only the air changes. */
+      const sentences = (inner) => {
+        const out = [];
+        let buf = '', depth = 0;
+        for (let k = 0; k < inner.length; k++) {
+          const ch = inner[k];
+          buf += ch;
+          if (ch === '<') {
+            const close = inner[k + 1] === '/';
+            const end = inner.indexOf('>', k);
+            if (end < 0) continue;
+            buf += inner.slice(k + 1, end + 1);
+            depth += close ? -1 : (inner[end - 1] === '/' ? 0 : 1);
+            k = end;
+            continue;
+          }
+          if (depth === 0 && '.!?…'.includes(ch)) {
+            let j = k + 1;
+            while (j < inner.length && '"\u201d\u2019\')]'.includes(inner[j])) { buf += inner[j]; j++; }
+            if (inner[j] === ' ' && /[\p{L}\p{N}"\u201c(]/u.test(inner[j + 1] || '')) {
+              out.push(buf.trim()); buf = ''; k = j;
+            } else { k = j - 1; }
+          }
+        }
+        if (buf.trim()) out.push(buf.trim());
+        return out.length < 2 ? null : out;
+      };
+      const airy = (markup) => markup.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
+        const parts = sentences(inner);
+        return parts ? `<p>${parts.map(t => `<span class="sn">${t}</span>`).join(' ')}</p>` : m;
+      });
       const sheets = leaves.map((l, i) =>
         `<section class="leaf" data-leaf="${i + 1}" hidden aria-label="${esc(l.label)}">
-      ${l.blocks.map(html).join('\n      ')}
+      ${airy(l.blocks.map(html).join('\n      '))}
     </section>`).join('\n    ');
       const fwd = rtl ? 'left' : 'right', back = rtl ? 'right' : 'left';
       return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${all.length}">
