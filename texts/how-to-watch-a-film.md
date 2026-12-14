@@ -16,7 +16,15 @@ So what do we actually need? Start with a big screen, so every small detail can 
 
 I think this is what my generation imagines going to the cinema was like in the 1970s or 80s, once most of the standards were in place. Is that a fantasy or heaven on earth?
 
+@image assets/img/htw-coffey.mp4 =560 | The Green Mile. The face the perfect experience is built for.
+
+@aside right assets/img/htw-popcorn.png =260 | The thing that kept the theatres open, and has been making noise in them ever since.
+
 I once heard that during the Great Depression the theatres that sold popcorn survived and the ones that did not had to close. If that is true, I am fairly sure going to the pictures was as loud then as it is now. Excited viewers who talk or cheer have been there throughout film history, from Tarantino's account of his local childhood cinema to the stereotypes about Asian audiences. So it may be historically wrong to claim there was ever a time when film-watching was perfect. But can we set rules that would make it perfect?
+
+@/aside
+
+@image assets/img/htw-audience.mp4 =420 | An audience has never been a quiet room.
 
 ## Scorsese's demands
 
@@ -37,3 +45,5 @@ I am worried about where we go from here. Do directors have the final word on th
 There are several multiplexes near me. In all of them the exit sign sits under the screen itself, shining upward. Some have two. In my parents' house there is a cabinet under the screen. My beloved mother insists on putting ceramics on it to hide the cables, and some of those statues hide the subtitles.
 
 The revolution of the perfect experience will not arrive in a day. It may split the whole world of media in two: those who provide a mediocre experience, noise, bad sound, subtitles out of sync, and those who provide something much better. Perhaps even the perfect one.
+
+@image assets/img/htw-exit.jpg =620 | The sign under the screen, shining upward through the film.
