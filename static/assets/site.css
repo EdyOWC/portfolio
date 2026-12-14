@@ -1967,40 +1967,128 @@ body[data-theme="magic"] .foot { position: relative; z-index: 1; }
 
 
 /* =========================================================
-   A page built as a book: the parts are leaves, one open at
-   a time, turned with the tabs, the buttons, arrow keys or a
-   swipe. In Hebrew the book turns the other way.
+   A page built as a book. Not a slideshow with buttons: a
+   block of paper with a spine, the rest of the pages stacked
+   behind the open one, ink on the sheet, and a leaf that
+   turns on its hinge. A Hebrew book is bound on the right.
    ========================================================= */
-.book { margin: 0; }
+.book {
+  --book-paper: #F4EDDE;
+  --book-paper-2: #EBE1CC;
+  /* inside the covers everything is paper and ink, so each piece the article
+     puts on a page follows the book rather than the site around it */
+  --paper: #F4EDDE; --paper-2: #EDE4D1; --paper-3: #E6DBC4;
+  --stage: #26241F; --wash: #FBF6EA;
+  --ink: #1A1915; --ink-2: #3A362C; --ink-3: #6E6757;
+  --rule: #CDC2A6; --rule-2: #A89C7E; --off: #E9E0CC;
+  --mark: #8C2230;
+  color: var(--ink);
+  perspective: 2200px;
+  margin: 0;
+}
+.book__vol { position: relative; }
+/* the pages still to come, stacked under the open one */
+.book__edge {
+  position: absolute; top: 10px; bottom: 3px; left: 0; width: 15px; border-radius: 0 0 0 3px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%),
+    repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
+  box-shadow: -3px 7px 16px rgba(0,0,0,.38);
+}
+.book[data-rtl="1"] .book__edge {
+  left: auto; right: 0; border-radius: 0 0 3px 0;
+  background:
+    linear-gradient(270deg, rgba(0,0,0,.25), rgba(0,0,0,0) 60%),
+    repeating-linear-gradient(90deg, #E9E0CA 0 2px, #D4C8A9 2px 3px);
+  box-shadow: 3px 7px 16px rgba(0,0,0,.38);
+}
+.book__paper {
+  position: relative; z-index: 1;
+  background:
+    radial-gradient(130% 90% at 50% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, var(--book-paper), var(--book-paper-2));
+  border-radius: 3px 10px 10px 3px;
+  padding: clamp(1.4rem, 3.2vw, 2.8rem) clamp(1.3rem, 3.4vw, 3rem);
+  box-shadow: 0 26px 60px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.45) inset;
+  margin-inline-end: 13px;      /* leaves the stack of pages showing */
+}
+.book[data-rtl="1"] .book__paper { border-radius: 10px 3px 3px 10px; }
+/* the fold at the bound edge */
+.book__spine {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 34px; pointer-events: none;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, rgba(60,48,26,.26), rgba(60,48,26,.05) 45%,
+              rgba(255,255,255,.32) 85%, rgba(255,255,255,0));
+}
+.book[data-rtl="1"] .book__spine {
+  left: auto; right: 0; border-radius: 0 3px 3px 0;
+  background: linear-gradient(270deg, rgba(60,48,26,.26), rgba(60,48,26,.05) 45%,
+              rgba(255,255,255,.32) 85%, rgba(255,255,255,0));
+}
 .book__tabs {
-  display: flex; flex-wrap: wrap; gap: .4rem .5rem;
-  padding-bottom: .9rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: .3rem .45rem;
+  padding-bottom: .7rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule);
 }
 .book__tab {
-  font: inherit; font-size: .84rem; letter-spacing: .02em;
+  font: inherit; font-size: .8rem; letter-spacing: .02em;
   color: var(--ink-3); background: none; border: 1px solid transparent;
-  border-radius: 999px; padding: .26rem .8rem; cursor: pointer;
+  border-radius: 3px; padding: .2rem .6rem; cursor: pointer;
 }
-.book__tab:hover { color: var(--ink); border-color: var(--rule); }
+.book__tab:hover { color: var(--ink); background: rgba(0,0,0,.05); }
 .book__tab[aria-current="true"] {
-  color: var(--ink); border-color: var(--rule-2); background: var(--off);
+  color: var(--book-paper); background: var(--ink); border-color: var(--ink);
 }
-.leaf { min-height: 30vh; animation: leaf-in .34s cubic-bezier(.2,.7,.3,1) both; }
+.book__sheet { transform-style: preserve-3d; }
+.leaf {
+  position: relative; min-height: 34vh; padding-bottom: 2.4rem;
+  transform-origin: left center;
+  animation: leaf-turn .5s cubic-bezier(.26,.72,.3,1) both;
+}
+.book[data-rtl="1"] .leaf { transform-origin: right center; }
 .leaf[hidden] { display: none; }
-@keyframes leaf-in {
-  from { opacity: 0; transform: translateX(var(--turn, 14px)) rotateY(2deg); }
-  to   { opacity: 1; transform: none; }
+@keyframes leaf-turn {
+  from { opacity: .12; transform: rotateY(var(--turn, -20deg)); }
+  to   { opacity: 1;   transform: rotateY(0deg); }
 }
+/* the page number, where a book keeps it */
+.leaf__no {
+  position: absolute; bottom: .2rem; left: 50%; transform: translateX(-50%);
+  font-size: .8rem; color: var(--ink-3); letter-spacing: .14em;
+}
+.leaf__no::before { content: "— "; }
+.leaf__no::after  { content: " —"; }
 @media (prefers-reduced-motion: reduce) { .leaf { animation: none; } }
 .book__foot {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  margin-top: 1.1rem;
 }
 .book__turn {
-  font: inherit; font-size: .9rem; color: var(--ink); background: var(--off);
-  border: 1px solid var(--rule-2); border-radius: 999px; padding: .42rem 1.1rem; cursor: pointer;
+  font: inherit; font-size: .9rem; color: #F4EDDE; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .42rem 1.2rem; cursor: pointer;
 }
-.book__turn:hover { border-color: var(--ink-3); }
-.book__turn[disabled] { opacity: .35; cursor: default; }
-.book__count { font-size: .84rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.book__count b { color: var(--ink); font-weight: 600; }
+.book__turn:hover { background: rgba(255,255,255,.16); }
+.book__turn[disabled] { opacity: .3; cursor: default; }
+.book__count { font-size: .84rem; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+.book__count b { color: rgba(255,255,255,.92); font-weight: 600; }
+/* on a light page the controls outside the covers turn dark */
+body[data-theme="cream"] .book__turn, body[data-theme="paper"] .book__turn,
+body[data-theme="magic"] .book__turn {
+  color: #1A1915; background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.25);
+}
+body[data-theme="cream"] .book__count, body[data-theme="paper"] .book__count,
+body[data-theme="magic"] .book__count { color: rgba(0,0,0,.55); }
+body[data-theme="cream"] .book__count b, body[data-theme="paper"] .book__count b,
+body[data-theme="magic"] .book__count b { color: rgba(0,0,0,.85); }
+@media (max-width: 760px) {
+  .book__paper { margin-inline-end: 9px; }
+  .book__edge { width: 10px; }
+}
+/* the volume takes the page's full column, not the narrow measure of prose,
+   while the text block on the sheet keeps a book's margins */
+.article > .book { max-width: min(100%, 1040px); }
+.book .leaf > * { max-width: none; }
+.book .leaf > p, .book .leaf > ul, .book .leaf > ol,
+.book .leaf > h2, .book .leaf > h3, .book .leaf > blockquote {
+  max-width: 58ch; margin-inline: auto;
+}
+.book .leaf > figure, .book .leaf > .gate, .book .leaf > .wide { margin-inline: auto; }

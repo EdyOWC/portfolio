@@ -692,10 +692,19 @@ export function renderPage(data, page) {
       const sheets = leaves.map((l, i) =>
         `<section class="leaf" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
       ${l.blocks.map(html).join('\n      ')}
+      <span class="leaf__no" aria-hidden="true">${i + 1}</span>
     </section>`).join('\n    ');
       return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${leaves.length}">
-    <nav class="book__tabs" aria-label="${rtl ? 'חלקי המאמר' : 'Parts'}">${tabs}</nav>
+    <div class="book__vol">
+      <div class="book__edge" aria-hidden="true"></div>
+      <div class="book__paper">
+        <nav class="book__tabs" aria-label="${rtl ? 'חלקי המאמר' : 'Parts'}">${tabs}</nav>
+        <div class="book__sheet">
     ${sheets}
+        </div>
+        <div class="book__spine" aria-hidden="true"></div>
+      </div>
+    </div>
     <div class="book__foot">
       <button type="button" class="book__turn" data-step="-1" disabled>${rtl ? 'הקודם' : '‹ Back'}</button>
       <span class="book__count"><b>1</b> / ${leaves.length}</span>
