@@ -1022,14 +1022,18 @@
       var g = parseFloat(getComputedStyle(book).getPropertyValue('--colgap'));
       return isNaN(g) ? 64 : g;
     }
-    function page1() { return (sheet.clientWidth - gap()) / 2; }   /* one page wide */
-    function frame() { return sheet.clientWidth + gap(); }          /* one spread on */
+    /* a phone holds one page at a time, a desk two */
+    function narrow() { return !matchMedia('(min-width: 861px)').matches; }
+    function per() { return narrow() ? 1 : 2; }
+    function page1() {
+      return narrow() ? sheet.clientWidth : (sheet.clientWidth - gap()) / 2;
+    }
+    function frame() { return per() * (page1() + gap()); }           /* one turn on */
 
     /* how many pages each part runs to, at this width */
     function cast() {
-      var narrow = !matchMedia('(min-width: 861px)').matches;
       var was = spreads[at];
-      var g = gap(), fr = sheet.clientWidth + g;
+      var g = gap(), one = page1(), wide = per();
       spreads = [];
       var page = 1;
       leaves.forEach(function (leaf, i) {
@@ -1037,12 +1041,12 @@
         leaf.hidden = false;
         leaf.style.transform = '';
         var isCover = leaf.classList.contains('leaf--cover');
-        var cols = Math.max(1, Math.round((leaf.scrollWidth + g) / (page1() + g)));
-        var n = (isCover || narrow) ? 1 : Math.max(1, Math.ceil(cols / 2));
+        var cols = Math.max(1, Math.round((leaf.scrollWidth + g) / (one + g)));
+        var n = isCover ? 1 : Math.max(1, Math.ceil(cols / wide));
         for (var sp = 0; sp < n; sp++) {
-          spreads.push({ leaf: leaf, part: i, sp: sp, page: page + sp * 2, cover: isCover });
+          spreads.push({ leaf: leaf, part: i, sp: sp, page: page + sp * wide, cover: isCover });
         }
-        if (!isCover) page += n * 2;     /* a part starts on a fresh spread */
+        if (!isCover) page += n * wide;     /* a part starts on a fresh turn */
         leaf.hidden = hidden;
       });
       var keep = 0;
@@ -1070,8 +1074,8 @@
       fwd.disabled = n === spreads.length - 1;
       if (count) count.textContent = s.cover ? cover : (s.part + ' / ' + (leaves.length - 1));
       if (noA && noB) {
-        noA.textContent = s.cover ? '' : s.page;
-        noB.textContent = s.cover ? '' : (s.page + 1);
+        noA.textContent = s.cover ? '' : (per() === 1 ? '' : s.page);
+        noB.textContent = s.cover ? '' : s.page;
       }
       if (how !== 'first') {
         /* bring the whole spread into view, so the buttons stay where the
@@ -1090,6 +1094,7 @@
     var TURN_MS = 620, turning = false;
 
     function colOf(sp, side) {          /* side: 'l' or 'r' */
+      if (per() === 1) return sp;
       var base = sp * 2;
       if (rtl) return side === 'r' ? base : base + 1;
       return side === 'l' ? base : base + 1;
@@ -1143,11 +1148,10 @@
     function turn(to, dir) {
       to = Math.max(0, Math.min(spreads.length - 1, to));
       var from = spreads[at], nxt = spreads[to];
-      var still = !matchMedia('(min-width: 861px)').matches ||
-                  matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (turning || to === at || !from || !nxt) return;
-      if (still) { show(to); return; }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(to); return; }
       if (from.cover || nxt.cover) { coverTurn(to, dir); return; }
+      if (per() === 1) { turnOne(to, dir); return; }
 
       turning = true;
       var liftRight = dir > 0 ? !rtl : rtl;
@@ -1183,6 +1187,62 @@
           sh.style.transform = 'translateZ(1px) rotateY(' + (liftRight ? -180 : 180) + 'deg)';
         });
       });
+      setTimeout(function () {
+        if (flip.parentNode) flip.parentNode.removeChild(flip);
+        turning = false;
+      }, TURN_MS + 40);
+    }
+
+    /* a phone holds a single page, so that page itself swings away on its
+       binding edge and the next one is already lying underneath */
+    function turnOne(to, dir) {
+      var from = spreads[at], nxt = spreads[to];
+      turning = true;
+      var flip = document.createElement('div');
+      flip.className = 'flip flip--one';
+      flip.style.left = sheet.offsetLeft + 'px';
+      flip.style.top = sheet.offsetTop + 'px';
+      flip.style.width = sheet.offsetWidth + 'px';
+      flip.style.height = sheet.offsetHeight + 'px';
+      flip.style.setProperty('--pg', page1() + 'px');
+      flip.style.setProperty('--hg', '0px');
+      flip.style.setProperty('--turn-ms', TURN_MS + 'ms');
+
+      var hinge = dir > 0 ? (rtl ? 'r' : 'l') : (rtl ? 'l' : 'r');
+      var sh = document.createElement('div');
+      sh.className = 'flip__sheet flip__sheet--' + hinge;
+      var swing = 'translateZ(1px) rotateY(' + (hinge === 'r' ? -170 : 170) + 'deg)';
+      /* the page keeps its ink until it is well past the upright */
+      var ease = 'transform ' + TURN_MS + 'ms cubic-bezier(.42,.02,.32,1), opacity ' +
+                 Math.round(TURN_MS * .34) + 'ms ' + Math.round(TURN_MS * .62) + 'ms linear';
+
+      if (dir > 0) {                    /* the page read swings away */
+        flip.appendChild(side(hinge === 'r' ? 'right' : 'left', nxt.leaf, colOf(nxt.sp, 'r')));
+        sh.appendChild(face('front', from.leaf, colOf(from.sp, 'r')));
+        flip.appendChild(sh);
+        sheet.parentNode.appendChild(flip);
+        show(to);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            sh.style.transition = ease;
+            sh.style.transform = swing;
+            sh.style.opacity = '0';
+          });
+        });
+      } else {                          /* and comes back down on the way back */
+        flip.appendChild(side(hinge === 'r' ? 'right' : 'left', from.leaf, colOf(from.sp, 'r')));
+        sh.appendChild(face('front', nxt.leaf, colOf(nxt.sp, 'r')));
+        flip.appendChild(sh);
+        sheet.parentNode.appendChild(flip);
+        sh.style.transition = 'none';
+        sh.style.transform = swing;
+        sh.style.opacity = '0';
+        show(to);
+        requestAnimationFrame(function () {
+          sh.style.transition = ease;
+          requestAnimationFrame(function () { sh.style.transform = ''; sh.style.opacity = ''; });
+        });
+      }
       setTimeout(function () {
         if (flip.parentNode) flip.parentNode.removeChild(flip);
         turning = false;
