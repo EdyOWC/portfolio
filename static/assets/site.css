@@ -1741,8 +1741,18 @@ body[data-fx="chains"] .chain {
 }
 body[data-fx="chains"] .chain--l { left: 0;  animation: swing-l 9s ease-in-out infinite alternate; }
 body[data-fx="chains"] .chain--r { right: 0; animation: swing-r 11s ease-in-out infinite alternate; }
-/* once the script takes over, the swing answers scrolling and clicks */
-body[data-fx="chains"].chains-live .chain { animation: none; transform: rotate(var(--sw, 0deg)); }
+/* Once the script takes over, the chain is built link by link: each one hangs
+   from the one above and turns a little against it, so the swing travels the
+   whole length instead of pivoting at the ceiling. */
+body[data-fx="chains"].chains-live .chain { animation: none; background: none; transform: none; }
+body[data-fx="chains"] .chain .lnk {
+  position: absolute; top: 0; left: 0; width: 64px; height: 120px;
+  background: url('../assets/img/chain.png') repeat-y top center;
+  background-size: 64px 120px;
+  transform-origin: 50% 0; transform: rotate(var(--sw, 0deg));
+  will-change: transform;
+}
+body[data-fx="chains"] .chain .lnk .lnk { top: 120px; }
 @keyframes swing-l { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
 @keyframes swing-r { from { transform: rotate(1.8deg); }  to { transform: rotate(-1.5deg); } }
 

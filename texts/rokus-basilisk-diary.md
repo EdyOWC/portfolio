@@ -1,4 +1,4 @@
-The UX thinking behind the experience. For the project itself, see [Roko's Basilisk](/rokus-basilisk).
+The UX thinking behind the eye-tracked interrogation chair, and why the music loops every nine seconds. For the project itself, see [Roko's Basilisk](/rokus-basilisk).
 
 @image assets/img/roko-seale.jpg =420 | Bobby Seale, bound and gagged in the courtroom at the trial of the Chicago Seven, 1969
 
@@ -28,9 +28,13 @@ From my limited knowledge of the subject, one side is usually trying to force th
 
 @aside left assets/img/roko-segments.jpg =400 | The segments, worked out on paper
 
-קרדיטים, חדר 1, ואז בחירה בין הכבלים לאולר. חדר 2, הכסא, ואחריהם ההוראות, התמונה והמפה. בסוף שתי דרכים החוצה, כישלון או הצלחה, והחיצים עם המספרים מחזירים את הסצנה אל השנייה שבה הכל מתחיל שוב. ✻ שינוי ויזואלי מיוחד, ● בחירה על ידי הצפה, # בחירת עיכוב.
+Credits open the piece. One arrow leaves them, marked with a special visual change and a jump from 50 to 20, and it reaches Room 1.
 
-Credits, room 1, and then a choice between the shackles and the knife. Room 2, the chair, and after them the instructions, the photograph and the map. At the end two ways out, failure or success, and the numbered arrows throw the scene back to the second where it all begins again. ✻ is a special visual change, ● a choice made by a bar filling up, # a choice made by holding the gaze.
+Room 1 splits in two, and each branch is a thing to look at: the shackles, or the knife. Both branches come back together into Room 2, and from there a held look leads to the chair.
+
+The chair splits again, into the instructions and the photograph. The instructions carry two held looks of their own, one to failure and one to success, and under success the chart says back to the beginning, with a jump from 20 to 80. The photograph runs on to the map, through a held look, a special visual change and a jump from 50 to 0.
+
+The three marks: ✻ a special visual change, ● a choice made by a bar filling up, # a choice made by holding the gaze.
 
 @/aside
 
@@ -38,6 +42,6 @@ The loop opened another door, [**the use of music to torture people**](https://e
 
 Imagine hearing that for hours.
 
-@video assets/img/roko-grieg.mp4 =330 | Nine seconds, and then again. Grieg, "In the Hall of the Mountain King", the loop used in the piece.
+@video assets/img/roko-grieg.mp4 =420 | Nine seconds, and then again. Grieg, "In the Hall of the Mountain King", the loop used in the piece.
 
 In these days of war I want to underline that many of the techniques used in this experience are used right now, all over the world, to interrogate people, and I think it is wrong. Above all, music should not be used to hurt people. This work was made to demonstrate that everything we do is absorbed and learned by AI. If we want better relations between machines and humans, we have to start with how we treat each other.

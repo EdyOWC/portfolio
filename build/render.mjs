@@ -597,7 +597,7 @@ export function renderPage(data, page) {
   <a class="crumb" href="${navHref}">${esc(section ? section.title : 'Back')}</a>
   <div class="phead">
     <h1${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.title)}</h1>
-    ${page.description ? `<p${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.description)}</p>` : ''}
+    ${page.description && !page.leadIn ? `<p${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.description)}</p>` : ''}
   </div>
   <div class="article">
     ${facts(data, page)}
