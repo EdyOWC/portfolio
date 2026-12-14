@@ -284,6 +284,7 @@ a { color: inherit; }
 figure { margin: 0; }
 figcaption { font-size: var(--step--1); color: var(--ink-3); margin-top: .5rem; line-height: 1.5; max-width: var(--measure); }
 .shot img { width: 100%; background: var(--paper-2); cursor: zoom-in; }
+.shot video { width: 100%; display: block; background: var(--paper-2); }
 
 .gallery { display: grid; gap: .5rem; }
 .gallery[data-cols="2"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }

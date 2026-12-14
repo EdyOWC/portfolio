@@ -2,15 +2,23 @@ The UX thinking behind the experience. For the project itself, see [Roko's Basil
 
 There are extreme situations in life where a person's possible reactions are restricted. Locked in a room, you cannot get out until you find the key. On your back under someone willing to hurt you, you may be able to respond with your head alone. "At gag, act," wrote my teacher Eran Hadas.
 
+@image assets/img/roko-killbill.mp4 =560 | On your back, with only your head to answer with. Kill Bill Vol. 2 (Tarantino, 2004).
+
 In Roko's Basilisk I wanted to demonstrate what it is to be unable to react in any way except by looking. First, that means there has to be an eye-tracking camera watching the user. Second, the presence of that camera means there are more vision-related options worth exploring. I had tried a branching story before, beautiful and complex, but its frame was fixed, like a cinema screen. What I had in mind was embodiment: each viewer feeling they are inside the film and wanting to explore the place they are in.
 
 ## Showing only part of the frame
 
 The solution was to reveal only a portion of the frame at a time.
 
+@image assets/img/roko-ui-loop.mp4 | How the frame answers the eye. White holds still, blue drifts, green moves, red runs. The place never moves; only the part of it you are given.
+
 To push the viewer to look around the space, I directed Roy, the actor, to walk a great deal from one side of the room to the other. I also had him throw a glass of water far to his right, so that a viewer would follow it and the frame would jump left.
 
+@pair assets/img/roko-segments.jpg|The segments, worked out on paper || assets/img/roko-fixation.jpg|Eye movement against fixation time
+
 To increase the embodiment, the viewer could chain himself to a designated chair. The chair was used in the filming and was later dressed to look as though it had come out of a harsh interrogation: nails hammered in, candle wax over everything, scratches carved into the armrests. While watching and making decisions, the viewer can see both his own armrests and the ones in the film. The other reason for the shackling is practical, it keeps the viewer in one place so the eye-tracking camera does not lose him.
+
+@image assets/img/roko-chair.jpg =520 | The chair, after the filming: nails hammered in, wax over everything, scratches carved into the armrests.
 
 ## Does torture have a narrative?
 

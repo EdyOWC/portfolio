@@ -154,9 +154,16 @@ function block(b, page) {
       return `<div class="credits">${b.rows.map(([k, v]) =>
         `<div><span class="k">${inline(k)}</span><span class="v">${inline(v)}</span></div>`).join('')}</div>`;
 
-    case 'image':
-      return `<figure class="shot"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}><img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">${
+    case 'image': {
+      /* a silent loop is a picture that moves: same block, same caption, a
+         tenth of the weight of the GIF it replaces */
+      const loop = /\.(mp4|webm)$/i.test(b.src || '');
+      const media = loop
+        ? `<video src="${u(b.src)}"${b.poster ? ` poster="${u(b.poster)}"` : ''} autoplay loop muted playsinline preload="metadata" aria-label="${esc(b.alt || '')}"></video>`
+        : `<img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
+      return `<figure class="shot"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}>${media}${
         b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+    }
 
     /* a picture alongside the words it belongs to, stacking on a phone */
     case 'aside': {
@@ -319,13 +326,16 @@ export function parseText(md, lang) {
       }) });
       continue;
     }
-    if ((m = c.match(/^@(embed|youtube|vimeo|image|widget)\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
-      const [, kind, ref, caption] = m;
+    /* "@image path =560 | caption" holds a picture to a width, for the ones
+       that are a reference rather than the thing itself */
+    if ((m = c.match(/^@(embed|youtube|vimeo|image|widget)\s+(\S+)\s*(?:=(\d+))?\s*(?:\|\s*([\s\S]+))?$/))) {
+      const [, kind, ref, wide, caption] = m;
+      const width = wide ? parseInt(wide, 10) : undefined;
       if (kind === 'embed') blocks.push({ type: 'embed', src: ref, title: caption || '', caption, tall: true });
-      else if (kind === 'youtube') blocks.push({ type: 'youtube', id: ref, caption });
+      else if (kind === 'youtube') blocks.push({ type: 'youtube', id: ref, caption, width });
       else if (kind === 'vimeo') blocks.push({ type: 'vimeo', id: ref, caption });
       else if (kind === 'widget') blocks.push({ type: 'widget', name: ref, caption });
-      else blocks.push({ type: 'image', src: ref, alt: caption || '', caption });
+      else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
       continue;
     }
     if (c.startsWith('## ')) { blocks.push({ type: 'heading', body: c.slice(3), dir }); continue; }

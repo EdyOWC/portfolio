@@ -1729,7 +1729,37 @@
       "title": "Roko’s Basilisk: diary",
       "year": "2022",
       "description": "The UX thinking behind the eye-tracked interrogation chair, and why the music loops every nine seconds.",
-      "blocks": [],
+      "blocks": [
+        {
+          "type": "youtube",
+          "id": "5Vzvyf6xohk",
+          "plain": true,
+          "width": 640,
+          "title": "הדגמה ביתית לזווית הראיה",
+          "caption": "The working test, a week before the shoot: the 360 camera turned into an angle that mimics a field of view. The breathing stands in for the actor the camera would be strapped to."
+        },
+        {
+          "type": "credits",
+          "rows": [
+            [
+              "Year",
+              "2022"
+            ],
+            [
+              "Actor",
+              "Roy"
+            ],
+            [
+              "Camera",
+              "360, converted to a field-of-view angle"
+            ],
+            [
+              "Music",
+              "Grieg, \"In the Hall of the Mountain King\", looping every nine seconds"
+            ]
+          ]
+        }
+      ],
       "text": "rokus-basilisk-diary",
       "tags": [
         "UX",
