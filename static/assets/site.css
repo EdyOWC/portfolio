@@ -2197,23 +2197,9 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   margin: 0; border-radius: 10px;
 }
 @media (max-width: 860px) {
-  /* a phone holds one page at a time, with the type given more air */
-  .book { --colgap: 2rem; }
-  .book__sheet { height: var(--pageH-m, clamp(420px, 66vh, 620px)); overflow: hidden; }
-  .leaf { height: 100%; column-count: 1; }
-  .leaf > p, .leaf > .prose p { line-height: 1.85; margin: 0 0 1.05em; }
-  .leaf > h2, .leaf > h3 { margin-top: .2em; }
-  .book__spine, .book__no--first { display: none; }
-  /* the parts run along one line the thumb can slide, to leave the page its room */
-  .book__tabs {
-    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    margin-inline: -.6rem; padding-inline: .6rem;
-  }
-  .book__tabs::-webkit-scrollbar { display: none; }
-  .book__tab { flex: 0 0 auto; }
-  .book__no--second { left: 50%; transform: translateX(-50%); }
-  .flip--one .flip__side, .flip--one .flip__face, .flip--one .flip__sheet { width: 100%; }
+  .book__sheet { height: auto; overflow: visible; min-height: 40vh; }
+  .leaf { height: auto; column-count: 1; transform: none !important; }
+  .book__spine, .book__no { display: none; }
   /* one page at a time, and a cover with a cover's heft */
   .leaf--cover {
     position: static; min-height: 52vh;
