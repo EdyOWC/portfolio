@@ -1505,6 +1505,24 @@ body.has-bg--tile::before {
   width: 100%; height: auto; display: block;
   border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22);
 }
+/* A picture set beside the words opens up when the reader goes to it, so a
+   detail worth seeing is not stuck at column width. */
+@media (hover: hover) and (pointer: fine) {
+  .beside__fig { position: relative; z-index: 1; }
+  .beside__fig img, .beside__fig video {
+    transition: transform .45s cubic-bezier(.2,.75,.3,1), box-shadow .45s;
+  }
+  .beside__fig:hover { z-index: 6; }
+  .beside__fig:hover img, .beside__fig:hover video {
+    transform: scale(1.42); transform-origin: 100% 16%;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .beside__fig figcaption { transition: opacity .3s; }
+  .beside__fig:hover figcaption { opacity: 0; }   /* the picture has the floor */
+  .beside--left .beside__fig:hover img, .beside--left .beside__fig:hover video {
+    transform-origin: 0 16%;
+  }
+}
 .beside__fig figcaption {
   margin-top: .5rem; font-size: .82rem; line-height: 1.5; opacity: .78;
 }
