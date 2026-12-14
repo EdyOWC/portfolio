@@ -2170,7 +2170,6 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   column-count: 2;
   column-gap: var(--colgap, 4rem);
   column-fill: auto;
-  transition: transform .5s cubic-bezier(.26,.72,.3,1);
   animation: none;
 }
 .book[data-rtl="1"] .leaf { direction: rtl; }
@@ -2236,8 +2235,11 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   transform-style: preserve-3d;
   transition: transform var(--turn-ms, 620ms) cubic-bezier(.42,.02,.32,1);
 }
-.flip__sheet--l { left: 0; transform-origin: 100% 50%; }
-.flip__sheet--r { right: 0; transform-origin: 0% 50%; }
+/* the turning sheet rides a hair above the pages, so the two never
+   fight for the same plane at the end of the swing */
+/* the hinge is the fold itself, half a gutter past the edge of the page */
+.flip__sheet--l { left: 0;  transform-origin: calc(100% + var(--hg, 32px)) 50%; transform: translateZ(1px) rotateY(0deg); }
+.flip__sheet--r { right: 0; transform-origin: calc(-1 * var(--hg, 32px)) 50%; transform: translateZ(1px) rotateY(0deg); }
 .flip__face { backface-visibility: hidden; left: 0; }
 .flip__face--back { transform: rotateY(180deg); }
 /* the shadow the lifted sheet throws, and the shading on its own face */

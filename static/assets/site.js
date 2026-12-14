@@ -1100,11 +1100,24 @@
       var wrap = document.createElement('div');
       wrap.className = 'flip__page';
       wrap.style.width = sheet.clientWidth + 'px';
+      /* the players are swapped for boxes of exactly their size, so the
+         copy breaks into columns at the very same places as the page */
+      var was = leaf.hidden;
+      leaf.hidden = false;
+      var live = [].slice.call(leaf.querySelectorAll('iframe, video, audio'));
+      var box = live.map(function (n) {
+        var r = n.getBoundingClientRect();
+        return { w: r.width, h: r.height };
+      });
       var c = leaf.cloneNode(true);
+      leaf.hidden = was;
       c.removeAttribute('hidden');
       c.style.transform = 'none';
-      [].slice.call(c.querySelectorAll('iframe, video, audio, script')).forEach(function (n) {
-        n.parentNode.removeChild(n);
+      [].slice.call(c.querySelectorAll('iframe, video, audio, script')).forEach(function (n, k) {
+        var d = document.createElement('div');
+        var m = box[k] || { w: 0, h: 0 };
+        d.style.cssText = 'width:' + m.w + 'px;height:' + m.h + 'px;background:#10100E;';
+        n.parentNode.replaceChild(d, n);
       });
       [].slice.call(c.querySelectorAll('[id]')).forEach(function (n) { n.removeAttribute('id'); });
       wrap.appendChild(c);
@@ -1145,6 +1158,7 @@
       flip.style.width = sheet.offsetWidth + 'px';
       flip.style.height = sheet.offsetHeight + 'px';
       flip.style.setProperty('--pg', page1() + 'px');
+      flip.style.setProperty('--hg', (gap() / 2) + 'px');
       flip.style.setProperty('--turn-ms', TURN_MS + 'ms');
 
       var sh = document.createElement('div');
@@ -1166,7 +1180,7 @@
 
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          sh.style.transform = 'rotateY(' + (liftRight ? -180 : 180) + 'deg)';
+          sh.style.transform = 'translateZ(1px) rotateY(' + (liftRight ? -180 : 180) + 'deg)';
         });
       });
       setTimeout(function () {
