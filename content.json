@@ -1705,8 +1705,9 @@
       ],
       "cover": "assets/img/diary-how-to-watch-a-film.jpg",
       "hideDesc": true,
-      "bg": "assets/img/htw-house.jpg",
-      "veil": "rgba(12,13,17,.86)"
+      "bg": "assets/img/htw-house-light.jpg",
+      "veil": "rgba(250,247,240,.84)",
+      "theme": "cream"
     },
     {
       "slug": "moving-to-the-digital-age-ba-mfa",
