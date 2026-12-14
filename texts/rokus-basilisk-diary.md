@@ -26,17 +26,9 @@ Then the narrative. Is any narrative required for torture, or is it freestyle? C
 
 From my limited knowledge of the subject, one side is usually trying to force the other to say or do something, and until they do, the whole interrogation can loop over and over. A second option is that the demanded act is committed and the interrogation ends. A third, far more tragic, is that the interrogator kills the person being interrogated. So: a narrative with two endings, and a half-ending that returns us to the start for another session.
 
-@aside left assets/img/roko-segments.jpg =400 | The segments, worked out on paper
+@image assets/img/roko-segments.jpg =360 | The segments, worked out on paper
 
-Credits open the piece. One arrow leaves them, marked with a special visual change and a jump from 50 to 20, and it reaches Room 1.
-
-Room 1 splits in two, and each branch is a thing to look at: the shackles, or the knife. Both branches come back together into Room 2, and from there a held look leads to the chair.
-
-The chair splits again, into the instructions and the photograph. The instructions carry two held looks of their own, one to failure and one to success, and under success the chart says back to the beginning, with a jump from 20 to 80. The photograph runs on to the map, through a held look, a special visual change and a jump from 50 to 0.
-
-The three marks: ✻ a special visual change, ● a choice made by a bar filling up, # a choice made by holding the gaze.
-
-@/aside
+@image assets/img/roko-segments-en.svg =620 | The same chart, in English
 
 The loop opened another door, [**the use of music to torture people**](https://en.wikipedia.org/wiki/Music_torture_in_the_war_on_terror), which happens almost everywhere in the world. For copyright reasons I swapped "We Are the Champions" for Grieg's "In the Hall of the Mountain King". The music repeats every nine seconds.
 

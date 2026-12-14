@@ -606,7 +606,7 @@
           host.appendChild(d); host = d;
           segs.push({ el: d, a: 0, v: 0 });
         }
-        return { segs: segs, ph: i * 2.3, sp: 0.00049 + i * 0.00013, pull: i ? -1 : 1 };
+        return { segs: segs, ph: i * 2.3, sp: 0.00026 + i * 0.00007, pull: i ? -1 : 1 };
       });
       var lastY = scrollY, t0 = performance.now();
 
@@ -618,13 +618,13 @@
       };
       addEventListener('scroll', function () {
         var d = scrollY - lastY; lastY = scrollY;
-        knock(Math.max(-90, Math.min(90, d)) * 0.032);
+        knock(Math.max(-90, Math.min(90, d)) * 0.026);
       }, { passive: true });
       addEventListener('pointerdown', function (e) {
         var w = innerWidth || 1;
         ropes.forEach(function (r, i) {
           var near = i ? e.clientX / w : 1 - e.clientX / w;   /* nearer, harder */
-          var f = (0.25 + 0.95 * near) * (1.6 + Math.random() * 1.3) * r.pull;
+          var f = (0.25 + 0.95 * near) * (1.15 + Math.random() * 0.9) * r.pull;
           r.segs[0].v += f;
           r.segs[1 + Math.floor(Math.random() * (r.segs.length - 1))].v += f * 0.5;
         });
@@ -634,16 +634,16 @@
         var dt = Math.min(34, t - t0); t0 = t;
         var k = dt / 16.7;
         ropes.forEach(function (r) {
-          r.segs[0].v += Math.sin(t * r.sp + r.ph) * 0.013 * k;   /* its own breath */
+          r.segs[0].v += Math.sin(t * r.sp + r.ph) * 0.0052 * k;   /* its own breath */
           var segs = r.segs, prev = 0;
           for (var n = 0; n < segs.length; n++) {
             var c = segs[n];
             var up = n ? segs[n - 1].a : 0;                /* the link it hangs from */
             var dn = n + 1 < segs.length ? segs[n + 1].a : c.a;
-            c.v += (up - c.a) * 0.055 * k;                 /* pulled into line above */
-            c.v += (dn - c.a) * 0.018 * k;                 /* and dragged by the one below */
-            c.v -= c.a * (0.006 + n * 0.0016) * k;         /* the weight hanging true */
-            c.v *= Math.pow(0.980 - n * 0.0032, k);        /* the tail tires first */
+            c.v += (up - c.a) * 0.019 * k;                 /* pulled into line above */
+            c.v += (dn - c.a) * 0.0062 * k;                 /* and dragged by the one below */
+            c.v -= c.a * (0.0021 + n * 0.0006) * k;         /* the weight hanging true */
+            c.v *= Math.pow(0.9885 - n * 0.0016, k);        /* the tail tires first */
           }
           /* smooth along the line, so neighbours cannot saw against each other */
           var vs = segs.map(function (c) { return c.v; });

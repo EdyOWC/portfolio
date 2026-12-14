@@ -292,6 +292,8 @@ a { color: inherit; }
 figure { margin: 0; }
 figcaption { font-size: var(--step--1); color: var(--ink-3); margin-top: .5rem; line-height: 1.5; max-width: var(--measure); }
 .shot img { width: 100%; background: var(--paper-2); cursor: zoom-in; }
+/* a drawn chart has no edges of its own, so it sits straight on the page */
+.shot img[src$=".svg"] { background: none; cursor: default; }
 .shot video { width: 100%; display: block; background: var(--paper-2); }
 
 .gallery { display: grid; gap: .5rem; }

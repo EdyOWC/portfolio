@@ -579,7 +579,12 @@ export function renderPage(data, page) {
   const first = page.opener === false ? -1
     : blocks.findIndex(b => ['embed', 'html', 'youtube', 'vimeo', 'video'].includes(b.type));
   const opener = first > -1 ? blocks[first] : null;
-  const rest = first > -1 ? blocks.filter((_, i) => i !== first) : blocks;
+  let rest = first > -1 ? blocks.filter((_, i) => i !== first) : blocks;
+  /* "leadIn" lifts the opening line out of the article and sets it under the
+     title, where the description would be, links and all. */
+  const leadAt = page.leadIn ? rest.findIndex(b => b.type === 'lede') : -1;
+  const lead = leadAt > -1 ? rest[leadAt] : null;
+  if (leadAt > -1) rest = rest.filter((_, i) => i !== leadAt);
 
   return [
     head(data, {
@@ -597,7 +602,8 @@ export function renderPage(data, page) {
   <a class="crumb" href="${navHref}">${esc(section ? section.title : 'Back')}</a>
   <div class="phead">
     <h1${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.title)}</h1>
-    ${page.description && !page.leadIn ? `<p${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.description)}</p>` : ''}
+    ${lead ? `<p${page.lang === 'he' ? ' dir="rtl"' : ''}>${inline(lead.body)}</p>`
+      : page.description && !page.leadIn ? `<p${page.lang === 'he' ? ' dir="rtl"' : ''}>${esc(page.description)}</p>` : ''}
   </div>
   <div class="article">
     ${facts(data, page)}
