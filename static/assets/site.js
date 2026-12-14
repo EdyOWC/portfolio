@@ -672,4 +672,111 @@
     }
   }
 
+
+  /* ---------- popcorn ----------
+     Every so often one kernel flies in from the right along an arc and comes
+     to rest on the top edge of a picture, where it stays. Over the Scorsese
+     headline it lands above the word "it". A pointer passing close enough
+     sweeps it off and it falls. One at a time, never a shower. */
+  if (document.body.dataset.fx === 'popcorn'
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var figs = [].slice.call(document.querySelectorAll('.article figure'))
+      .filter(function (f) {
+        var m = f.querySelector('img, video');
+        /* a cut-out has no flat top to sit on */
+        return m && !/htw-popcorn\.png$/.test(m.getAttribute('src') || '');
+      });
+
+    if (figs.length) {
+      var SHAPE = '<svg viewBox="0 0 20 20" aria-hidden="true">'
+        + '<g fill="#F7F0DC" stroke="#B9A071" stroke-width=".8" stroke-linejoin="round">'
+        + '<circle cx="6.6" cy="8.2" r="4.3"/><circle cx="13.2" cy="7.4" r="3.9"/>'
+        + '<circle cx="9.9" cy="12.6" r="4.7"/><circle cx="14.6" cy="12.2" r="3.3"/>'
+        + '<circle cx="5.7" cy="13" r="3.1"/></g></svg>';
+      var resting = [], flying = 0;
+
+      var seen = function (f) {
+        var r = f.getBoundingClientRect();
+        return r.top > 70 && r.bottom < innerHeight - 40 && r.width > 90;
+      };
+
+      function land(fig) {
+        var m = fig.querySelector('img, video');
+        var src = m.getAttribute('src') || '';
+        var w = fig.clientWidth, size = innerWidth < 760 ? 18 : 23;
+        /* the headline has a word worth sitting over */
+        var frac = /scorsese-irishman-headline/.test(src) ? 0.80
+                 : 0.18 + Math.random() * 0.64;
+        var lx = w * frac - size / 2, ly = -size + 3;
+        var sx = w + 90 + Math.random() * 70, sy = ly - 150 - Math.random() * 70;
+        var cxp = (sx + lx) / 2, cyp = Math.min(sy, ly) - 70;
+
+        var el = document.createElement('span');
+        el.className = 'kernel'; el.innerHTML = SHAPE;
+        el.style.left = '0px'; el.style.top = '0px';
+        fig.appendChild(el); flying++;
+
+        var t0 = performance.now(), dur = 1150 + Math.random() * 450;
+        var spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 300);
+        var rest = (Math.random() * 24 - 12);
+        (function fly(t) {
+          var k = Math.min(1, (t - t0) / dur);
+          var e = 1 - Math.pow(1 - k, 1.7);          /* fast out, settling in */
+          var u = 1 - e;
+          var x = u * u * sx + 2 * u * e * cxp + e * e * lx;
+          var y = u * u * sy + 2 * u * e * cyp + e * e * ly;
+          el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate('
+            + (spin * u + rest * e).toFixed(1) + 'deg)';
+          if (k < 1) requestAnimationFrame(fly);
+          else { flying--; resting.push({ el: el, fig: fig, x: lx, y: ly, r: rest }); }
+        })(t0);
+      }
+
+      /* a pointer passing close knocks one off its ledge */
+      var px = 0, py = 0;
+      addEventListener('pointermove', function (e) {
+        var dx = e.clientX - px, dy = e.clientY - py;
+        px = e.clientX; py = e.clientY;
+        for (var i = resting.length - 1; i >= 0; i--) {
+          var k = resting[i], r = k.el.getBoundingClientRect();
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          if (Math.hypot(e.clientX - cx, e.clientY - cy) < 24) {
+            resting.splice(i, 1);
+            fall(k, cx - r.width / 2, r.top, dx, dy);
+          }
+        }
+      }, { passive: true });
+
+      function fall(k, vx0, vy0, dx, dy) {
+        var el = k.el;
+        el.style.position = 'fixed';
+        el.style.left = '0px'; el.style.top = '0px';
+        var x = vx0, y = vy0;
+        var vx = Math.max(-5, Math.min(5, dx * 0.25)) + (Math.random() - 0.5);
+        var vy = Math.max(-2, dy * 0.12);
+        var rot = k.r, spin = (Math.random() - 0.5) * 16, t0 = performance.now();
+        (function drop(t) {
+          var s = Math.min(34, t - t0) / 16.7; t0 = t;
+          vy += 0.52 * s; x += vx * s; y += vy * s; rot += spin * s;
+          el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+          if (y < innerHeight + 60) requestAnimationFrame(drop);
+          else el.remove();
+        })(t0);
+      }
+
+      /* one kernel at a time, and only onto a picture in front of the reader */
+      (function tick() {
+        setTimeout(function () {
+          if (resting.length < 3 && !flying) {
+            var here = figs.filter(seen).filter(function (f) {
+              return !f.querySelector('.kernel');
+            });
+            if (here.length) land(here[Math.floor(Math.random() * here.length)]);
+          }
+          tick();
+        }, 5000 + Math.random() * 9000);
+      })();
+    }
+  }
+
 })();
