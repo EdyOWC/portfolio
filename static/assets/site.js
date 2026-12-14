@@ -449,20 +449,24 @@
      The page measures its reader the way the tool measures an audience:
      a thin trace along the bottom of the window that rises with movement
      and spikes when you click, with a ring at the cursor for the punch.
-     Desktop pointers only, and nothing at all if motion is unwelcome.
+     A finger counts as much as a mouse: a tap lands the same punch, and
+     the trace answers a drag or a scroll. Nothing at all if motion is
+     unwelcome.
      ------------------------------------------------------------------ */
   if (document.body.dataset.fx === 'punch'
-      && matchMedia('(hover: hover) and (pointer: fine)').matches
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     var cv = document.createElement('canvas');
     cv.className = 'punchfx';
     document.body.appendChild(cv);
     var cx = cv.getContext('2d');
 
-    var H = 70, dpr = Math.min(devicePixelRatio || 1, 2);
+    var H = 70, dpr = Math.min(devicePixelRatio || 1, fine ? 2 : 1.5);
     var N = 0, buf = [], level = 0, target = 0;
-    var lastY = scrollY, lastX = 0, lastPy = 0, moved = 0, inside = false;
+    /* a finger is never "outside" the page the way a mouse can be */
+    var lastY = scrollY, lastX = 0, lastPy = 0, moved = 0, inside = !fine;
     var rings = [];
 
     function size() {
@@ -490,7 +494,9 @@
       lastX = e.clientX; lastPy = e.clientY;
     }, { passive: true });
 
-    addEventListener('pointerleave', function () { inside = false; });
+    addEventListener('pointerleave', function () { if (fine) inside = false; });
+    /* a finger lifting is not a hand leaving the page, so the trace stays */
+    addEventListener('pointerup', function () { if (!fine) lastX = 0; }, { passive: true });
 
     addEventListener('pointerdown', function (e) {
       target += 1.15;                                   /* the punch itself */
