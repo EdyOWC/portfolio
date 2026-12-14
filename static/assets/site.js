@@ -1004,7 +1004,8 @@
     var leaves = [].slice.call(book.querySelectorAll('.leaf'));
     var tabs = [].slice.call(book.querySelectorAll('.book__tab'));
     var turners = [].slice.call(book.querySelectorAll('.book__turn'));
-    var count = book.querySelector('.book__count b');
+    var count = book.querySelector('.book__count');
+    var cover = count ? (count.dataset.cover || 'Cover') : '';
     var rtl = book.dataset.rtl === '1';
     var at = 0;
 
@@ -1024,9 +1025,10 @@
       tabs.forEach(function (t, i) {
         if (i === n) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       });
-      turners[0].disabled = n === 0;
-      turners[1].disabled = n === leaves.length - 1;
-      count.textContent = n + 1;
+      book.dataset.at = n;
+      back_.disabled = n === 0;
+      fwd_.disabled = n === leaves.length - 1;
+      count.textContent = n === 0 ? cover : n + ' / ' + (leaves.length - 1);
       if (how !== 'first') {
         var top = book.getBoundingClientRect().top + scrollY - 90;
         if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
@@ -1036,6 +1038,8 @@
 
     tabs.forEach(function (t) { t.addEventListener('click', function () { open(+t.dataset.go); }); });
     turners.forEach(function (b) { b.addEventListener('click', function () { open(at + (+b.dataset.step)); }); });
+    var fwd_ = book.querySelector('.book__turn[data-step="1"]');
+    var back_ = book.querySelector('.book__turn[data-step="-1"]');
 
     addEventListener('keydown', function (e) {
       if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.metaKey || e.ctrlKey) return;

@@ -686,15 +686,25 @@ export function renderPage(data, page) {
         else if (leaves.length) leaves[leaves.length - 1].blocks.push(b);
       });
       const rtl = (page.lang || data.site.lang) === 'he';
-      const tabs = leaves.map((l, i) =>
-        `<button type="button" class="book__tab" data-go="${i}"${i ? '' : ' aria-current="true"'}>${
-          esc(l.label)}</button>`).join('');
-      const sheets = leaves.map((l, i) =>
-        `<section class="leaf" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
-      ${l.blocks.map(html).join('\n      ')}
-      <span class="leaf__no" aria-hidden="true">${i + 1}</span>
+      /* the volume opens on its cover, so the first turn takes you inside */
+      const cover = { label: rtl ? 'כריכה' : 'Cover', cover: true, blocks: [] };
+      const all = [cover, ...leaves];
+      const tabs = all.map((l, i) =>
+        `<button type="button" class="book__tab${l.cover ? ' book__tab--cover' : ''}" data-go="${i}"${
+          i ? '' : ' aria-current="true"'}>${esc(l.label)}</button>`).join('');
+      const sheets = all.map((l, i) =>
+        `<section class="leaf${l.cover ? ' leaf--cover' : ''}" data-leaf="${i}"${
+          i ? ' hidden' : ''} aria-label="${esc(l.label)}">
+      ${l.cover
+        ? `<span class="cover__rule" aria-hidden="true"></span>
+      <h2 class="cover__title">${esc(page.title)}</h2>
+      ${page.description ? `<p class="cover__sub">${esc(page.description)}</p>` : ''}
+      <p class="cover__by">${esc(data.site.name || '')}</p>`
+        : `${l.blocks.map(html).join('\n      ')}
+      <span class="leaf__no" aria-hidden="true">${i}</span>`}
     </section>`).join('\n    ');
-      return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${leaves.length}">
+      const fwd = rtl ? 'left' : 'right', back = rtl ? 'right' : 'left';
+      return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${all.length}">
     <div class="book__vol">
       <div class="book__edge" aria-hidden="true"></div>
       <div class="book__paper">
@@ -703,13 +713,15 @@ export function renderPage(data, page) {
     ${sheets}
         </div>
         <div class="book__spine" aria-hidden="true"></div>
+        <button type="button" class="book__turn book__turn--${fwd}" data-step="1"
+          aria-label="${rtl ? 'הדף הבא' : 'Next page'}" title="${rtl ? 'הדף הבא' : 'Next page'}">
+          <span aria-hidden="true">${rtl ? '‹' : '›'}</span></button>
+        <button type="button" class="book__turn book__turn--${back}" data-step="-1" disabled
+          aria-label="${rtl ? 'הדף הקודם' : 'Previous page'}" title="${rtl ? 'הדף הקודם' : 'Previous page'}">
+          <span aria-hidden="true">${rtl ? '›' : '‹'}</span></button>
       </div>
     </div>
-    <div class="book__foot">
-      <button type="button" class="book__turn" data-step="-1" disabled>${rtl ? 'הקודם' : '‹ Back'}</button>
-      <span class="book__count"><b>1</b> / ${leaves.length}</span>
-      <button type="button" class="book__turn" data-step="1">${rtl ? 'הבא' : 'Next ›'}</button>
-    </div>
+    <p class="book__count" data-total="${leaves.length}" data-cover="${esc(cover.label)}">${esc(cover.label)}</p>
   </div>`;
     })()}
   </div>
