@@ -1598,8 +1598,8 @@
       "hideDesc": true,
       "opener": false,
       "theme": "cream",
-      "bg": "assets/img/mr-board-3.jpg",
-      "veil": "rgba(250,247,241,.62)"
+      "bg": "assets/img/mr-board-big.jpg",
+      "veil": "rgba(252,250,246,.80)"
     },
     {
       "slug": "multimedia-auschwitz-lfgiohio",

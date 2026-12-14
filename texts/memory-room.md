@@ -47,8 +47,6 @@ Generally, grabbing is probably the most basic trigger action possible in VR, li
 
 ## 4. Life story and photos – grab to play
 
-@aside right youtube:nmSn8veBRbw:108 =420
-
 One last thing about the grab action. Grabbing in VR is mostly about the visual sense- we grab and see a change. In reality, it is more about the sense of touch- we feel the material, its temperature, etc. usually to mimic that, there is a small vibration when we collide with objects.
 
 But grab can also affect the sense of hearing. When we grab an object that contains a lot of text, it is commonly desired that we will hear a voice reading it. We might want to hear it several times, or the voice starts over every time that we grab the object (if we've missed something). It is important that no other dialog will interrupt us from hearing that dialog, that may be useful for the plot.
@@ -59,7 +57,7 @@ In the project, there are several items that are played when grabbed. If we grab
 
 When we get to the photos from my mandatory service, we can look at them. When grabbed, that man with the guitar will start strumming. By the way, you will not hear him singing, although the original video does have that, due to the concept of gradual exposure to the character of Oded- there is always something missing at any point until the very end of the experience (much like the shark in Jaws).
 
-@/aside
+@youtube nmSn8veBRbw:108 | wide
 
 ## 5. Visitors' book – QR code in VR
 

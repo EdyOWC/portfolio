@@ -264,10 +264,10 @@ function block(b, page) {
           ${b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}
         </div>`;
       }
-      return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1`, title: b.title,
-        caption: b.caption, kind: 'YouTube',
+      return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1${b.start ? `&start=${b.start}` : ''}`,
+        title: b.title, caption: b.caption, kind: 'YouTube',
         poster: b.poster ? u(b.poster) : `https://i.ytimg.com/vi/${b.id}/maxresdefault.jpg`,
-        defer: true });
+        defer: true }, b.wide ? ' wide gate--huge' : '');
 
     case 'vimeo':
       return gate({ src: `https://player.vimeo.com/video/${b.id}`, title: b.title, caption: b.caption, kind: 'Vimeo', defer: true });
@@ -388,7 +388,11 @@ export function parseText(md, lang) {
       const [, kind, ref, wide, caption] = m;
       const width = wide ? parseInt(wide, 10) : undefined;
       if (kind === 'embed') blocks.push({ type: 'embed', src: ref, title: caption || '', caption, tall: true });
-      else if (kind === 'youtube') blocks.push({ type: 'youtube', id: ref, caption, width });
+      else if (kind === 'youtube') {
+        const [id, start] = ref.split(':');
+        blocks.push({ type: 'youtube', id, start, caption, width, wide: /\bwide\b/.test(caption || '') ? true : undefined,
+          title: caption ? caption.replace(/\s*\bwide\b\s*/, '') : undefined });
+      }
       else if (kind === 'vimeo') blocks.push({ type: 'vimeo', id: ref, caption });
       else if (kind === 'widget') blocks.push({ type: 'widget', name: ref, caption });
       else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
