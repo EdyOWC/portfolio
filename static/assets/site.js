@@ -996,55 +996,111 @@
 
 
   /* ---------- a page read as a book ----------
-     One leaf at a time, turned by the tabs, the two buttons, the arrow keys
-     or a swipe. In a Hebrew book the pages turn the other way, so the arrow
-     keys follow the language rather than the screen. */
+     The sheet is a window two pages wide and one page tall. Each part is set
+     in columns the width of a page, so the words fill the page the reader
+     meets first, carry to the facing page, and run on to the next spread.
+     Turning slides that run by one spread, and the buttons never move. */
   var book = document.querySelector('.book');
   if (book) {
-    var leaves = [].slice.call(book.querySelectorAll('.leaf'));
+    var sheet = book.querySelector('.book__sheet');
+    /* the cover first, then the parts in order */
+    var leaves = [book.querySelector('.leaf--cover')]
+      .concat([].slice.call(book.querySelectorAll('.book__sheet .leaf')))
+      .filter(Boolean);
     var tabs = [].slice.call(book.querySelectorAll('.book__tab'));
-    var turners = [].slice.call(book.querySelectorAll('.book__turn'));
     var count = book.querySelector('.book__count');
+    var noA = book.querySelector('.book__no--first');
+    var noB = book.querySelector('.book__no--second');
+    var fwd = book.querySelector('.book__turn[data-step="1"]');
+    var back = book.querySelector('.book__turn[data-step="-1"]');
     var cover = count ? (count.dataset.cover || 'Cover') : '';
     var rtl = book.dataset.rtl === '1';
+    var spreads = [];
     var at = 0;
 
-    function open(n, how) {
-      n = Math.max(0, Math.min(leaves.length - 1, n));
-      if (n === at && how !== 'first') return;
-      var back = n < at;
-      at = n;
-      leaves.forEach(function (l, i) {
-        l.hidden = i !== n;
-        if (i === n) {
-          /* the new leaf slides in from the side it was turned from */
-          l.style.setProperty('--turn', ((back === rtl) ? -16 : 16) + 'px');
-          l.style.animation = 'none'; void l.offsetWidth; l.style.animation = '';
+    function gap() {
+      var g = parseFloat(getComputedStyle(book).getPropertyValue('--colgap'));
+      return isNaN(g) ? 64 : g;
+    }
+    function page1() { return (sheet.clientWidth - gap()) / 2; }   /* one page wide */
+    function frame() { return sheet.clientWidth + gap(); }          /* one spread on */
+
+    /* how many pages each part runs to, at this width */
+    function cast() {
+      var narrow = !matchMedia('(min-width: 861px)').matches;
+      var was = spreads[at];
+      var g = gap(), fr = sheet.clientWidth + g;
+      spreads = [];
+      var page = 1;
+      leaves.forEach(function (leaf, i) {
+        var hidden = leaf.hidden;
+        leaf.hidden = false;
+        leaf.style.transform = '';
+        var isCover = leaf.classList.contains('leaf--cover');
+        var cols = Math.max(1, Math.round((leaf.scrollWidth + g) / (page1() + g)));
+        var n = (isCover || narrow) ? 1 : Math.max(1, Math.ceil(cols / 2));
+        for (var sp = 0; sp < n; sp++) {
+          spreads.push({ leaf: leaf, part: i, sp: sp, page: page + sp * 2, cover: isCover });
         }
+        if (!isCover) page += n * 2;     /* a part starts on a fresh spread */
+        leaf.hidden = hidden;
       });
+      var keep = 0;
+      if (was) spreads.forEach(function (s, k) {
+        if (s.part === was.part && s.sp <= was.sp) keep = k;
+      });
+      show(keep, 'first');
+    }
+
+    function show(n, how) {
+      n = Math.max(0, Math.min(spreads.length - 1, n));
+      var s = spreads[n];
+      if (!s) return;
+      at = n;
+      leaves.forEach(function (l) { l.hidden = l !== s.leaf; });
+      var slide = s.sp * frame();
+      s.leaf.style.transform = s.cover ? ''
+        : 'translateX(' + (rtl ? slide : -slide).toFixed(2) + 'px)';
+      book.dataset.at = s.cover ? 0 : 1;
       tabs.forEach(function (t, i) {
-        if (i === n) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        if (i === s.part) t.setAttribute('aria-current', 'true');
+        else t.removeAttribute('aria-current');
       });
-      book.dataset.at = n;
-      back_.disabled = n === 0;
-      fwd_.disabled = n === leaves.length - 1;
-      count.textContent = n === 0 ? cover : n + ' / ' + (leaves.length - 1);
+      back.disabled = n === 0;
+      fwd.disabled = n === spreads.length - 1;
+      if (count) count.textContent = s.cover ? cover : (s.part + ' / ' + (leaves.length - 1));
+      if (noA && noB) {
+        noA.textContent = s.cover ? '' : s.page;
+        noB.textContent = s.cover ? '' : (s.page + 1);
+      }
       if (how !== 'first') {
-        var top = book.getBoundingClientRect().top + scrollY - 90;
-        if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
-        history.replaceState(null, '', '#part-' + (n + 1));
+        /* bring the whole spread into view, so the buttons stay where the
+           reader last saw them from one turn to the next */
+        var r = book.getBoundingClientRect();
+        var top = r.top + scrollY - Math.max(24, (innerHeight - r.height) / 2);
+        if (r.top < 70 || r.bottom > innerHeight - 10) scrollTo({ top: top, behavior: 'smooth' });
+        history.replaceState(null, '', '#part-' + s.part);
       }
     }
 
-    tabs.forEach(function (t) { t.addEventListener('click', function () { open(+t.dataset.go); }); });
-    turners.forEach(function (b) { b.addEventListener('click', function () { open(at + (+b.dataset.step)); }); });
-    var fwd_ = book.querySelector('.book__turn[data-step="1"]');
-    var back_ = book.querySelector('.book__turn[data-step="-1"]');
+    function go(step) { show(at + step); }
+    function toPart(i) {
+      for (var k = 0; k < spreads.length; k++) {
+        if (spreads[k].part === i) { show(k); return; }
+      }
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { toPart(+t.dataset.go); });
+    });
+    [].slice.call(book.querySelectorAll('.book__turn')).forEach(function (b2) {
+      b2.addEventListener('click', function () { go(+b2.dataset.step); });
+    });
 
     addEventListener('keydown', function (e) {
-      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.metaKey || e.ctrlKey) return;
-      if (e.key === 'ArrowRight') open(at + (rtl ? -1 : 1));
-      else if (e.key === 'ArrowLeft') open(at + (rtl ? 1 : -1));
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') || e.metaKey || e.ctrlKey) return;
+      if (e.key === 'ArrowRight') go(rtl ? -1 : 1);
+      else if (e.key === 'ArrowLeft') go(rtl ? 1 : -1);
       else return;
       e.preventDefault();
     });
@@ -1057,12 +1113,16 @@
       if (sx === null) return;
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
-      if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;    /* a scroll, not a turn */
-      open(at + ((dx < 0) === rtl ? -1 : 1));
+      if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;   /* a scroll, not a turn */
+      go((dx < 0) === rtl ? -1 : 1);
     }, { passive: true });
 
-    var m = (location.hash || '').match(/^#part-(\d+)$/);
-    open(m ? Math.min(leaves.length, parseInt(m[1], 10)) - 1 : 0, 'first');
+    var timer;
+    addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(cast, 180); });
+    addEventListener('load', function () { setTimeout(cast, 60); });
+    cast();
+    var hm = (location.hash || '').match(/^#part-(\d+)$/);
+    if (hm) toPart(Math.min(leaves.length - 1, parseInt(hm[1], 10)));
   }
 
 })();

@@ -697,30 +697,21 @@ export function renderPage(data, page) {
          other. A leaf with nothing to look at keeps the facing page blank. */
       const SHOWN = new Set(['youtube', 'vimeo', 'embed', 'image', 'pair', 'gallery',
                              'video', 'audio', 'widget', 'carousel', 'html']);
-      const sheets = all.map((l, i) => {
-        if (l.cover) {
-          return `<section class="leaf leaf--cover" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
+      /* The cover lies over the whole board, outside the window of the sheet,
+         so opening the book does not shift anything underneath it. */
+      const coverSheet = `<section class="leaf leaf--cover" data-leaf="0" aria-label="${esc(cover.label)}">
       <span class="cover__rule" aria-hidden="true"></span>
       <h2 class="cover__title">${esc(page.title)}</h2>
       ${page.description ? `<p class="cover__sub">${esc(page.description)}</p>` : ''}
       <p class="cover__by">${esc(data.site.name || '')}</p>
     </section>`;
-        }
-        const shown = l.blocks.filter(b => SHOWN.has(b.type));
-        const read = l.blocks.filter(b => !SHOWN.has(b.type));
-        const first = shown.length ? shown : read;
-        const second = shown.length ? read : [];
-        return `<section class="leaf" data-leaf="${i}"${i ? ' hidden' : ''} aria-label="${esc(l.label)}">
-      <div class="page page--first">
-        ${first.map(html).join('\n        ')}
-        <span class="leaf__no" aria-hidden="true">${i * 2 - 1}</span>
-      </div>
-      <div class="page page--second">
-        ${second.map(html).join('\n        ')}
-        <span class="leaf__no" aria-hidden="true">${i * 2}</span>
-      </div>
-    </section>`;
-      }).join('\n    ');
+      /* The text runs on: it fills the page the reader meets first, carries
+         over to the facing page and, if there is more, onto the next spread.
+         The browser does the setting, in columns the width of a page. */
+      const sheets = leaves.map((l, i) =>
+        `<section class="leaf" data-leaf="${i + 1}" hidden aria-label="${esc(l.label)}">
+      ${l.blocks.map(html).join('\n      ')}
+    </section>`).join('\n    ');
       const fwd = rtl ? 'left' : 'right', back = rtl ? 'right' : 'left';
       return `<div class="book" data-rtl="${rtl ? '1' : '0'}" data-leaves="${all.length}">
     <div class="book__vol">
@@ -731,6 +722,9 @@ export function renderPage(data, page) {
         <div class="book__sheet">
     ${sheets}
         </div>
+    ${coverSheet}
+        <span class="book__no book__no--first" aria-hidden="true"></span>
+        <span class="book__no book__no--second" aria-hidden="true"></span>
         <div class="book__spine" aria-hidden="true"></div>
         <button type="button" class="book__turn book__turn--${fwd}" data-step="1"
           aria-label="${rtl ? 'הדף הבא' : 'Next page'}" title="${rtl ? 'הדף הבא' : 'Next page'}">

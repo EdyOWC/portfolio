@@ -2041,26 +2041,9 @@ body[data-theme="magic"] .foot { position: relative; z-index: 1; }
 .book__tab[aria-current="true"] {
   color: var(--book-paper); background: var(--ink); border-color: var(--ink);
 }
-.book__sheet { transform-style: preserve-3d; }
-.leaf {
-  position: relative; min-height: 34vh; padding-bottom: 2.4rem;
-  transform-origin: left center;
-  animation: leaf-turn .5s cubic-bezier(.26,.72,.3,1) both;
-}
-.book[data-rtl="1"] .leaf { transform-origin: right center; }
-.leaf[hidden] { display: none; }
-@keyframes leaf-turn {
-  from { opacity: .12; transform: rotateY(var(--turn, -20deg)); }
-  to   { opacity: 1;   transform: rotateY(0deg); }
-}
-/* the page number, where a book keeps it */
-.leaf__no {
-  position: absolute; bottom: .2rem; left: 50%; transform: translateX(-50%);
-  font-size: .8rem; color: var(--ink-3); letter-spacing: .14em;
-}
-.leaf__no::before { content: "— "; }
-.leaf__no::after  { content: " —"; }
-@media (prefers-reduced-motion: reduce) { .leaf { animation: none; } }
+.book__no::before { content: "— "; }
+.book__no::after  { content: " —"; }
+@media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
 .book__foot {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   margin-top: 1.1rem;
@@ -2099,9 +2082,8 @@ body[data-theme="magic"] .book__count b { color: rgba(0,0,0,.85); }
 /* ---- the cover ----
    Grained leather, a blind-stamped rule and the title pressed into it. */
 .leaf--cover {
-  margin: calc(-1 * clamp(1.4rem, 3.2vw, 2.8rem)) calc(-1 * clamp(1.3rem, 3.4vw, 3rem));
-  padding: clamp(4rem, 12vw, 7.5rem) clamp(2rem, 6vw, 4.5rem) clamp(3.4rem, 9vw, 6rem);
-  min-height: 56vh; display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(2rem, 6vw, 4rem) clamp(2rem, 6vw, 4.5rem);
+  display: flex; flex-direction: column; justify-content: center;
   text-align: center; border-radius: inherit;
   background:
     radial-gradient(120% 80% at 30% 10%, rgba(255,255,255,.10), rgba(0,0,0,0) 55%),
@@ -2133,7 +2115,7 @@ body[data-theme="magic"] .book__count b { color: rgba(0,0,0,.85); }
 
 /* ---- turning, from the edges of the sheet ---- */
 .book__turn {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
   width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer;
   display: grid; place-items: center; font-size: 1.5rem; line-height: 1;
   color: var(--ink); background: rgba(255,255,255,.5);
@@ -2164,35 +2146,71 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   .book__turn--left { left: 4px; } .book__turn--right { right: 4px; }
 }
 
-/* a closed book shows no contents: the cover fills the boards */
-.book[data-at="0"] .book__tabs { display: none; }
-.book[data-at="0"] .book__paper { padding: 0; }
-.book[data-at="0"] .leaf--cover { margin: 0; }
+/* a closed book shows no contents, but the sheet underneath keeps its place
+   so nothing jumps when the cover opens */
+.book[data-at="0"] .book__tabs { visibility: hidden; }
 .book .leaf--cover .cover__title {
   font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 600; border: 0; padding: 0;
   max-width: none; text-align: center;
 }
 .book .leaf--cover .cover__sub, .book .leaf--cover .cover__by { max-width: 34ch; }
 
-/* ---- the spread ---- */
+/* ---- the spread ----
+   The sheet is a window two pages wide and a page tall. The part inside it is
+   set in columns the width of a page, so the words fill one page, carry to the
+   facing page and run on to the next spread. Turning slides the column run. */
+.book__sheet {
+  position: relative; overflow: hidden;
+  /* a page short enough that the whole spread, and the buttons on it,
+     stay in view without scrolling */
+  height: var(--pageH, clamp(340px, calc(100vh - 320px), 800px));
+}
 .leaf {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(2.6rem, 7vw, 5.5rem);
-  align-items: stretch;
+  height: 100%;
+  column-count: 2;
+  column-gap: var(--colgap, 4rem);
+  column-fill: auto;
+  transition: transform .5s cubic-bezier(.26,.72,.3,1);
+  animation: none;
 }
 .book[data-rtl="1"] .leaf { direction: rtl; }
-.leaf--cover { display: flex; }                 /* the cover is one board */
-.page { position: relative; min-height: 40vh; padding-bottom: 2.2rem; }
-.page > * { max-width: none; margin-inline: auto; }
-.page > p, .page > ul, .page > ol, .page > h2, .page > h3, .page > blockquote { max-width: 46ch; }
-.page--second:empty::after {                    /* a blank facing page */
-  content: ""; display: block; height: 40vh;
+.leaf[hidden] { display: none; }
+.leaf > * { max-width: none; margin-inline: 0; }
+.leaf > p, .leaf > ul, .leaf > ol, .leaf > blockquote { max-width: none; }
+.leaf > h2, .leaf > h3, .leaf > figure, .leaf > .gate, .leaf > .wide, .leaf > .sound {
+  break-inside: avoid;
+}
+.leaf > h2, .leaf > h3 { break-after: avoid; }
+.leaf > :first-child { margin-top: 0; }
+/* the page numbers sit on the sheet, not in the run of text */
+.book__no {
+  position: absolute; bottom: calc(clamp(1.4rem, 3.2vw, 2.6rem) - 1.5rem);
+  font-size: .8rem; color: var(--ink-3); letter-spacing: .14em;
+}
+.book__no--first { right: 28%; }
+.book__no--second { left: 28%; }
+.book[data-rtl="0"] .book__no--first { right: auto; left: 28%; }
+.book[data-rtl="0"] .book__no--second { left: auto; right: 28%; }
+.book__no:empty { display: none; }
+/* the cover lies over the whole board */
+.leaf--cover {
+  position: absolute; inset: 0; z-index: 4; display: flex; column-count: 1; height: auto;
+  margin: 0; border-radius: 10px;
 }
 @media (max-width: 860px) {
-  .leaf { grid-template-columns: 1fr; gap: 1.4rem; }
-  .page { min-height: 0; }
-  .page--second:empty { display: none; }
-  .book__spine { display: none; }
+  .book__sheet { height: auto; overflow: visible; min-height: 40vh; }
+  .leaf { height: auto; column-count: 1; transform: none !important; }
+  .book__spine, .book__no { display: none; }
+  /* one page at a time, and a cover with a cover's heft */
+  .leaf--cover {
+    position: static; min-height: 52vh;
+    margin: calc(-1 * clamp(1.4rem, 3.2vw, 2.8rem)) calc(-1 * clamp(1.3rem, 3.4vw, 3rem));
+  }
+  .book[data-at="0"] .book__tabs { display: none; }
+  .book[data-at="0"] .book__sheet { min-height: 0; }
+  .book__turn { width: 40px; height: 40px; font-size: 1.25rem; }
+  .book__turn--left { left: -6px; }
+  .book__turn--right { right: -6px; }
 }
 /* inside the covers a video is a plate on the page, with no toolbar under it */
 .book .gate__bar { display: none; }
