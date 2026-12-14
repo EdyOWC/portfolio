@@ -1759,7 +1759,8 @@
       ],
       "cover": "assets/img/diary-rokus-basilisk-1.jpg",
       "hideDesc": true,
-      "fx": "chains"
+      "fx": "chains",
+      "opener": false
     }
   ],
   "redirects": [

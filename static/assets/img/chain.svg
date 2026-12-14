@@ -1,24 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="104" viewBox="0 0 48 104">
-  <!-- One repeating length of chain: a link seen flat, a link seen edge on.
-       Stacked by background-repeat, it reads as a chain of any length. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="120" viewBox="0 0 64 120">
+  <!-- One repeat of welded steel chain: a link face on, then a link turned
+       ninety degrees, overlapping the way real links do. Stacked by
+       background-repeat it becomes a chain of any length.
+       Each bar is drawn as a dark edge, the round of the steel, and a
+       specular line just inside it. That is what makes it read as metal
+       rather than as an outline. -->
   <defs>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0"    stop-color="#2B2E33"/>
-      <stop offset="0.28" stop-color="#8C9199"/>
-      <stop offset="0.46" stop-color="#C8CCD2"/>
-      <stop offset="0.62" stop-color="#7A7F87"/>
-      <stop offset="1"    stop-color="#23262A"/>
+    <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.00" stop-color="#23272C"/>
+      <stop offset="0.22" stop-color="#8E959E"/>
+      <stop offset="0.44" stop-color="#EDF1F6"/>
+      <stop offset="0.60" stop-color="#A7AEB7"/>
+      <stop offset="0.82" stop-color="#4C525A"/>
+      <stop offset="1.00" stop-color="#1B1E22"/>
     </linearGradient>
-    <linearGradient id="steel2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0"    stop-color="#202327"/>
-      <stop offset="0.34" stop-color="#6E737B"/>
-      <stop offset="0.52" stop-color="#AEB3BA"/>
-      <stop offset="0.7"  stop-color="#5F646C"/>
-      <stop offset="1"    stop-color="#1C1F23"/>
+    <linearGradient id="steelV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.00" stop-color="#1C1F23"/>
+      <stop offset="0.26" stop-color="#7C838C"/>
+      <stop offset="0.48" stop-color="#E6EBF1"/>
+      <stop offset="0.66" stop-color="#858C95"/>
+      <stop offset="1.00" stop-color="#191C20"/>
     </linearGradient>
+
+    <g id="flat">
+      <rect x="-22" y="-36" width="44" height="72" rx="22"
+            fill="none" stroke="#0A0C0F" stroke-width="15"/>
+      <rect x="-22" y="-36" width="44" height="72" rx="22"
+            fill="none" stroke="url(#steelH)" stroke-width="11.5"/>
+      <rect x="-23.5" y="-37.5" width="47" height="75" rx="23.5"
+            fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.30"/>
+      <rect x="-20.5" y="-34.5" width="41" height="69" rx="20.5"
+            fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22"/>
+    </g>
+
+    <g id="edge">
+      <rect x="-10.5" y="-36" width="21" height="72" rx="10.5"
+            fill="none" stroke="#0A0C0F" stroke-width="13"/>
+      <rect x="-10.5" y="-36" width="21" height="72" rx="10.5"
+            fill="none" stroke="url(#steelV)" stroke-width="10.5"/>
+      <rect x="-11" y="-37.5" width="22" height="75" rx="11"
+            fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.26"/>
+    </g>
   </defs>
-  <ellipse cx="24" cy="26" rx="15" ry="25"
-           fill="none" stroke="url(#steel)" stroke-width="7"/>
-  <ellipse cx="24" cy="78" rx="7.5" ry="25"
-           fill="none" stroke="url(#steel2)" stroke-width="7"/>
+
+  <!-- the turned links go down first, the flat ones over them, so each
+       oval reads whole and the chain reads as links through links -->
+  <use href="#edge" x="32" y="0"/>
+  <use href="#edge" x="32" y="120"/>
+  <use href="#flat" x="32" y="60"/>
 </svg>

@@ -255,6 +255,14 @@ a { color: inherit; }
 .prose p:last-child { margin-bottom: 0; }
 .prose a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: .16em; }
 .prose a:hover { color: var(--mark); text-decoration-color: var(--mark); }
+/* A link set in bold is one the writer wants seen: it takes the accent
+   colour and a solid rule under it. */
+.prose a strong { color: var(--mark); font-weight: 600; }
+.prose a:has(strong) {
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
 .prose[dir="rtl"] { font-family: var(--he); text-align: right; }
 
 .lede { font-size: var(--step-2); font-weight: 300; line-height: 1.32; letter-spacing: -.014em; max-width: 28ch !important; }
@@ -1724,10 +1732,10 @@ body.rtl-page .crumb { display: block; width: fit-content; }
    ========================================================= */
 
 body[data-fx="chains"] .chain {
-  position: fixed; top: -40px; bottom: -80px; width: 48px;
+  position: fixed; top: -60px; bottom: -90px; width: 64px;
   background: url('../assets/img/chain.svg') repeat-y top center;
-  background-size: 48px 104px;
-  opacity: .42; z-index: 0; pointer-events: none;
+  background-size: 64px 120px;
+  opacity: .62; z-index: 0; pointer-events: none;
   transform-origin: 50% 0;
   filter: drop-shadow(2px 0 6px rgba(0,0,0,.55));
 }
