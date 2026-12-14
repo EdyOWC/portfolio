@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" width="120" height="168">
+<rect x="1.2" y="1.2" width="117.6" height="165.6" rx="9" fill="#FBFAF7" stroke="#CFC9BE" stroke-width="1.6"/>
+<g><text x="10" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#D21B29">K</text><path d="M50 92 C50 92 14 66 14 40 C14 24 26 14 38 14 C45 14 50 20 50 24 C50 20 55 14 62 14 C74 14 86 24 86 40 C86 66 50 92 50 92 Z" fill="#D21B29" transform="translate(19,38) scale(0.190) translate(-50,-50)"/></g>
+<g transform="rotate(180 60.0 84.0)"><text x="10" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" fill="#D21B29">K</text><path d="M50 92 C50 92 14 66 14 40 C14 24 26 14 38 14 C45 14 50 20 50 24 C50 20 55 14 62 14 C74 14 86 24 86 40 C86 66 50 92 50 92 Z" fill="#D21B29" transform="translate(19,38) scale(0.190) translate(-50,-50)"/></g>
+<rect x="20" y="30" width="80" height="108" rx="5" fill="none" stroke="#CFC9BE" stroke-width="1.2"/>
+<path d="M50 92 C50 92 14 66 14 40 C14 24 26 14 38 14 C45 14 50 20 50 24 C50 20 55 14 62 14 C74 14 86 24 86 40 C86 66 50 92 50 92 Z" fill="#D21B29" transform="translate(60.0,84.0) scale(0.740) translate(-50,-50)"/>
+<text x="60.0" y="100.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#FBFAF7" stroke="#D21B29" stroke-width="1.1">K</text>
+</svg>

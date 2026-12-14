@@ -1755,7 +1755,7 @@ body.rtl-page .crumb { display: block; width: fit-content; }
    everything, untouchable, and absent for anyone who asks for less motion.
    ========================================================= */
 
-body[data-fx="chains"] .chain {
+body[data-fx~="chains"] .chain {
   position: fixed; top: -60px; bottom: -90px; width: 64px;
   background: url('../assets/img/chain.png') repeat-y top center;
   background-size: 64px 120px;
@@ -1763,31 +1763,31 @@ body[data-fx="chains"] .chain {
   transform-origin: 50% 0;
   filter: drop-shadow(2px 0 6px rgba(0,0,0,.55));
 }
-body[data-fx="chains"] .chain--l { left: 0;  animation: swing-l 9s ease-in-out infinite alternate; }
-body[data-fx="chains"] .chain--r { right: 0; animation: swing-r 11s ease-in-out infinite alternate; }
+body[data-fx~="chains"] .chain--l { left: 0;  animation: swing-l 9s ease-in-out infinite alternate; }
+body[data-fx~="chains"] .chain--r { right: 0; animation: swing-r 11s ease-in-out infinite alternate; }
 /* Once the script takes over, the chain is built link by link: each one hangs
    from the one above and turns a little against it, so the swing travels the
    whole length instead of pivoting at the ceiling. */
-body[data-fx="chains"].chains-live .chain { animation: none; background: none; transform: none; }
-body[data-fx="chains"] .chain .lnk {
+body[data-fx~="chains"].chains-live .chain { animation: none; background: none; transform: none; }
+body[data-fx~="chains"] .chain .lnk {
   position: absolute; top: 0; left: 0; width: 64px; height: 120px;
   background: url('../assets/img/chain.png') repeat-y top center;
   background-size: 64px 120px;
   transform-origin: 50% 0; transform: rotate(var(--sw, 0deg));
   will-change: transform;
 }
-body[data-fx="chains"] .chain .lnk .lnk { top: 120px; }
+body[data-fx~="chains"] .chain .lnk .lnk { top: 120px; }
 @keyframes swing-l { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
 @keyframes swing-r { from { transform: rotate(1.8deg); }  to { transform: rotate(-1.5deg); } }
 
 /* the words sit in front of the ironwork */
-body[data-fx="chains"] .mast,
-body[data-fx="chains"] main,
-body[data-fx="chains"] .foot { position: relative; z-index: 1; }
+body[data-fx~="chains"] .mast,
+body[data-fx~="chains"] main,
+body[data-fx~="chains"] .foot { position: relative; z-index: 1; }
 
-@media (max-width: 1150px) { body[data-fx="chains"] .chain { display: none; } }
+@media (max-width: 1150px) { body[data-fx~="chains"] .chain { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  body[data-fx="chains"] .chain { animation: none; }
+  body[data-fx~="chains"] .chain { animation: none; }
 }
 
 
@@ -1795,7 +1795,7 @@ body[data-fx="chains"] .foot { position: relative; z-index: 1; }
    Popcorn: now and then a kernel flies in and settles on the
    top edge of a picture. The pointer can sweep it off.
    ========================================================= */
-body[data-fx="popcorn"] .article figure { position: relative; }
+body[data-fx~="popcorn"] .article figure { position: relative; }
 img.kernel, .shot img.kernel, .beside__fig img.kernel, .pair img.kernel {
   position: absolute; width: 26px; height: 26px; max-width: none; z-index: 4; left: 0; top: 0;
   border-radius: 0; background: none; box-shadow: none;
@@ -1805,10 +1805,88 @@ img.kernel, .shot img.kernel, .beside__fig img.kernel, .pair img.kernel {
 @media (max-width: 760px) { img.kernel { width: 20px; height: 20px; } }
 /* no card, no corner, no shadow behind a kernel, whatever the theme paints
    on the pictures it lands on */
-body[data-fx="popcorn"] .article img.kernel {
+body[data-fx~="popcorn"] .article img.kernel {
   background: none; border-radius: 0; box-shadow: none;
   width: 26px; height: 26px; max-width: none;
 }
 @media (max-width: 760px) {
-  body[data-fx="popcorn"] .article img.kernel { width: 20px; height: 20px; }
+  body[data-fx~="popcorn"] .article img.kernel { width: 20px; height: 20px; }
+}
+
+
+/* =========================================================
+   Magic: the blue of the original page, with thick smoke
+   rising off the bottom of the screen and thinning as it goes.
+   ========================================================= */
+body[data-theme="magic"] {
+  --paper:   #273CFA;
+  --paper-2: #1F31D8;
+  --paper-3: #1B2BBE;
+  --stage:   #1B2BBE;
+  --wash:    #2E42FF;
+  --ink:     #FFFFFF;
+  --ink-2:   rgba(255,255,255,.86);
+  --ink-3:   rgba(255,255,255,.66);
+  --rule:    rgba(255,255,255,.30);
+  --rule-2:  rgba(255,255,255,.46);
+  --off:     rgba(255,255,255,.07);
+  --mark:    #FF5A5A;
+  background: #273CFA;
+  color: var(--ink);
+}
+body[data-theme="magic"]::before { background: #273CFA; }
+body[data-theme="magic"]::after { content: none; }
+body[data-theme="magic"] .mast {
+  background: rgba(31,49,216,.82); border-bottom: 1px solid var(--rule);
+}
+body[data-theme="magic"] .mast__name { color: #FFFFFF; }
+body[data-theme="magic"] .mast__nav a { color: var(--ink-2); }
+body[data-theme="magic"] .mast__nav a:hover,
+body[data-theme="magic"] .mast__nav a[aria-current="page"] { color: #FFFFFF; border-bottom-color: var(--mark); }
+body[data-theme="magic"] .nav__menu { background: #1F31D8; border-color: var(--rule); }
+body[data-theme="magic"] .prose { color: var(--ink-2); }
+body[data-theme="magic"] .prose a { color: #FFFFFF; text-decoration-color: var(--mark); }
+body[data-theme="magic"] .prose a:hover { color: var(--mark); }
+body[data-theme="magic"] .article h2 { border-bottom-color: var(--rule-2); }
+body[data-theme="magic"] li::marker { color: var(--mark); }
+body[data-theme="magic"] .shot img, body[data-theme="magic"] .pair img { background: rgba(255,255,255,.06); }
+body[data-theme="magic"] .shot video { background: rgba(255,255,255,.06); }
+body[data-theme="magic"] .tile__frame { background: #1F31D8; }
+body[data-theme="magic"] .foot { background: rgba(27,43,190,.75); border-top: 1px solid var(--rule); }
+body[data-theme="magic"] .gate, body[data-theme="magic"] .embed { background: #1F31D8; border-color: var(--rule); }
+body[data-theme="magic"] .btn, body[data-theme="magic"] .gate__go {
+  background: #FFFFFF; color: #273CFA; border-color: #FFFFFF;
+}
+body[data-theme="magic"] .credits { border-top-color: var(--rule-2); }
+
+/* the smoke itself: three sheets of it, each drifting up at its own pace */
+.smoke { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.smoke span {
+  position: absolute; left: -15%; right: -15%; top: -40%; bottom: -40%;
+  background-image: url('../assets/img/smoke-tile.png');
+  background-repeat: repeat;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.26) 70%, transparent 96%);
+          mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.26) 70%, transparent 96%);
+}
+.smoke span:nth-child(1) { background-size: 1100px 1100px; opacity: .42; animation: smoke-up 71s linear infinite; }
+.smoke span:nth-child(2) { background-size: 760px 760px;  opacity: .30; animation: smoke-up2 47s linear infinite; }
+.smoke span:nth-child(3) { background-size: 1500px 1500px; opacity: .24; animation: smoke-up3 103s linear infinite; }
+@keyframes smoke-up  { from { transform: translate3d(0,0,0) }        to { transform: translate3d(-40px,-1100px,0) } }
+@keyframes smoke-up2 { from { transform: translate3d(0,0,0) }        to { transform: translate3d(55px,-760px,0) } }
+@keyframes smoke-up3 { from { transform: translate3d(0,0,0) }        to { transform: translate3d(-25px,-1500px,0) } }
+@media (prefers-reduced-motion: reduce) { .smoke span { animation: none; } }
+
+/* everything the reader reads sits in front of the smoke */
+body[data-theme="magic"] .mast,
+body[data-theme="magic"] main,
+body[data-theme="magic"] .foot { position: relative; z-index: 1; }
+
+
+/* the cards themselves fall on their own layer, clear of the words */
+.rain { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.rain .card {
+  position: absolute; left: 0; top: 0; display: block; height: auto;
+  filter: drop-shadow(0 6px 14px rgba(8,12,60,.45));
+  will-change: transform, opacity;
 }

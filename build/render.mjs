@@ -441,7 +441,12 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
     ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).join(' ')}"` : ''
 }${bg ? ` style="--bg:url('${esc(u(bg))}')${veil ? `;--veil:${esc(veil)}` : ''}${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>${
-  fx === 'chains' ? '\n<div class="chain chain--l" aria-hidden="true"></div><div class="chain chain--r" aria-hidden="true"></div>' : ''}`;
+  /^|\s/.test(fx) && (' ' + fx + ' ').indexOf(' chains ') > -1
+    ? '\n<div class="chain chain--l" aria-hidden="true"></div><div class="chain chain--r" aria-hidden="true"></div>' : ''}${
+  (' ' + fx + ' ').indexOf(' smoke ') > -1
+    ? '\n<div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>' : ''}${
+  (' ' + fx + ' ').indexOf(' cards ') > -1
+    ? '\n<div class="rain" aria-hidden="true"></div>' : ''}`;
 }
 
 function mast(data, current) {

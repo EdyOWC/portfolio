@@ -453,7 +453,8 @@
      the trace answers a drag or a scroll. Nothing at all if motion is
      unwelcome.
      ------------------------------------------------------------------ */
-  if (document.body.dataset.fx === 'punch'
+  var FX = ' ' + (document.body.dataset.fx || '') + ' ';
+  if (FX.indexOf(' punch ') > -1
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
     var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -597,7 +598,7 @@
      it. A knock at the top travels down the line, so the whole length moves
      and the ends lag behind, the way hanging iron does. Scrolling drags on
      it, a click knocks it, and otherwise it keeps a slow breath of its own. */
-  if (document.body.dataset.fx === 'chains'
+  if (FX.indexOf(' chains ') > -1
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var chains = [].slice.call(document.querySelectorAll('.chain'));
     if (chains.length && matchMedia('(min-width: 1151px)').matches) {
@@ -680,7 +681,7 @@
      shoves a kernel along it, and because the kernel has weight, a slow nudge
      moves it an inch and a fast swipe sends it off the end, where it falls.
      One at a time, never a shower. */
-  if (document.body.dataset.fx === 'popcorn'
+  if (FX.indexOf(' popcorn ') > -1
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var figs = [].slice.call(document.querySelectorAll('.article figure'))
       .filter(function (f) {
@@ -880,6 +881,96 @@
       } else figs.forEach(want);
 
 
+    }
+  }
+
+
+  /* ---------- the deck ----------
+     The cards counted in the frame table fall past the reader as the page
+     moves, down the clear ground either side of the column of text. Scrolling
+     is what deals them, and the seven of diamonds turns up more than its share,
+     which is the whole point of the piece. */
+  if (FX.indexOf(' cards ') > -1
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var rain = document.querySelector('.rain');
+    var column = document.querySelector('.article');
+    if (rain && column && matchMedia('(min-width: 1000px)').matches) {
+      var DECK = ['7S','QD','5C','7C','KD','5S','2D','KH','4S','9D','9S','3S','8C','2C','9H','QS','JC','10C',
+                  '7D','7D','7D','7D','7D'];     /* the trick card, more often */
+      var cssLink = document.querySelector('link[rel="stylesheet"][href*="site.css"]');
+      var ROOT = cssLink ? cssLink.getAttribute('href').replace(/assets\/site\.css.*$/, '') : '';
+      var falling = [], lastY = scrollY, since = 0, side = Math.random() < 0.5, spinning = false;
+
+      /* the clear ground is whatever the words and pictures do not use */
+      function occupied() {
+        var l = Infinity, r = 0;
+        [].slice.call(column.children).forEach(function (el) {
+          var m = el.tagName === 'FIGURE' ? el.querySelector('img, video') : null;
+          var box = (m || el).getBoundingClientRect();
+          if (box.width < 40 || box.bottom < -200 || box.top > innerHeight + 200) return;
+          l = Math.min(l, box.left); r = Math.max(r, box.right);
+        });
+        if (l === Infinity) { var c = column.getBoundingClientRect(); l = c.left; r = c.right; }
+        return { left: l, right: r };
+      }
+
+      function deal(pace) {
+        if (falling.length > 13) return;
+        var box = occupied();
+        var w = 48 + Math.random() * 40, h = w * 1.4;
+        var band = side ? [-w * 0.35, Math.max(-w * 0.35, box.left - w - 14)]
+                        : [box.right + 10, innerWidth - w * 0.65];
+        side = !side;
+        if (band[1] <= band[0]) return;
+        var el = document.createElement('img');
+        el.className = 'card';
+        el.src = ROOT + 'assets/img/cards/' + DECK[Math.floor(Math.random() * DECK.length)] + '.svg';
+        el.alt = '';
+        el.style.width = w.toFixed(0) + 'px';
+        rain.appendChild(el);
+        falling.push({
+          el: el, w: w, h: h,
+          x: band[0] + Math.random() * (band[1] - band[0]),
+          y: -h - Math.random() * 120,
+          vy: 1.1 + Math.random() * 1.3 + pace * 0.25,
+          sway: 0.5 + Math.random() * 1.1, ph: Math.random() * 6.28,
+          rot: Math.random() * 360, spin: (Math.random() - 0.5) * 2.4,
+          tilt: Math.random() * 6.28, tsp: 0.012 + Math.random() * 0.02
+        });
+        spin();
+      }
+
+      function spin() {
+        if (spinning) return;
+        spinning = true;
+        var t0 = performance.now();
+        (function frame(t) {
+          var s = Math.min(34, t - t0) / 16.7; t0 = t;
+          falling = falling.filter(function (c) {
+            c.y += c.vy * s * (1 + drag * 0.5);
+            c.ph += 0.016 * s; c.rot += c.spin * s; c.tilt += c.tsp * s;
+            var x = c.x + Math.sin(c.ph) * c.sway * 9;
+            /* a card turning over catches the light edge on */
+            var flat = Math.abs(Math.cos(c.tilt));
+            c.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate('
+              + c.rot.toFixed(1) + 'deg) scaleX(' + (0.25 + 0.75 * flat).toFixed(3) + ')';
+            c.el.style.opacity = (0.5 + 0.45 * flat).toFixed(2);
+            if (c.y > innerHeight + c.h) { c.el.remove(); return false; }
+            return true;
+          });
+          drag *= Math.pow(0.90, s);
+          if (falling.length) requestAnimationFrame(frame); else spinning = false;
+        })(t0);
+      }
+
+      /* scrolling deals them, and a fast scroll hurries the ones in the air */
+      var drag = 0;
+      addEventListener('scroll', function () {
+        var d = scrollY - lastY; lastY = scrollY;
+        since += Math.abs(d);
+        drag = Math.min(2.6, drag + Math.abs(d) * 0.012);
+        while (since > 230) { since -= 230; deal(Math.min(3, Math.abs(d) / 14)); }
+      }, { passive: true });
     }
   }
 

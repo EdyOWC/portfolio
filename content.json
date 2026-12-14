@@ -1689,7 +1689,9 @@
       ],
       "cover": "assets/img/diary-crafting-cinematic-magic.jpg",
       "coverPos": "82% 72%",
-      "hideDesc": true
+      "hideDesc": true,
+      "theme": "magic",
+      "fx": "smoke cards"
     },
     {
       "slug": "how-to-watch-a-film",
