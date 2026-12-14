@@ -12,7 +12,7 @@ Let's start with a big screen, so we can examine all the small details. Let's ma
 
 @image assets/img/htw-coffey.mp4 =560 | The Green Mile
 
-@aside right assets/img/htw-popcorn.png =260
+@aside right assets/img/htw-popcorn-2.png =260
 
 I once heard that during the Great Depression, theatres that served popcorn survived and those that didn't had to shut down. If this is true, I am sure that going to the film in the past was as loud as it is today. Excited viewers who talk or cheer while watching were always along film history, from Tarantino's testimony in his local childhood cinema to the stereotypes about Asian audiences. So maybe it is historically wrong to say that there was a time when the experience of film watching was perfect. But can we try to set rules to make it perfect?
 

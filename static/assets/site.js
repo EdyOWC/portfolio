@@ -683,10 +683,7 @@
   if (document.body.dataset.fx === 'popcorn'
       && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var figs = [].slice.call(document.querySelectorAll('.article figure'))
-      .filter(function (f) {
-        var m = f.querySelector('img, video');
-        return m && !/htw-popcorn\.png$/.test(m.getAttribute('src') || '');
-      });
+      .filter(function (f) { return f.querySelector('img, video'); });
 
     if (figs.length) {
       var SIZE = function () { return innerWidth < 760 ? 20 : 26; };
@@ -702,22 +699,25 @@
         return el;
       }
 
+      /* the top edge is the ledge, so that is the line that has to be on screen */
       function inView(f) {
         var r = f.getBoundingClientRect();
-        return r.top > 70 && r.bottom < innerHeight - 40 && r.width > 90;
+        return r.top > 60 && r.top < innerHeight - 90 && r.width > 90;
       }
 
       function land(fig) {
         var m = fig.querySelector('img, video');
         var src = m.getAttribute('src') || '';
-        var w = fig.clientWidth, size = SIZE();
+        /* the ledge is the picture's own top edge, not the figure box around it */
+        var w = m.offsetWidth || fig.clientWidth, mo = m.offsetLeft || 0, size = SIZE();
         var frac = /scorsese-irishman-headline/.test(src) ? 0.80
+                 : /htw-popcorn/.test(src) ? 0.34 + Math.random() * 0.3     /* on the mound */
                  : 0.18 + Math.random() * 0.64;
-        var lx = w * frac - size / 2, ly = -size + 4;
-        var sx = w + 90 + Math.random() * 70, sy = ly - 150 - Math.random() * 70;
+        var lx = mo + w * frac - size / 2, ly = (m.offsetTop || 0) - size + 4;
+        var sx = mo + w + 90 + Math.random() * 70, sy = ly - 150 - Math.random() * 70;
         var cxp = (sx + lx) / 2, cyp = Math.min(sy, ly) - 70;
 
-        var el = make(); fig.appendChild(el); flying++;
+        var el = make(); fig.appendChild(el); flying++; fig.__hasK = true;
         var t0 = performance.now(), dur = 1150 + Math.random() * 450;
         var spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 300);
         var rest = Math.random() * 24 - 12;
@@ -731,8 +731,9 @@
           if (k < 1) requestAnimationFrame(fly);
           else {
             flying--;
-            live.push({ el: el, fig: fig, x: lx, y: ly, vx: 0, rot: rest,
-                        size: size, mass: 0.85 + Math.random() * 0.3, fell: false });
+            live.push({ el: el, fig: fig, x: lx, y: ly, vx: 0, rot: rest, size: size,
+                        left: mo, right: mo + w,
+                        mass: 0.85 + Math.random() * 0.3, fell: false });
           }
         })(t0);
       }
@@ -741,15 +742,14 @@
         if (k.fell) {                                   /* off the ledge, in the air */
           k.vy += 0.52 * s; k.x += k.vx * s; k.y += k.vy * s; k.rot += k.spin * s;
           k.el.style.transform = 'translate(' + k.x.toFixed(1) + 'px,' + k.y.toFixed(1) + 'px) rotate(' + k.rot.toFixed(1) + 'deg)';
-          if (k.y > innerHeight + 60) { k.el.remove(); return false; }
+          if (k.y > innerHeight + 60) { k.el.remove(); k.fig.__hasK = false; return false; }
           return true;
         }
         if (Math.abs(k.vx) > 0.04) {
           k.x += k.vx * s;
           k.rot += k.vx * 2.6 * s;                      /* it rolls as it goes */
           k.vx *= Math.pow(0.90, s);
-          var w = k.fig.clientWidth;
-          if (k.x + k.size < 2 || k.x > w - 2) {        /* past the end of the frame */
+          if (k.x + k.size < k.left + 2 || k.x > k.right - 2) {   /* past the end of the frame */
             var r = k.el.getBoundingClientRect();
             k.el.style.position = 'fixed';
             k.x = r.left; k.y = r.top; k.vy = 0;
@@ -773,9 +773,36 @@
         })(t0);
       }
 
-      /* the pointer carries momentum into whatever it brushes */
+      /* ---- pushing, by mouse or by finger ---- */
+      function drop(k, vy0, spin) {
+        var r = k.el.getBoundingClientRect();
+        k.el.style.position = 'fixed';
+        k.x = r.left; k.y = r.top; k.vy = vy0 || 0;
+        k.spin = spin || (Math.random() - 0.5) * 12;
+        k.fell = true;
+      }
+      function shove(k, dx, dy) {
+        if (k.fell) return;
+        /* a shove cannot throw it faster than the hand that shoved it, so a
+           slow nudge inches it along and a quick swipe sends it off the end */
+        var want = Math.max(-52, Math.min(52, dx)) * 0.92 / k.mass;
+        k.vx = want > 0 ? Math.max(k.vx, want) : Math.min(k.vx, want);
+        if (dy > 7 && Math.abs(dy) > Math.abs(dx)) drop(k, dy * 0.12);   /* swatted down */
+      }
+      function nearest(x, y, reach) {
+        var best = null, bd = reach;
+        live.forEach(function (k) {
+          if (k.fell) return;
+          var r = k.el.getBoundingClientRect();
+          var d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+          if (d < bd) { bd = d; best = k; }
+        });
+        return best;
+      }
+
       var px = null, py = 0;
       addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;            /* fingers are handled below */
         if (px === null) { px = e.clientX; py = e.clientY; return; }
         var dx = e.clientX - px, dy = e.clientY - py;
         px = e.clientX; py = e.clientY;
@@ -786,33 +813,72 @@
           var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
           /* measure to the whole path the pointer took since the last event,
              so a quick swipe does not jump straight over the kernel */
-          var ax = px - dx, ay = py - dy;
-          var len2 = dx * dx + dy * dy;
+          var ax = px - dx, ay = py - dy, len2 = dx * dx + dy * dy;
           var t = len2 ? Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / len2)) : 0;
           if (Math.hypot(cx - (ax + dx * t), cy - (ay + dy * t)) > r.width * 0.8 + 10) return;
-          /* a shove cannot throw it faster than the hand that shoved it, so a
-             slow nudge inches it along and a quick swipe sends it off the end */
-          var want = Math.max(-52, Math.min(52, dx)) * 0.92 / k.mass;
-          k.vx = want > 0 ? Math.max(k.vx, want) : Math.min(k.vx, want);
-          if (dy > 7 && Math.abs(dy) > Math.abs(dx)) {  /* swatted downward */
-            var rr = k.el.getBoundingClientRect();
-            k.el.style.position = 'fixed';
-            k.x = rr.left; k.y = rr.top; k.vy = dy * 0.12;
-            k.spin = (Math.random() - 0.5) * 12; k.fell = true;
-          }
+          shove(k, dx, dy);
         });
         run();
       }, { passive: true });
 
-      (function tick() {
-        setTimeout(function () {
-          if (live.length < 3 && !flying) {
-            var here = figs.filter(inView).filter(function (f) { return !f.querySelector('.kernel'); });
-            if (here.length) land(here[Math.floor(Math.random() * here.length)]);
+      /* A finger gets the same game. The page only stops scrolling while the
+         touch actually started on a kernel, and a tap flicks it off. */
+      if (matchMedia('(pointer: coarse)').matches) {
+        var held = null, tx = 0, ty = 0, travelled = 0;
+        addEventListener('touchstart', function (e) {
+          var t = e.changedTouches[0];
+          held = nearest(t.clientX, t.clientY, 44);
+          tx = t.clientX; ty = t.clientY; travelled = 0;
+        }, { passive: true });
+        addEventListener('touchmove', function (e) {
+          if (!held || held.fell) return;
+          var t = e.touches[0];
+          var dx = t.clientX - tx, dy = t.clientY - ty;
+          tx = t.clientX; ty = t.clientY; travelled += Math.abs(dx) + Math.abs(dy);
+          if (e.cancelable) e.preventDefault();
+          shove(held, dx, dy); run();
+        }, { passive: false });
+        addEventListener('touchend', function () {
+          if (held && !held.fell && travelled < 8) {      /* a tap tips it over */
+            held.vx += (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 3);
+            run();
           }
-          tick();
-        }, 5000 + Math.random() * 9000);
+          held = null;
+        }, { passive: true });
+      }
+
+      /* one picture at a time, with a pause between, so kernels arrive here
+         and there rather than all at once */
+      var queue = [];
+      (function serve() {
+        setTimeout(function () {
+          queue = queue.filter(function (f) { return !f.__hasK; });
+          if (!flying) {
+            /* a picture waiting out of sight keeps its place in the queue */
+            for (var i = 0; i < queue.length; i++) {
+              if (inView(queue[i])) { land(queue.splice(i, 1)[0]); break; }
+            }
+          }
+          serve();
+        }, 900 + Math.random() * 1400);
       })();
+
+      function want(fig) {
+        if (fig.__hasK || queue.indexOf(fig) > -1) return;
+        queue.push(fig);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) want(e.target); });
+        }, { rootMargin: '-8% 0px -14% 0px', threshold: 0.35 });
+        figs.forEach(function (f) { io.observe(f); });
+      } else figs.forEach(want);
+
+      /* a picture whose kernel was swept away gets another one, unhurriedly */
+      setInterval(function () {
+        figs.filter(function (f) { return !f.__hasK && inView(f); }).slice(0, 1).forEach(want);
+      }, 9000);
     }
   }
 
