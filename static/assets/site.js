@@ -1269,3 +1269,35 @@
   }
 
 })();
+
+  /* ---------- what a long look earns ----------
+     Rest the pointer on a marked picture for as long as it asks, and a small
+     file comes down. One per visit, and nothing at all if the browser would
+     rather not: it is a secret, not a feature. */
+  [].slice.call(document.querySelectorAll('[data-hold]')).forEach(function (fig) {
+    var wait = parseInt(fig.dataset.hold, 10) || 4000;
+    var timer = null, given = false;
+
+    function give() {
+      if (given) return;
+      given = true;
+      fig.classList.add('is-given');
+      setTimeout(function () { fig.classList.remove('is-given'); }, 1400);
+      try {
+        var blob = new Blob([fig.dataset.holdText + '\n'], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = fig.dataset.holdFile || 'note.txt';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 2000);
+      } catch (e) { /* then it stays a secret */ }
+    }
+    function start() { clearTimeout(timer); if (!given) timer = setTimeout(give, wait); }
+    function stop() { clearTimeout(timer); }
+
+    fig.addEventListener('mouseenter', start);
+    fig.addEventListener('mouseleave', stop);
+    fig.addEventListener('touchstart', start, { passive: true });
+    fig.addEventListener('touchend', stop);
+    fig.addEventListener('touchcancel', stop);
+  });

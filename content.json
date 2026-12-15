@@ -1477,14 +1477,17 @@
       "title": "ממזרים ללא כבוד",
       "year": "2026",
       "lang": "he",
-      "description": "רשימה.",
+      "description": "על \"ממזרים חסרי כבוד\", \"להיות או לא להיות\", ומה אומנים יכולים לתת למערכת הביטחון",
       "blocks": [],
-      "cover": "assets/img/diary-art-basterds.gif",
+      "cover": "assets/img/ab-blast.jpg",
       "tags": [
+        "Cinema",
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "art-basterds"
+      "text": "art-basterds",
+      "dir": "rtl",
+      "opener": false
     },
     {
       "slug": "media-visions-further-other-and-completely-new",

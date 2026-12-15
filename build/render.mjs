@@ -161,7 +161,11 @@ function block(b, page) {
       const media = loop
         ? `<video src="${u(b.src)}"${b.poster ? ` poster="${u(b.poster)}"` : ''} autoplay loop muted playsinline preload="metadata" aria-label="${esc(b.alt || '')}"></video>`
         : `<img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
-      return `<figure class="shot"${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}>${media}${
+      /* a picture that gives something to whoever lingers on it */
+      const hold = b.hold
+        ? ` data-hold="${b.hold.ms}" data-hold-file="${esc(b.hold.file)}" data-hold-text="${esc(b.hold.text)}"`
+        : '';
+      return `<figure class="shot${b.hold ? ' shot--hold' : ''}"${hold}${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}>${media}${
         b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}</figure>`;
     }
 
@@ -199,7 +203,10 @@ function block(b, page) {
     }
 
     case 'pair':
-      return `<div class="pair${b.fill ? ' pair--fill wide' : ''}">${b.images.map(im => {
+      /* in Hebrew the row reads from the right, so the first one named is
+         the first one seen */
+      return `<div class="pair${b.fill ? ' pair--fill wide' : ''}"${
+        b.images.some(im => isHe(im.caption || '')) ? ' dir="rtl"' : ''}>${b.images.map(im => {
         const loop = /\.(mp4|webm)$/i.test(im.src || '');
         const media = loop
           ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
@@ -403,6 +410,13 @@ export function parseText(md, lang) {
       else if (kind === 'vimeo') blocks.push({ type: 'vimeo', id: ref, caption });
       else if (kind === 'widget') blocks.push({ type: 'widget', name: ref, caption });
       else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
+      continue;
+    }
+    /* "@hold name.txt | 4 | the words in it" hangs a small file on the
+       picture just above, for whoever rests the pointer on it long enough */
+    if ((m = c.match(/^@hold\s+(\S+)\s*\|\s*([\d.]+)\s*\|\s*([\s\S]+)$/))) {
+      const last = blocks[blocks.length - 1];
+      if (last) last.hold = { file: m[1], ms: Math.round(parseFloat(m[2]) * 1000), text: m[3].trim() };
       continue;
     }
     /* "@download path | label" offers a file of the page to keep */
