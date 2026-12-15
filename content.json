@@ -1511,16 +1511,19 @@
       "title": "מחאה ב-360 מעלות",
       "year": "2026",
       "lang": "he",
-      "description": "רשימה על צילום מחאה ב-360.",
+      "description": "מצלמת 360 בקו העימות, ומה קורה כשאין פריים לבחור בו",
       "blocks": [],
-      "cover": "assets/img/diary-360.jpg",
+      "cover": "assets/img/p360-tile.jpg",
       "tags": [
         "Cinema",
         "UX",
         "XR"
       ],
       "hideDesc": true,
-      "text": "protest-360"
+      "text": "protest-360",
+      "dir": "rtl",
+      "theme": "protest",
+      "opener": false
     },
     {
       "slug": "heritageoffilm",

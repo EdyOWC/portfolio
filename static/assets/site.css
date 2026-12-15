@@ -2404,3 +2404,57 @@ body[data-theme="tchelet"] .foot { background: rgba(0,24,90,.45); border-top: 1p
 body[data-theme="tchelet"] .foot a, body[data-theme="tchelet"] .foot p { color: rgba(255,255,255,.9); }
 body[data-theme="tchelet"] .tile__frame { background: rgba(255,255,255,.14); }
 body[data-theme="tchelet"] .bigbtn a { background: #fff; color: #0038B8; text-shadow: none; }
+
+/* ---------- protest: the yellow that stands for it here, with black on top ---------- */
+body[data-theme="protest"] {
+  --paper:   #FEFF00;
+  --paper-2: #F2F300;
+  --paper-3: #E4E500;
+  --stage:   #F7F800;
+  --wash:    #FBFC55;
+  --ink:     #0B0B00;
+  --ink-2:   #1C1C06;
+  --ink-3:   #4A4A24;
+  --rule:    rgba(11,11,0,.26);
+  --rule-2:  rgba(11,11,0,.42);
+  --off:     rgba(11,11,0,.08);
+  --mark:    #0B0B00;
+  color: var(--ink);
+  background: #FEFF00;
+}
+body[data-theme="protest"]::before { background: #FEFF00; }
+body[data-theme="protest"]::after { content: none; }
+body[data-theme="protest"] .mast {
+  background: rgba(254,255,0,.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid rgba(11,11,0,.3);
+}
+body[data-theme="protest"] .mast__name,
+body[data-theme="protest"] .phead h1,
+body[data-theme="protest"] .article h2 { color: var(--ink); }
+body[data-theme="protest"] .mast__nav a { color: rgba(11,11,0,.75); }
+body[data-theme="protest"] .mast__nav a:hover,
+body[data-theme="protest"] .mast__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+body[data-theme="protest"] .nav__menu { background: #FEFF00; border-color: rgba(11,11,0,.35); }
+body[data-theme="protest"] .nav__menu a { color: var(--ink); }
+body[data-theme="protest"] .crumb { color: rgba(11,11,0,.7); }
+body[data-theme="protest"] .phead p,
+body[data-theme="protest"] .prose,
+body[data-theme="protest"] figcaption,
+body[data-theme="protest"] .article ol,
+body[data-theme="protest"] .article ul,
+body[data-theme="protest"] .gate__cap { color: var(--ink-2); }
+body[data-theme="protest"] .prose a,
+body[data-theme="protest"] .article ol a { color: var(--ink); text-decoration-color: rgba(11,11,0,.55); }
+body[data-theme="protest"] .prose a:hover,
+body[data-theme="protest"] .article ol a:hover { text-decoration-color: var(--ink); }
+body[data-theme="protest"] .facts { border-color: var(--rule); }
+body[data-theme="protest"] .facts .k { color: rgba(11,11,0,.6); }
+body[data-theme="protest"] .facts .v, body[data-theme="protest"] .facts a { color: var(--ink); }
+body[data-theme="protest"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="protest"] .shot img,
+body[data-theme="protest"] .pair img { background: rgba(11,11,0,.07); box-shadow: 0 14px 34px rgba(80,80,0,.22); }
+body[data-theme="protest"] .foot { background: #F2F300; border-top: 1px solid rgba(11,11,0,.3); color: var(--ink); }
+body[data-theme="protest"] .foot a, body[data-theme="protest"] .foot p { color: var(--ink-2); }
+body[data-theme="protest"] .tile__frame { background: rgba(11,11,0,.08); }
+body[data-theme="protest"] .bigbtn--get a { background: #0B0B00; color: #FEFF00; box-shadow: 0 10px 24px rgba(80,80,0,.3); }
