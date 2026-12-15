@@ -242,6 +242,9 @@ function block(b, page) {
     case 'button':
       return `<p class="bigbtn${b.tone ? ` bigbtn--${esc(b.tone)}` : ''}"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
 
+    case 'download':
+      return `<p class="bigbtn bigbtn--get"${isHe(b.label) ? ' dir="rtl"' : ''}><a href="${u(b.src)}" download>${esc(b.label)}</a></p>`;
+
     case 'gallery':
       return `<div class="gallery" data-cols="${b.columns || 2}">${b.images.map(im =>
         `<img src="${u(im.src)}" alt="${esc(im.alt || '')}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
@@ -261,7 +264,7 @@ function block(b, page) {
             width="${b.short ? 315 : 560}" height="${b.short ? 560 : 315}" loading="lazy" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
-          ${b.caption ? `<p class="gate__cap">${inline(b.caption)}</p>` : ''}
+          ${b.caption ? `<p class="gate__cap"${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</p>` : ''}
         </div>`;
       }
       return gate({ src: `https://www.youtube-nocookie.com/embed/${b.id}?autoplay=1${b.start ? `&start=${b.start}` : ''}`,
@@ -391,13 +394,20 @@ export function parseText(md, lang) {
       else if (kind === 'youtube') {
         const [id, start] = ref.split(':');
         const asked = /\bwide\b/.test(caption || '');
-        const text = (caption || '').replace(/\s*\bwide\b\s*/, '').trim();
+        /* "plain" hands the player over bare: no poster of ours, no bar */
+        const bare = /\bplain\b/.test(caption || '');
+        const text = (caption || '').replace(/\s*\b(wide|plain)\b\s*/g, ' ').trim();
         blocks.push({ type: 'youtube', id, start, caption: text || undefined, width,
-          wide: asked || undefined, title: text || undefined });
+          wide: asked || undefined, plain: bare || undefined, title: text || undefined });
       }
       else if (kind === 'vimeo') blocks.push({ type: 'vimeo', id: ref, caption });
       else if (kind === 'widget') blocks.push({ type: 'widget', name: ref, caption });
       else blocks.push({ type: 'image', src: ref, alt: caption || '', caption, width });
+      continue;
+    }
+    /* "@download path | label" offers a file of the page to keep */
+    if ((m = c.match(/^@download\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
+      blocks.push({ type: 'download', src: m[1], label: (m[2] || 'Download').trim() });
       continue;
     }
     /* "@leaf <name>" starts a new page of a page built as a book */

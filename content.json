@@ -1556,15 +1556,18 @@
       "title": "הוט 2026: כנס האופטימיות של הקולנוע",
       "year": "2026",
       "lang": "he",
-      "description": "דו\"ח מאירוע חשיפת סרטי 2026 של הוט סינמה, מה מפיצים מבטיחים לשנה הבאה.",
+      "description": "סקירה מאירוע חשיפת סרטי 2026 של הוט סינמה, מבט מתחת למכסה המנוע של הפצת הסרטים בישראל",
       "blocks": [],
       "text": "hot-2026",
       "tags": [
         "Cinema",
-        "Opinions"
+        "Industry"
       ],
-      "cover": "assets/img/diary-hot-2026.jpg",
-      "hideDesc": true
+      "cover": "assets/img/hot-tile.jpg",
+      "hideDesc": true,
+      "dir": "rtl",
+      "theme": "hot",
+      "opener": false
     },
     {
       "slug": "pureimage",
