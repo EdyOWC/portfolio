@@ -2345,3 +2345,62 @@ body[data-theme="hot"] .bigbtn--get a:hover { box-shadow: 0 16px 34px rgba(110,0
   animation: hold-found 1.4s ease-out forwards;
 }
 @keyframes hold-found { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- tchelet: the blue and the light blue of the flag ---------- */
+body[data-theme="tchelet"] {
+  --paper:   #0038B8;
+  --paper-2: #1565C9;
+  --paper-3: rgba(255,255,255,.16);
+  --stage:   rgba(255,255,255,.12);
+  --wash:    rgba(255,255,255,.1);
+  --ink:     #FFFFFF;
+  --ink-2:   rgba(255,255,255,.92);
+  --ink-3:   rgba(255,255,255,.78);
+  --rule:    rgba(255,255,255,.3);
+  --rule-2:  rgba(255,255,255,.45);
+  --off:     rgba(255,255,255,.1);
+  --mark:    #FFFFFF;
+  color: var(--ink);
+  background: linear-gradient(100deg, #002C96 0%, #0038B8 36%, #1565C9 74%, #1E73C4 100%) fixed;
+  text-shadow: 0 1px 2px rgba(0,20,70,.3);
+}
+body[data-theme="tchelet"]::before {
+  background: linear-gradient(100deg, #002C96 0%, #0038B8 36%, #1565C9 74%, #1E73C4 100%);
+}
+body[data-theme="tchelet"]::after { content: none; }
+body[data-theme="tchelet"] .mast {
+  background: rgba(0,28,110,.5);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.22);
+}
+body[data-theme="tchelet"] .mast__name,
+body[data-theme="tchelet"] .phead h1,
+body[data-theme="tchelet"] .article h2 { color: #fff; }
+body[data-theme="tchelet"] .mast__nav a { color: rgba(255,255,255,.86); }
+body[data-theme="tchelet"] .mast__nav a:hover,
+body[data-theme="tchelet"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+body[data-theme="tchelet"] .nav__menu { background: #00309F; border-color: rgba(255,255,255,.3); }
+body[data-theme="tchelet"] .nav__menu a { color: #fff; }
+body[data-theme="tchelet"] .crumb { color: rgba(255,255,255,.85); }
+body[data-theme="tchelet"] .phead p,
+body[data-theme="tchelet"] .prose,
+body[data-theme="tchelet"] figcaption,
+body[data-theme="tchelet"] .gate__cap { color: var(--ink-2); }
+body[data-theme="tchelet"] .prose a { color: #fff; text-decoration-color: rgba(255,255,255,.7); }
+body[data-theme="tchelet"] .prose a:hover { text-decoration-color: #fff; }
+body[data-theme="tchelet"] .facts { border-color: var(--rule); }
+body[data-theme="tchelet"] .facts .k { color: rgba(255,255,255,.72); }
+body[data-theme="tchelet"] .facts .v, body[data-theme="tchelet"] .facts a { color: #fff; }
+body[data-theme="tchelet"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="tchelet"] .shot img,
+body[data-theme="tchelet"] .shot video,
+body[data-theme="tchelet"] .pair img,
+body[data-theme="tchelet"] .pair video,
+body[data-theme="tchelet"] .ytplain iframe {
+  background: rgba(255,255,255,.14);
+  box-shadow: 0 18px 44px rgba(0,20,80,.42);
+}
+body[data-theme="tchelet"] .foot { background: rgba(0,24,90,.45); border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
+body[data-theme="tchelet"] .foot a, body[data-theme="tchelet"] .foot p { color: rgba(255,255,255,.9); }
+body[data-theme="tchelet"] .tile__frame { background: rgba(255,255,255,.14); }
+body[data-theme="tchelet"] .bigbtn a { background: #fff; color: #0038B8; text-shadow: none; }

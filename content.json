@@ -1487,7 +1487,8 @@
       "hideDesc": true,
       "text": "art-basterds",
       "dir": "rtl",
-      "opener": false
+      "opener": false,
+      "theme": "tchelet"
     },
     {
       "slug": "media-visions-further-other-and-completely-new",
