@@ -1618,15 +1618,20 @@
       "title": "מולטימדיה, אושוויץ וילדות מאוהיו",
       "year": "2026",
       "lang": "he",
-      "description": "רשימה.",
+      "description": "על כנס מדיה אחד, סרט מציאות מדומה על אושוויץ, ומי נחשב יוצר",
       "blocks": [],
-      "cover": "assets/img/diary-multimedia-auschwitz-lfgiohio.jpg",
+      "cover": "assets/img/ma-tile.jpg",
       "tags": [
         "Cinema",
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "multimedia-auschwitz"
+      "text": "multimedia-auschwitz",
+      "dir": "rtl",
+      "theme": "hall",
+      "opener": false,
+      "bg": "assets/img/ma-hall.jpg",
+      "veil": "rgba(12,10,8,.80)"
     },
     {
       "slug": "jaguar-411-the-secrets-of-ar",

@@ -2458,3 +2458,57 @@ body[data-theme="protest"] .foot { background: #F2F300; border-top: 1px solid rg
 body[data-theme="protest"] .foot a, body[data-theme="protest"] .foot p { color: var(--ink-2); }
 body[data-theme="protest"] .tile__frame { background: rgba(11,11,0,.08); }
 body[data-theme="protest"] .bigbtn--get a { background: #0B0B00; color: #FEFF00; box-shadow: 0 10px 24px rgba(80,80,0,.3); }
+
+/* ---------- hall: an empty auditorium behind quiet type ---------- */
+body[data-theme="hall"] {
+  --paper:   #0E0C0A;
+  --paper-2: #16130F;
+  --paper-3: #201B15;
+  --stage:   #181410;
+  --wash:    #1A1611;
+  --ink:     #F3EDE3;
+  --ink-2:   #DCD3C5;
+  --ink-3:   #A89D8B;
+  --rule:    rgba(243,237,227,.2);
+  --rule-2:  rgba(243,237,227,.34);
+  --off:     rgba(243,237,227,.07);
+  --mark:    #D9A05B;
+  color: var(--ink);
+  background: #0E0C0A;
+}
+/* The picture is held low and large, so the aisle runs under the words. It
+   is left open behind the title and drawn down to near black under the
+   reading column, where the text has to come first. */
+body[data-theme="hall"].has-bg::before {
+  background-image: linear-gradient(180deg,
+      rgba(12,10,8,.86) 0%, rgba(12,10,8,.9) 45%, rgba(12,10,8,.94) 100%), var(--bg);
+  background-size: auto, auto 150%;
+  background-position: center, center bottom;
+  background-attachment: scroll, fixed;
+  background-repeat: no-repeat, no-repeat;
+}
+body[data-theme="hall"]::after { content: none; }
+body[data-theme="hall"] .mast {
+  background: rgba(10,8,6,.72);
+  backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid rgba(243,237,227,.16);
+}
+body[data-theme="hall"] .mast__name, body[data-theme="hall"] .phead h1 { color: var(--ink); }
+body[data-theme="hall"] .mast__nav a { color: rgba(243,237,227,.76); }
+body[data-theme="hall"] .mast__nav a:hover,
+body[data-theme="hall"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--mark); }
+body[data-theme="hall"] .nav__menu { background: #16130F; border-color: var(--rule); }
+body[data-theme="hall"] .crumb { color: var(--mark); }
+body[data-theme="hall"] .article h2 { color: var(--mark); }
+body[data-theme="hall"] .phead p, body[data-theme="hall"] .prose { color: var(--ink-2); }
+body[data-theme="hall"] .prose a { color: #fff; text-decoration-color: var(--mark); }
+body[data-theme="hall"] .prose a:hover { color: var(--mark); }
+body[data-theme="hall"] .facts { border-color: var(--rule); }
+body[data-theme="hall"] .facts .k { color: var(--ink-3); }
+body[data-theme="hall"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="hall"] .shot img { background: #16130F; box-shadow: 0 22px 60px rgba(0,0,0,.6); }
+body[data-theme="hall"] .foot { background: rgba(10,8,6,.76); border-top: 1px solid var(--rule); }
+body[data-theme="hall"] .tile__frame { background: #16130F; }
+body[data-theme="hall"] .bigbtn--get a { background: var(--mark); color: #120E09; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
+/* the page is a long read: give the words more air and a steadier measure */
+body[data-theme="hall"] .prose p { line-height: 1.95; }
