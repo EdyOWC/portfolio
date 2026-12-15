@@ -2263,58 +2263,73 @@ body[data-theme="blues"] .book__count, body[data-theme="teal"] .book__count {
   .book .sn + .sn { margin-top: .8em; }
 }
 
-/* ---------- hot: the colours of the chain, red at the left, pink at the right ---------- */
+/* ---------- hot: the colours of the chain, red at the left, pink at the right ----------
+   No sheet of paper over them: the words are set in white straight on the
+   brand's own gradient, the way the first version of the page read. */
 body[data-theme="hot"] {
-  --paper:   #FFF8FA;
-  --paper-2: #FDEDF2;
-  --paper-3: #F8DDE5;
-  --stage:   #FBE6EC;
-  --wash:    #FFF3F6;
-  --ink:     #1A0A0E;
-  --ink-2:   #45272E;
-  --ink-3:   #7A5660;
-  --rule:    rgba(26,10,14,.16);
-  --rule-2:  rgba(26,10,14,.28);
-  --off:     rgba(26,10,14,.06);
-  --mark:    #E2001A;
+  --paper:   #E8102A;
+  --paper-2: #F0325C;
+  --paper-3: rgba(255,255,255,.16);
+  --stage:   rgba(255,255,255,.12);
+  --wash:    rgba(255,255,255,.1);
+  --ink:     #FFFFFF;
+  --ink-2:   rgba(255,255,255,.92);
+  --ink-3:   rgba(255,255,255,.78);
+  --rule:    rgba(255,255,255,.3);
+  --rule-2:  rgba(255,255,255,.45);
+  --off:     rgba(255,255,255,.1);
+  --mark:    #FFFFFF;
   color: var(--ink);
-  background: linear-gradient(100deg, #F50300 0%, #F8142F 38%, #FD4C87 78%, #FE6AB0 100%) fixed;
+  background: linear-gradient(100deg, #D4001A 0%, #DC0F3C 38%, #D93070 78%, #D4418F 100%) fixed;
+  text-shadow: 0 1px 2px rgba(120,0,20,.28);
 }
 body[data-theme="hot"]::before {
-  background: linear-gradient(100deg, #F50300 0%, #F8142F 38%, #FD4C87 78%, #FE6AB0 100%);
+  background: linear-gradient(100deg, #D4001A 0%, #DC0F3C 38%, #D93070 78%, #D4418F 100%);
 }
 body[data-theme="hot"]::after { content: none; }
 
-/* the reading column lies on paper, so a page of Hebrew stays easy on the eye */
-body[data-theme="hot"] main > .wrap {
-  background: var(--paper);
-  border-radius: 20px;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.2rem, 4vw, 3rem) clamp(2.4rem, 5vw, 3.6rem);
-  margin-block: clamp(1rem, 3vw, 2.2rem);
-  box-shadow: 0 26px 70px rgba(110,0,18,.34);
-}
 body[data-theme="hot"] .mast {
-  background: rgba(150,2,24,.55);
+  background: rgba(150,2,24,.42);
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid rgba(255,255,255,.22);
 }
-body[data-theme="hot"] .mast__name { color: #fff; }
+body[data-theme="hot"] .mast__name,
+body[data-theme="hot"] .phead h1,
+body[data-theme="hot"] .article h2 { color: #fff; }
 body[data-theme="hot"] .mast__nav a { color: rgba(255,255,255,.86); }
 body[data-theme="hot"] .mast__nav a:hover,
 body[data-theme="hot"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
-body[data-theme="hot"] .nav__menu { background: #fff; border-color: var(--rule); }
-body[data-theme="hot"] .crumb { color: var(--mark); }
-body[data-theme="hot"] .phead h1 { color: var(--ink); }
-body[data-theme="hot"] .article h2 { color: var(--mark); }
-body[data-theme="hot"] .prose a { color: var(--ink); text-decoration-color: var(--mark); }
-body[data-theme="hot"] .prose a:hover { color: var(--mark); }
-body[data-theme="hot"] .shot img, body[data-theme="hot"] .pair img { background: var(--paper-3); }
+body[data-theme="hot"] .nav__menu { background: #C20020; border-color: rgba(255,255,255,.3); }
+body[data-theme="hot"] .nav__menu a { color: #fff; }
+body[data-theme="hot"] .crumb { color: rgba(255,255,255,.85); }
+body[data-theme="hot"] .phead p,
+body[data-theme="hot"] .prose,
+body[data-theme="hot"] figcaption,
+body[data-theme="hot"] .gate__cap { color: var(--ink-2); }
+body[data-theme="hot"] .prose a { color: #fff; text-decoration-color: rgba(255,255,255,.7); }
+body[data-theme="hot"] .prose a:hover { text-decoration-color: #fff; }
 body[data-theme="hot"] .facts { border-color: var(--rule); }
-body[data-theme="hot"] .foot { background: rgba(120,0,16,.5); border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
+body[data-theme="hot"] .facts .k { color: rgba(255,255,255,.72); }
+body[data-theme="hot"] .facts .v, body[data-theme="hot"] .facts a { color: #fff; }
+body[data-theme="hot"] .facts > div { border-bottom-color: var(--rule); }
+/* a picture on a colour this strong needs its own edge */
+body[data-theme="hot"] .shot img,
+body[data-theme="hot"] .pair img,
+body[data-theme="hot"] .beside__fig img,
+body[data-theme="hot"] .ytplain iframe {
+  background: rgba(255,255,255,.14);
+  box-shadow: 0 18px 44px rgba(110,0,18,.38);
+}
+body[data-theme="hot"] .foot { background: rgba(120,0,16,.4); border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
 body[data-theme="hot"] .foot a, body[data-theme="hot"] .foot p { color: rgba(255,255,255,.9); }
-body[data-theme="hot"] .tile__frame { background: var(--paper-3); }
+body[data-theme="hot"] .tile__frame { background: rgba(255,255,255,.14); }
+/* on this background the file button reads best the other way round */
+body[data-theme="hot"] .bigbtn--get a {
+  background: #fff; color: #D5001B; box-shadow: 0 12px 28px rgba(110,0,18,.34);
+  text-shadow: none;
+}
+body[data-theme="hot"] .bigbtn--get a:hover { box-shadow: 0 16px 34px rgba(110,0,18,.42); }
 
-/* the file of the page, offered plainly */
 .bigbtn--get a {
   background: var(--mark, #E2001A); color: #fff; border-color: transparent;
   box-shadow: 0 10px 24px rgba(226,0,26,.28);
