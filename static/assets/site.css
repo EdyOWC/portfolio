@@ -2529,3 +2529,58 @@ body[data-theme="hall"] .phead p,
 body[data-theme="hall"] .crumb,
 body[data-theme="hall"] figcaption,
 body[data-theme="hall"] .facts { text-shadow: 0 1px 3px rgba(6,4,2,.92), 0 0 18px rgba(6,4,2,.6); }
+
+/* ---------- reel: the blue the page has always worn, with black on top ---------- */
+body[data-theme="reel"] {
+  --paper:   #00BAFC;
+  --paper-2: #0AADEA;
+  --paper-3: #D8F3FF;
+  --stage:   #0BB0EE;
+  --wash:    #BFEBFF;
+  --ink:     #05161F;
+  --ink-2:   #0A2430;
+  --ink-3:   #2E5665;
+  --rule:    rgba(5,22,31,.26);
+  --rule-2:  rgba(5,22,31,.42);
+  --off:     rgba(5,22,31,.08);
+  --mark:    #05161F;
+  color: var(--ink);
+  background: #00BAFC;
+}
+body[data-theme="reel"]::before { background: #00BAFC; }
+body[data-theme="reel"]::after { content: none; }
+body[data-theme="reel"] .mast {
+  background: rgba(0,186,252,.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid rgba(5,22,31,.28);
+}
+body[data-theme="reel"] .mast__name,
+body[data-theme="reel"] .phead h1,
+body[data-theme="reel"] .article h2 { color: var(--ink); }
+body[data-theme="reel"] .mast__nav a { color: rgba(5,22,31,.76); }
+body[data-theme="reel"] .mast__nav a:hover,
+body[data-theme="reel"] .mast__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+body[data-theme="reel"] .nav__menu { background: #00BAFC; border-color: rgba(5,22,31,.35); }
+body[data-theme="reel"] .nav__menu a { color: var(--ink); }
+body[data-theme="reel"] .crumb { color: rgba(5,22,31,.72); }
+body[data-theme="reel"] .phead p,
+body[data-theme="reel"] .prose,
+body[data-theme="reel"] .article ol,
+body[data-theme="reel"] .article ul,
+body[data-theme="reel"] figcaption { color: var(--ink-2); }
+body[data-theme="reel"] .prose a,
+body[data-theme="reel"] .article ol a { color: var(--ink); text-decoration-color: rgba(5,22,31,.5); }
+body[data-theme="reel"] .prose a:hover,
+body[data-theme="reel"] .article ol a:hover { text-decoration-color: var(--ink); }
+body[data-theme="reel"] .facts { border-color: var(--rule); }
+body[data-theme="reel"] .facts .k { color: rgba(5,22,31,.6); }
+body[data-theme="reel"] .facts .v, body[data-theme="reel"] .facts a { color: var(--ink); }
+body[data-theme="reel"] .facts > div { border-bottom-color: var(--rule); }
+/* pictures sit on a white card, the way the summary chart does */
+body[data-theme="reel"] .shot img,
+body[data-theme="reel"] .shot video,
+body[data-theme="reel"] .pair img { background: #fff; box-shadow: 0 16px 38px rgba(0,60,90,.28); }
+body[data-theme="reel"] .foot { background: #0AADEA; border-top: 1px solid rgba(5,22,31,.3); color: var(--ink); }
+body[data-theme="reel"] .foot a, body[data-theme="reel"] .foot p { color: var(--ink-2); }
+body[data-theme="reel"] .tile__frame { background: rgba(5,22,31,.08); }
+body[data-theme="reel"] .bigbtn--get a { background: #05161F; color: #00BAFC; box-shadow: 0 10px 24px rgba(0,60,90,.3); }

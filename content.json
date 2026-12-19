@@ -1531,16 +1531,19 @@
       "title": "ירושת הפילם – למה הקולנוע הישראלי נראה ככה",
       "year": "2026",
       "lang": "he",
-      "description": "רשימה על הקולנוע הישראלי.",
+      "description": "למה סרטים ישראלים עדיין נערכים ומצולמים כאילו הם על פילם",
       "blocks": [],
-      "cover": "assets/img/diary-heritageoffilm.jpg",
+      "cover": "assets/img/hof-steenbeck.jpg",
       "tags": [
         "Data",
         "Cinema",
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "heritageoffilm"
+      "text": "heritageoffilm",
+      "dir": "rtl",
+      "theme": "reel",
+      "opener": false
     },
     {
       "slug": "169c575dd48513",
