@@ -1479,7 +1479,7 @@
       "lang": "he",
       "description": "על \"ממזרים חסרי כבוד\", \"להיות או לא להיות\", ומה אומנים יכולים לתת למערכת הביטחון",
       "blocks": [],
-      "cover": "assets/img/ab-blast.jpg",
+      "cover": "assets/img/ab-tile.jpg",
       "tags": [
         "Cinema",
         "Opinions"
@@ -1533,7 +1533,7 @@
       "lang": "he",
       "description": "למה סרטים ישראלים עדיין נערכים ומצולמים כאילו הם על פילם",
       "blocks": [],
-      "cover": "assets/img/hof-steenbeck.jpg",
+      "cover": "assets/img/hof-35mm.jpg",
       "tags": [
         "Data",
         "Cinema",
@@ -1543,7 +1543,8 @@
       "text": "heritageoffilm",
       "dir": "rtl",
       "theme": "reel",
-      "opener": false
+      "opener": false,
+      "fx": "film"
     },
     {
       "slug": "169c575dd48513",
@@ -1623,7 +1624,7 @@
       "lang": "he",
       "description": "על כנס מדיה אחד, סרט מציאות מדומה על אושוויץ, ומי נחשב יוצר",
       "blocks": [],
-      "cover": "assets/img/ma-tile.jpg",
+      "cover": "assets/img/ma-ohio.jpg",
       "tags": [
         "Cinema",
         "Opinions"

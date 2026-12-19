@@ -1301,3 +1301,11 @@
     fig.addEventListener('touchend', stop);
     fig.addEventListener('touchcancel', stop);
   });
+
+  /* ---------- a print wears out while you watch it ----------
+     Half a minute in, the scratches and the cue burns arrive; two minutes in,
+     the whole thing has gone pale. */
+  if ((' ' + (document.body.dataset.fx || '') + ' ').indexOf(' film ') > -1) {
+    setTimeout(function () { document.body.classList.add('is-worn'); }, 30000);
+    setTimeout(function () { document.body.classList.add('is-faded'); }, 120000);
+  }
