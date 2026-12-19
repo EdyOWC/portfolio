@@ -160,7 +160,9 @@ a { color: inherit; }
   border: 1px solid rgba(0,0,0,.14);
 }
 .tile--tall .tile__frame { aspect-ratio: 3 / 4; }
-.tile__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+.tile__frame img,
+.tile__frame video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+.tile:hover .tile__frame video { transform: scale(1.035); }
 /* A wide banner that must be seen whole: letterbox it onto the tile's own
    colour rather than cropping the title off. */
 .tile__frame img.fit { object-fit: contain; padding: 8%; }
@@ -2532,58 +2534,60 @@ body[data-theme="hall"] .facts { text-shadow: 0 1px 3px rgba(6,4,2,.92), 0 0 18p
 
 /* ---------- reel: the blue the page has always worn, with black on top ---------- */
 body[data-theme="reel"] {
-  --paper:   #00BAFC;
-  --paper-2: #0AADEA;
-  --paper-3: #D8F3FF;
-  --stage:   #0BB0EE;
-  --wash:    #BFEBFF;
-  --ink:     #05161F;
-  --ink-2:   #0A2430;
-  --ink-3:   #2E5665;
-  --rule:    rgba(5,22,31,.26);
-  --rule-2:  rgba(5,22,31,.42);
-  --off:     rgba(5,22,31,.08);
-  --mark:    #05161F;
+  --paper:   #E7E6E1;
+  --paper-2: #DAD9D4;
+  --paper-3: #F2F1ED;
+  --stage:   #DEDDD8;
+  --wash:    #F4F3EF;
+  --ink:     #141412;
+  --ink-2:   #26251F;
+  --ink-3:   #5B5A52;
+  --rule:    rgba(20,20,18,.26);
+  --rule-2:  rgba(20,20,18,.42);
+  --off:     rgba(20,20,18,.07);
+  --mark:    #141412;
   color: var(--ink);
-  background: #00BAFC;
+  background: #E7E6E1;
 }
-body[data-theme="reel"]::before { background: #00BAFC; }
+body[data-theme="reel"]::before { background: #E7E6E1; }
 body[data-theme="reel"]::after { content: none; }
 body[data-theme="reel"] .mast {
-  background: rgba(0,186,252,.92);
-  backdrop-filter: saturate(140%) blur(8px);
-  border-bottom: 1px solid rgba(5,22,31,.28);
+  background: rgba(231,230,225,.92);
+  backdrop-filter: saturate(120%) blur(8px);
+  border-bottom: 1px solid rgba(20,20,18,.26);
 }
 body[data-theme="reel"] .mast__name,
 body[data-theme="reel"] .phead h1,
 body[data-theme="reel"] .article h2 { color: var(--ink); }
-body[data-theme="reel"] .mast__nav a { color: rgba(5,22,31,.76); }
+body[data-theme="reel"] .mast__nav a:hover,
+body[data-theme="reel"] .mast__nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+body[data-theme="reel"] .mast__nav a { color: rgba(20,20,18,.72); }
 body[data-theme="reel"] .mast__nav a:hover,
 body[data-theme="reel"] .mast__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
-body[data-theme="reel"] .nav__menu { background: #00BAFC; border-color: rgba(5,22,31,.35); }
+body[data-theme="reel"] .nav__menu { background: #E7E6E1; border-color: rgba(20,20,18,.32); }
 body[data-theme="reel"] .nav__menu a { color: var(--ink); }
-body[data-theme="reel"] .crumb { color: rgba(5,22,31,.72); }
+body[data-theme="reel"] .crumb { color: rgba(20,20,18,.66); }
 body[data-theme="reel"] .phead p,
 body[data-theme="reel"] .prose,
 body[data-theme="reel"] .article ol,
 body[data-theme="reel"] .article ul,
 body[data-theme="reel"] figcaption { color: var(--ink-2); }
 body[data-theme="reel"] .prose a,
-body[data-theme="reel"] .article ol a { color: var(--ink); text-decoration-color: rgba(5,22,31,.5); }
+body[data-theme="reel"] .article ol a { color: var(--ink); text-decoration-color: rgba(20,20,18,.45); }
 body[data-theme="reel"] .prose a:hover,
 body[data-theme="reel"] .article ol a:hover { text-decoration-color: var(--ink); }
 body[data-theme="reel"] .facts { border-color: var(--rule); }
-body[data-theme="reel"] .facts .k { color: rgba(5,22,31,.6); }
+body[data-theme="reel"] .facts .k { color: rgba(20,20,18,.56); }
 body[data-theme="reel"] .facts .v, body[data-theme="reel"] .facts a { color: var(--ink); }
 body[data-theme="reel"] .facts > div { border-bottom-color: var(--rule); }
 /* pictures sit on a white card, the way the summary chart does */
 body[data-theme="reel"] .shot img,
 body[data-theme="reel"] .shot video,
-body[data-theme="reel"] .pair img { background: #fff; box-shadow: 0 16px 38px rgba(0,60,90,.28); }
-body[data-theme="reel"] .foot { background: #0AADEA; border-top: 1px solid rgba(5,22,31,.3); color: var(--ink); }
+body[data-theme="reel"] .pair img { background: #fff; box-shadow: 0 16px 38px rgba(30,28,22,.3); }
+body[data-theme="reel"] .foot { background: #DAD9D4; border-top: 1px solid rgba(20,20,18,.28); color: var(--ink); }
 body[data-theme="reel"] .foot a, body[data-theme="reel"] .foot p { color: var(--ink-2); }
-body[data-theme="reel"] .tile__frame { background: rgba(5,22,31,.08); }
-body[data-theme="reel"] .bigbtn--get a { background: #05161F; color: #00BAFC; box-shadow: 0 10px 24px rgba(0,60,90,.3); }
+body[data-theme="reel"] .tile__frame { background: rgba(20,20,18,.08); }
+body[data-theme="reel"] .bigbtn--get a { background: #141412; color: #E7E6E1; box-shadow: 0 10px 24px rgba(30,28,22,.32); }
 
 /* ---------- the film that runs behind the page ----------
    A strip of film comes down from the top of the window and never ends. The
@@ -2591,19 +2595,22 @@ body[data-theme="reel"] .bigbtn--get a { background: #05161F; color: #00BAFC; bo
    and cue burns, then a wash that takes the contrast out of it. */
 .film { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .film__roll {
-  position: absolute; left: 0; right: 0; top: -660px; bottom: -660px;
-  background: url("img/film-strip.png") repeat;
-  background-size: 420px 660px;
-  animation: film-roll 55s linear infinite;
+  position: absolute; left: 0; right: 0; top: -760px; bottom: -760px;
+  /* a single strip, down the middle of the window */
+  background: url("img/film-strip.png") repeat-y center top;
+  background-size: 760px 760px;
+  animation: film-roll 22s linear infinite;
   will-change: transform;
 }
 @keyframes film-roll {
   from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, 660px, 0); }
+  to   { transform: translate3d(0, 760px, 0); }
 }
 /* the scratches a print picks up: thin lines that stand still while it runs */
 .film__wear {
   position: absolute; inset: 0; opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 380px), #000 calc(50% - 380px) calc(50% + 380px), transparent calc(50% + 380px));
+  mask-image: linear-gradient(90deg, transparent calc(50% - 380px), #000 calc(50% - 380px) calc(50% + 380px), transparent calc(50% + 380px));
   transition: opacity 14s linear;
   background:
     repeating-linear-gradient(90deg,
@@ -2642,8 +2649,8 @@ body.is-faded .film__fade { opacity: 1; }
   body.is-worn .film__cue { animation: none; }
 }
 @media (max-width: 720px) {
-  /* one strip fills a phone, and it runs a little slower so it stays calm */
-  .film__roll { background-size: 100% 660px; animation-duration: 70s; }
+  /* the strip fills the width of a phone */
+  .film__roll { background-size: 100% 760px; animation-duration: 26s; }
   .film__cue { width: 54px; height: 54px; }
 }
 
@@ -2658,6 +2665,8 @@ body[data-theme="reel"] .article ol { list-style-position: inside; padding-inlin
 body[data-theme="reel"] .phead h1 { text-align: center; }
 body[data-theme="reel"] .bigbtn { text-align: center; }
 /* the column itself stands in the middle of the page, as it did there */
+body[data-theme="reel"].rtl-page .article,
+body[data-theme="reel"].rtl-page .wrap > *,
 body[data-theme="reel"].rtl-page .article > *,
 body[data-theme="reel"].rtl-page .phead > *,
 body[data-theme="reel"].rtl-page .phead h1,
@@ -2668,10 +2677,4 @@ body[data-theme="reel"].rtl-page .facts {
 body[data-theme="reel"] .article > *,
 body[data-theme="reel"] .phead { position: relative; }
 body[data-theme="reel"] .crumb { text-align: center; }
-/* the film reads better a little smaller than the page's own measure */
-body[data-theme="reel"] .film__roll { background-size: 330px 519px; }
-@keyframes film-roll-reel {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, 519px, 0); }
-}
-body[data-theme="reel"] .film__roll { animation-name: film-roll-reel; }
+

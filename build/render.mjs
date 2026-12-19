@@ -67,8 +67,12 @@ function tile(p, { tall = false } = {}) {
   const typed = `<span class="tile__type"${he}><span class="n">${esc((p.tags || [])[0] || p.year || '')}</span><h3>${esc(p.title)}</h3></span>`;
   const tileSrc = p.tileCover || p.cover;
   const tileFit = p.tileCover ? p.tileFit : p.coverFit;
+  /* a tile can move: a clip stands in for the picture and loops on its own */
+  const moving = /\.(mp4|webm)$/i.test(tileSrc || '');
   const photo = (p.hasCover !== false && p.cover)
-    ? `<img src="${u(tileSrc)}" alt="" loading="lazy" onerror="this.remove()"${tileFit === 'contain' ? ' class="fit"' : ''}>
+    ? `${moving
+        ? `<video src="${u(tileSrc)}" autoplay loop muted playsinline preload="metadata"${tileFit === 'contain' ? ' class="fit"' : ''}></video>`
+        : `<img src="${u(tileSrc)}" alt="" loading="lazy" onerror="this.remove()"${tileFit === 'contain' ? ' class="fit"' : ''}>`}
        <span class="tile__over"><h3${he}>${esc(p.title)}</h3></span>`
     : '';
   return `<a class="tile${tall ? ' tile--tall' : ''}" href="${dest(p)}"${away(p)}${p.lang ? ` data-lang="${p.lang}"` : ''}${(p.tags || []).length ? ` data-tags="${esc(p.tags.join('|'))}"` : ''}>
