@@ -530,7 +530,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
   (' ' + fx + ' ').indexOf(' cards ') > -1
     ? '\n<div class="rain" aria-hidden="true"></div>' : ''}${
   (' ' + fx + ' ').indexOf(' film ') > -1
-    ? '\n<div class="film" aria-hidden="true"><div class="film__roll"></div><div class="film__wear"></div>'
+    ? '\n<div class="film" aria-hidden="true"><div class="film__roll"></div><div class="film__walk"></div><div class="film__wear"></div>'
       + '<div class="film__cue"></div><div class="film__fade"></div></div>' : ''}`;
 }
 

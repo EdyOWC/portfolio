@@ -2606,6 +2606,27 @@ body[data-theme="reel"] .bigbtn--get a { background: #141412; color: #E7E6E1; bo
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, 38.75vw, 0); }
 }
+/* A man walks in the left of every frame, a phase of the stride to each one,
+   the way a motion study runs when you turn its plates. Six plates to the
+   loop, moving with the film, and fading as the print tires. */
+.film__walk {
+  position: absolute; left: 0; right: 0; top: -40vw; bottom: -40vw;
+  background: url("img/film-walk.png") repeat-y center top;
+  background-size: 100% 232.5vw;     /* six frames of the strip's own height */
+  opacity: .5;
+  animation: film-walk 132s linear infinite, film-walk-fade 110s ease-out forwards;
+  will-change: transform;
+}
+@keyframes film-walk {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, 232.5vw, 0); }
+}
+@keyframes film-walk-fade {
+  from { opacity: .5; }
+  to   { opacity: .1; }
+}
+@media (prefers-reduced-motion: reduce) { .film__walk { animation: none; opacity: .22; } }
+
 /* the scratches a print picks up: thin lines that stand still while it runs */
 .film__wear {
   position: absolute; inset: 0; opacity: 0;
