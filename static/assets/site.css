@@ -2613,7 +2613,7 @@ body[data-theme="reel"] .bigbtn--get a { background: #141412; color: #E7E6E1; bo
   position: absolute; left: 0; right: 0; top: -40vw; bottom: -40vw;
   background: url("img/film-horse.png") repeat-y center top;
   background-size: 100% 155vw;       /* four frames of the strip's own height */
-  opacity: .62;
+  opacity: .72;
   animation: film-walk 88s linear infinite, film-walk-fade 110s ease-out forwards;
   will-change: transform;
 }
@@ -2621,15 +2621,16 @@ body[data-theme="reel"] .bigbtn--get a { background: #141412; color: #E7E6E1; bo
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, 155vw, 0); }
 }
+/* the print tires, but the horse keeps running: it dims, it never goes out */
 @keyframes film-walk-fade {
-  from { opacity: .62; }
-  to   { opacity: .12; }
+  from { opacity: .72; }
+  to   { opacity: .42; }
 }
-@media (prefers-reduced-motion: reduce) { .film__walk { animation: none; opacity: .28; } }
+@media (prefers-reduced-motion: reduce) { .film__walk { animation: none; opacity: .45; } }
 /* on a phone the words run the full width, so the plates ride fainter */
 @media (max-width: 720px) {
   .film__walk { animation-duration: 72s, 110s; }
-  @keyframes film-walk-fade { from { opacity: .4; } to { opacity: .1; } }
+  @keyframes film-walk-fade { from { opacity: .55; } to { opacity: .3; } }
 }
 
 /* the scratches a print picks up: thin lines that stand still while it runs */
