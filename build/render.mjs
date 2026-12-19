@@ -25,7 +25,9 @@ function inline(s = '') {
   return esc(s)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${/^https?:|^mailto:|^#/.test(h) ? h : u(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|\s)\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    .replace(/(^|\s)\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    /* " // " breaks a caption's line, the way a list under a picture needs */
+    .replace(/\s\/\/\s/g, '<br>');
 }
 
 const paras = (s = '') =>
@@ -529,6 +531,10 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
     ? '\n<div class="smoke" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' cards ') > -1
     ? '\n<div class="rain" aria-hidden="true"></div>' : ''}${
+  (' ' + fx + ' ').indexOf(' rig ') > -1
+    ? '\n<div class="rig" aria-hidden="true"><span class="rig__screws"></span><span class="rig__wrench"></span>'
+      + '<span class="rig__cable"></span><span class="rig__plug rig__plug--top"></span>'
+      + '<span class="rig__plug rig__plug--bottom"></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' film ') > -1
     ? '\n<div class="film" aria-hidden="true"><div class="film__roll"></div><div class="film__walk"></div><div class="film__wear"></div>'
       + '<div class="film__cue"></div><div class="film__fade"></div></div>' : ''}`;

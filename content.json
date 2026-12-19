@@ -1551,15 +1551,18 @@
       "section": "diaries",
       "title": "Mechanical Fathers and Virtual Sons",
       "year": "2026",
-      "description": "A diary entry.",
+      "description": "A father who fixes machines, a son who learns interfaces, and the gap between them",
       "blocks": [],
-      "cover": "assets/img/diary-169c575dd48513.jpg",
+      "cover": "assets/img/mf-cover.jpg",
       "tags": [
         "UX",
         "Opinions"
       ],
       "hideDesc": true,
-      "text": "mechanical-fathers"
+      "text": "mechanical-fathers",
+      "theme": "green",
+      "fx": "rig",
+      "opener": false
     },
     {
       "slug": "hot-2026",

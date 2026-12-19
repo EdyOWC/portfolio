@@ -2703,3 +2703,88 @@ body[data-theme="reel"].rtl-page .facts {
 body[data-theme="reel"] .article > *,
 body[data-theme="reel"] .phead { position: relative; }
 
+
+/* ---------- green: the workshop the page came out of ---------- */
+body[data-theme="green"] {
+  --paper:   #2C4631;
+  --paper-2: #243A28;
+  --paper-3: #3A5940;
+  --stage:   #28412D;
+  --wash:    #325038;
+  --ink:     #F0ECE0;
+  --ink-2:   #DCD7C7;
+  --ink-3:   #A9B3A3;
+  --rule:    rgba(240,236,224,.24);
+  --rule-2:  rgba(240,236,224,.4);
+  --off:     rgba(240,236,224,.08);
+  --mark:    #D7B45A;
+  color: var(--ink);
+  background: #2C4631;
+}
+body[data-theme="green"]::before { background: #2C4631; }
+body[data-theme="green"]::after { content: none; }
+body[data-theme="green"] .mast {
+  background: rgba(32,54,37,.86);
+  backdrop-filter: saturate(130%) blur(9px);
+  border-bottom: 1px solid var(--rule);
+}
+body[data-theme="green"] .mast__name, body[data-theme="green"] .phead h1 { color: var(--ink); }
+body[data-theme="green"] .article h2 { color: var(--mark); }
+body[data-theme="green"] .mast__nav a { color: rgba(240,236,224,.78); }
+body[data-theme="green"] .mast__nav a:hover,
+body[data-theme="green"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--mark); }
+body[data-theme="green"] .nav__menu { background: #243A28; border-color: var(--rule); }
+body[data-theme="green"] .crumb { color: var(--mark); }
+body[data-theme="green"] .phead p, body[data-theme="green"] .prose, body[data-theme="green"] figcaption { color: var(--ink-2); }
+body[data-theme="green"] .prose a { color: #fff; text-decoration-color: var(--mark); }
+body[data-theme="green"] .prose a:hover { color: var(--mark); }
+body[data-theme="green"] .facts { border-color: var(--rule); }
+body[data-theme="green"] .facts .k { color: var(--ink-3); }
+body[data-theme="green"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="green"] .shot img { background: #243A28; box-shadow: 0 20px 48px rgba(0,0,0,.42); }
+body[data-theme="green"] .foot { background: rgba(28,47,33,.9); border-top: 1px solid var(--rule); }
+body[data-theme="green"] .tile__frame { background: #243A28; }
+body[data-theme="green"] .bigbtn--get a { background: var(--mark); color: #22351F; box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+/* the column stands in the middle of the page, lines flush left as the English wants */
+body[data-theme="green"] .article,
+body[data-theme="green"] .article > *,
+body[data-theme="green"] .phead > *,
+body[data-theme="green"] .facts { margin-left: auto; margin-right: auto; }
+
+/* ---------- what lies along the page: screws to a wrench, and a lead ---------- */
+body[data-fx~="rig"] { position: relative; }
+.rig { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.rig > * { position: absolute; display: block; }
+/* the trail of screws down the right, running into the wrench at its end */
+.rig__screws {
+  top: 2rem; bottom: 330px; right: 2.4vw; width: 108px;
+  background: url("img/rig-screws.png") repeat-y center top;
+  background-size: 108px 420px;
+  opacity: .5;
+}
+.rig__wrench {
+  bottom: 34px; right: 1.6vw; width: 124px; height: 300px;
+  background: url("img/rig-wrench.png") no-repeat center bottom;
+  background-size: contain;
+  opacity: .6;
+}
+/* the lead down the left, plugged in at both ends of the page */
+.rig__cable {
+  top: 108px; bottom: 108px; left: 3vw; width: 92px;
+  background: url("img/rig-cable.png") repeat-y center top;
+  background-size: 92px 368px;
+  opacity: .62;
+}
+.rig__plug { left: 3vw; width: 92px; height: 116px; background-repeat: no-repeat; background-size: contain; opacity: .68; }
+.rig__plug--top { top: 0; background-image: url("img/rig-plug-top.png"); background-position: center top; }
+.rig__plug--bottom { bottom: 0; background-image: url("img/rig-plug-bottom.png"); background-position: center bottom; }
+/* the page's own content rides over them */
+body[data-fx~="rig"] .mast,
+body[data-fx~="rig"] main,
+body[data-fx~="rig"] .foot { position: relative; z-index: 1; }
+@media (max-width: 1100px) {
+  .rig__screws { width: 74px; background-size: 74px 290px; right: 1vw; bottom: 250px; opacity: .4; }
+  .rig__wrench { width: 86px; height: 210px; right: .4vw; opacity: .5; }
+  .rig__cable { width: 64px; background-size: 64px 256px; left: 1vw; opacity: .5; }
+  .rig__plug { width: 64px; height: 84px; left: 1vw; opacity: .55; }
+}
