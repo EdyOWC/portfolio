@@ -2481,7 +2481,7 @@ body[data-theme="hall"] {
    reading column, where the text has to come first. */
 body[data-theme="hall"].has-bg::before {
   background-image: linear-gradient(180deg,
-      rgba(12,10,8,.86) 0%, rgba(12,10,8,.9) 45%, rgba(12,10,8,.94) 100%), var(--bg);
+      rgba(12,10,8,.4) 0%, rgba(12,10,8,.48) 45%, rgba(12,10,8,.56) 100%), var(--bg);
   background-size: auto, auto 150%;
   background-position: center, center bottom;
   background-attachment: scroll, fixed;
@@ -2510,5 +2510,22 @@ body[data-theme="hall"] .shot img { background: #16130F; box-shadow: 0 22px 60px
 body[data-theme="hall"] .foot { background: rgba(10,8,6,.76); border-top: 1px solid var(--rule); }
 body[data-theme="hall"] .tile__frame { background: #16130F; }
 body[data-theme="hall"] .bigbtn--get a { background: var(--mark); color: #120E09; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
-/* the page is a long read: give the words more air and a steadier measure */
+/* The page is a long read: more air between the lines, and each line carries
+   its own shadow, so the hall stays visible instead of being walled off. */
 body[data-theme="hall"] .prose p { line-height: 1.95; }
+/* a phone has no margins to spare: the words run the full width, so the
+   picture is held back a little further there */
+@media (max-width: 720px) {
+  body[data-theme="hall"].has-bg::before {
+    background-image: linear-gradient(180deg,
+        rgba(12,10,8,.56) 0%, rgba(12,10,8,.64) 45%, rgba(12,10,8,.7) 100%), var(--bg);
+    background-attachment: scroll, scroll;
+    background-size: auto, cover;
+  }
+}
+body[data-theme="hall"] .prose,
+body[data-theme="hall"] .phead h1,
+body[data-theme="hall"] .phead p,
+body[data-theme="hall"] .crumb,
+body[data-theme="hall"] figcaption,
+body[data-theme="hall"] .facts { text-shadow: 0 1px 3px rgba(6,4,2,.92), 0 0 18px rgba(6,4,2,.6); }
