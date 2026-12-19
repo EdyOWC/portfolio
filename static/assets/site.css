@@ -2595,22 +2595,20 @@ body[data-theme="reel"] .bigbtn--get a { background: #141412; color: #E7E6E1; bo
    and cue burns, then a wash that takes the contrast out of it. */
 .film { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .film__roll {
-  position: absolute; left: 0; right: 0; top: -760px; bottom: -760px;
-  /* a single strip, down the middle of the window */
+  position: absolute; left: 0; right: 0; top: -40vw; bottom: -40vw;
+  /* one strip, as wide as the window, on any screen */
   background: url("img/film-strip.png") repeat-y center top;
-  background-size: 760px 760px;
+  background-size: 100% 38.75vw;      /* the tile is 1600 by 620 */
   animation: film-roll 22s linear infinite;
   will-change: transform;
 }
 @keyframes film-roll {
   from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, 760px, 0); }
+  to   { transform: translate3d(0, 38.75vw, 0); }
 }
 /* the scratches a print picks up: thin lines that stand still while it runs */
 .film__wear {
   position: absolute; inset: 0; opacity: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 380px), #000 calc(50% - 380px) calc(50% + 380px), transparent calc(50% + 380px));
-  mask-image: linear-gradient(90deg, transparent calc(50% - 380px), #000 calc(50% - 380px) calc(50% + 380px), transparent calc(50% + 380px));
   transition: opacity 14s linear;
   background:
     repeating-linear-gradient(90deg,
@@ -2650,20 +2648,21 @@ body.is-faded .film__fade { opacity: 1; }
 }
 @media (max-width: 720px) {
   /* the strip fills the width of a phone */
-  .film__roll { background-size: 100% 760px; animation-duration: 26s; }
+  .film__roll { animation-duration: 18s; }
   .film__cue { width: 54px; height: 54px; }
 }
 
 /* the original page set its words down the middle, and so does this one */
+/* the words read from the right, while the block they sit in stays centered */
 body[data-theme="reel"] .prose,
 body[data-theme="reel"] .prose p,
 body[data-theme="reel"] .phead p,
 body[data-theme="reel"] figcaption,
 body[data-theme="reel"] .article h2,
-body[data-theme="reel"] .article ol { text-align: center; }
-body[data-theme="reel"] .article ol { list-style-position: inside; padding-inline-start: 0; }
-body[data-theme="reel"] .phead h1 { text-align: center; }
+body[data-theme="reel"] .article ol,
+body[data-theme="reel"] .phead h1 { text-align: right; }
 body[data-theme="reel"] .bigbtn { text-align: center; }
+body[data-theme="reel"] .crumb { text-align: right; }
 /* the column itself stands in the middle of the page, as it did there */
 body[data-theme="reel"].rtl-page .article,
 body[data-theme="reel"].rtl-page .wrap > *,
@@ -2676,5 +2675,4 @@ body[data-theme="reel"].rtl-page .facts {
 }
 body[data-theme="reel"] .article > *,
 body[data-theme="reel"] .phead { position: relative; }
-body[data-theme="reel"] .crumb { text-align: center; }
 
