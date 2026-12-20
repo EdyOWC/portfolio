@@ -1383,3 +1383,85 @@
     document.addEventListener('pointercancel', up, { passive: true });
     window.addEventListener('blur', up);
   }
+
+  /* ---------- the survey: where the crosshair stands, and how high ----------
+     The page is a sheet of hill country. Longitude and latitude run from
+     000000/000000 at the foot of the page to 100000/100000 at its top right
+     corner, and every contour band the pointer climbs is another ten metres,
+     read straight off the shades of the map behind the words. */
+  if ((' ' + (document.body.dataset.fx || '') + ' ').indexOf(' survey ') > -1) {
+    var BANDS = 12;              /* contour bands in the map, 10 m apart */
+    var TARGET = null;           /* { x: 50000, y: 50000, r: 1200 } once he names one */
+    var fix = document.createElement('div');
+    fix.className = 'fix';
+    fix.setAttribute('aria-hidden', 'true');
+    fix.innerHTML = '<div>LON <b class="fix__x">000000</b></div>'
+                  + '<div>LAT <b class="fix__y">000000</b></div>'
+                  + '<div>ALT <b class="fix__alt"><span class="fix__a">0</span> m</b></div>';
+    document.body.appendChild(fix);
+    var elX = fix.querySelector('.fix__x'), elY = fix.querySelector('.fix__y'), elA = fix.querySelector('.fix__a');
+
+    /* the map itself, read once into a small grid of heights */
+    var GW = 192, GH = 288, grid = null, lo = 255, hi = 0;
+    var src = (getComputedStyle(document.body).getPropertyValue('--bg') || '').match(/url\(['"]?([^'")]+)/);
+    if (src) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = GW; c.height = GH;
+          var ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, GW, GH);
+          var d = ctx.getImageData(0, 0, GW, GH).data;
+          grid = new Uint8Array(GW * GH);
+          var i, l;
+          for (i = 0; i < GW * GH; i++) {
+            l = (d[i * 4] * 0.2126 + d[i * 4 + 1] * 0.7152 + d[i * 4 + 2] * 0.0722);
+            grid[i] = l;
+            if (l < lo) lo = l;
+            if (l > hi) hi = l;
+          }
+        } catch (e) { grid = null; }
+      };
+      img.src = src[1];
+    }
+
+    function pad(n) { n = Math.max(0, Math.min(100000, Math.round(n))); return ('00000' + n).slice(-6); }
+
+    function height(px, py) {
+      if (!grid || hi <= lo) return 0;
+      var docW = document.documentElement.scrollWidth;
+      var tileH = docW * (GH / GW);
+      var u = Math.min(.999, Math.max(0, px / docW));
+      var v = ((py % tileH) + tileH) % tileH / tileH;
+      var l = grid[(Math.floor(v * GH) * GW) + Math.floor(u * GW)];
+      var band = Math.floor((l - lo) / (hi - lo + .0001) * BANDS);
+      return band * 10;
+    }
+
+    var raf = 0, cx = 0, cy = 0, seen = false;
+    function draw() {
+      raf = 0;
+      if (!seen) return;
+      var px = cx + window.pageXOffset, py = cy + window.pageYOffset;
+      var docW = document.documentElement.scrollWidth;
+      var docH = document.documentElement.scrollHeight;
+      var x = px / docW * 100000;
+      var y = (docH - py) / docH * 100000;
+      elX.textContent = pad(x);
+      elY.textContent = pad(y);
+      elA.textContent = height(px, py);
+      fix.classList.add('is-on');
+      if (TARGET) {
+        var dx = x - TARGET.x, dy = y - TARGET.y;
+        if (Math.sqrt(dx * dx + dy * dy) < (TARGET.r || 1000)) document.body.classList.add('is-there');
+      }
+    }
+    function at(e) {
+      cx = e.clientX; cy = e.clientY; seen = true;
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    document.addEventListener('pointermove', at, { passive: true });
+    document.addEventListener('pointerdown', at, { passive: true });
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  }

@@ -2971,3 +2971,83 @@ body[data-fx~="cursor"] { position: relative; }
 }
 @keyframes stamp-in { from { transform: scale(.2); opacity: .2; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+/* ---- topo: the page as a survey sheet over hill country ---- */
+body[data-theme="topo"] {
+  --paper:   #F3F1E6;
+  --paper-2: #EAE7D8;
+  --paper-3: #DEDBC9;
+  --stage:   #E7E4D4;
+  --wash:    #EFEDE1;
+  --ink:     #10140E;
+  --ink-2:   #1E2619;
+  --ink-3:   #4A5542;
+  --rule:    rgba(16,20,14,.26);
+  --rule-2:  rgba(16,20,14,.44);
+  --off:     rgba(16,20,14,.06);
+  --mark:    #2B6B2E;
+  --measure: 78ch;
+  color: var(--ink);
+  background: #EFEDE1;
+}
+body[data-theme="topo"].has-bg::before {
+  background-image: linear-gradient(rgba(246,245,234,.62), rgba(246,245,234,.62)), var(--bg);
+  background-size: auto, 100% auto;
+  background-position: center, center top;
+  background-attachment: scroll, scroll;
+  background-repeat: no-repeat, repeat-y;
+}
+body[data-theme="topo"]::after { content: none; }
+body[data-theme="topo"] .mast {
+  background: rgba(243,241,230,.86);
+  backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid rgba(16,20,14,.2);
+}
+body[data-theme="topo"] .mast__name, body[data-theme="topo"] .phead h1 { color: var(--ink); }
+body[data-theme="topo"] .mast__nav a { color: rgba(16,20,14,.76); }
+body[data-theme="topo"] .mast__nav a:hover,
+body[data-theme="topo"] .mast__nav a[aria-current="page"] { color: #000; border-bottom-color: var(--mark); }
+body[data-theme="topo"] .nav__menu { background: #F3F1E6; border-color: var(--rule); }
+body[data-theme="topo"] .crumb { color: #2B6B2E; }
+body[data-theme="topo"] .article h2 { color: var(--ink); }
+body[data-theme="topo"] .phead p, body[data-theme="topo"] .prose { color: var(--ink-2); }
+body[data-theme="topo"] .prose a { color: #1F5E22; font-weight: 600; text-decoration-color: rgba(31,94,34,.55); }
+body[data-theme="topo"] .prose a:hover { color: #0C3A0F; }
+body[data-theme="topo"] .facts { border-color: var(--rule); }
+body[data-theme="topo"] .facts .k { color: var(--ink-3); }
+body[data-theme="topo"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="topo"] .shot img { background: #F3F1E6; box-shadow: 0 16px 42px rgba(14,30,12,.3); }
+body[data-theme="topo"] .shot figcaption, body[data-theme="topo"] figcaption { color: #0C100A; }
+body[data-theme="topo"] .foot { background: rgba(234,231,216,.9); border-top: 1px solid var(--rule); }
+body[data-theme="topo"] .tile__frame { background: #EAE7D8; }
+body[data-theme="topo"] .bigbtn--get a { background: #22551F; color: #F2F6EC; box-shadow: 0 12px 28px rgba(14,30,12,.3); }
+body[data-theme="topo"] .prose p { line-height: 1.9; }
+body[data-theme="topo"] .article,
+body[data-theme="topo"] .article > *,
+body[data-theme="topo"] .phead > *,
+body[data-theme="topo"] .facts { margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  body[data-theme="topo"].has-bg::before {
+    background-image: linear-gradient(rgba(246,245,234,.68), rgba(246,245,234,.68)), var(--bg);
+  }
+}
+
+/* ---- survey: a navigator's crosshair, and a running fix on where it is ---- */
+body[data-fx~="survey"],
+body[data-fx~="survey"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg stroke='%23333A33' stroke-width='1.6' fill='none'%3E%3Cpath d='M17 1v11M17 22v11M1 17h11M22 17h11'/%3E%3Ccircle cx='17' cy='17' r='4.5'/%3E%3C/g%3E%3C/svg%3E") 17 17, crosshair;
+}
+.fix {
+  position: fixed; inset-inline-start: 1rem; bottom: 1rem; z-index: 70;
+  pointer-events: none; direction: ltr;
+  background: rgba(243,241,230,.9); border: 1px solid rgba(16,20,14,.4);
+  border-radius: 3px; padding: .5rem .7rem;
+  font: 500 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .06em; color: #171C14;
+  box-shadow: 0 8px 22px rgba(14,30,12,.22);
+  opacity: 0; transition: opacity .25s;
+}
+.fix.is-on { opacity: 1; }
+.fix b { font-weight: 700; }
+.fix .fix__alt { color: #22551F; }
+@media (max-width: 720px) { .fix { font-size: 11px; padding: .4rem .55rem; } }

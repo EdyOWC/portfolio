@@ -1703,8 +1703,13 @@
         "UX",
         "Opinions"
       ],
-      "cover": "assets/img/diary-all-about-those-hills.jpg",
-      "hideDesc": true
+      "cover": "assets/img/hills-games-mix.jpg",
+      "hideDesc": true,
+      "dir": "rtl",
+      "theme": "topo",
+      "fx": "survey",
+      "bg": "assets/img/hills-topo-bg.jpg",
+      "opener": false
     },
     {
       "slug": "crafting-cinematic-magic",
