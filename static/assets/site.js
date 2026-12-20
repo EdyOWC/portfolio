@@ -1351,13 +1351,35 @@
     stamps.className = 'stamps';
     stamps.setAttribute('aria-hidden', 'true');
     document.body.appendChild(stamps);
-    document.addEventListener('pointerdown', function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      if (stamps.childNodes.length > 400) stamps.removeChild(stamps.firstChild);
+    var down = false, lastX = 0, lastY = 0;
+    function mark(x, y) {
+      if (stamps.childNodes.length > 1200) stamps.removeChild(stamps.firstChild);
       var s = document.createElement('span');
       s.className = 'stamp';
-      s.style.left = (e.pageX) + 'px';
-      s.style.top = (e.pageY) + 'px';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
       stamps.appendChild(s);
+      lastX = x; lastY = y;
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      down = true;
+      mark(e.pageX, e.pageY);
     }, { passive: true });
+    /* holding the button down draws a line of them, one every few pixels */
+    document.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var x0 = lastX, y0 = lastY;
+      var dx = e.pageX - x0, dy = e.pageY - y0;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 13) return;
+      var n = Math.min(Math.round(d / 13), 40);
+      for (var i = 1; i <= n; i++) {
+        mark(Math.round(x0 + dx * i / n), Math.round(y0 + dy * i / n));
+      }
+    }, { passive: true });
+    function up() { down = false; }
+    document.addEventListener('pointerup', up, { passive: true });
+    document.addEventListener('pointercancel', up, { passive: true });
+    window.addEventListener('blur', up);
   }
