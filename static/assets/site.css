@@ -3068,3 +3068,95 @@ body[data-fx~="survey"] * {
 .fix b { font-weight: 700; }
 .fix .fix__alt { color: #22551F; }
 @media (max-width: 720px) { .fix { font-size: 11px; padding: .4rem .55rem; } }
+
+/* ---- racing: after the old page. The picture is stretched over the whole
+   page and scrolls with it, under a pale cream wash at 45%, with plain black
+   sans text in a centred 800px column. ---- */
+body[data-theme="racing"] {
+  position: relative;
+  --paper:   #C9C8BC;
+  --paper-2: #BEBDB2;
+  --paper-3: #B2B1A6;
+  --stage:   #C2C1B6;
+  --wash:    #CAC9BE;
+  --ink:     #000000;
+  --ink-2:   #111111;
+  --ink-3:   #2A2A2A;
+  --rule:    rgba(0,0,0,.28);
+  --rule-2:  rgba(0,0,0,.45);
+  --off:     rgba(0,0,0,.06);
+  --mark:    #022A55;
+  --measure: 800px;
+  color: #000;
+  background: #8E918E;   /* the wash over the picture, for any edge a phone bounces past */
+}
+body[data-theme="racing"].has-bg::before {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: linear-gradient(rgba(255,252,203,.45), rgba(255,252,203,.45)), var(--bg);
+  background-size: auto, cover;
+  background-position: center, 50% 0%;
+  background-attachment: scroll, scroll;
+  background-repeat: no-repeat, no-repeat;
+}
+body[data-theme="racing"]::after { content: none; }
+body[data-theme="racing"] .mast {
+  background: #FFFFFF; backdrop-filter: none; border-bottom: 0;
+}
+body[data-theme="racing"] .mast__name { color: #111; text-transform: uppercase; letter-spacing: .02em; }
+body[data-theme="racing"] .mast__nav a { color: #111; text-transform: uppercase; font-size: .86em; letter-spacing: .02em; }
+body[data-theme="racing"] .mast__nav a:hover,
+body[data-theme="racing"] .mast__nav a[aria-current="page"] { color: #000; border-bottom-color: #000; }
+body[data-theme="racing"] .nav__menu { background: #fff; border-color: var(--rule); }
+body[data-theme="racing"] .crumb { color: #111; }
+/* the title as the old page had it: centred, bold, in capitals */
+body[data-theme="racing"] .phead h1 {
+  color: #111; text-align: center; text-transform: uppercase;
+  font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;
+  font-weight: 700; letter-spacing: .02em; font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+  max-width: none; line-height: 1.25;
+}
+body[data-theme="racing"] .phead p { color: #111; }
+body[data-theme="racing"] .prose,
+body[data-theme="racing"] .prose p,
+body[data-theme="racing"] .prose li {
+  font-family: Aptos, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 18px; line-height: 1.38; color: #000;
+}
+/* the sub-heading was set as plain text on the old page */
+body[data-theme="racing"] .article h2 {
+  font-family: Aptos, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 18px; font-weight: 400; color: #000; letter-spacing: 0; text-transform: none;
+  margin-top: 1.2em; margin-bottom: .6em; border: 0; padding: 0;
+}
+body[data-theme="racing"] .prose a { color: #000; text-decoration: underline; font-weight: 400; }
+body[data-theme="racing"] .prose a:hover { color: #022A55; }
+body[data-theme="racing"] .article > .prose:last-child > p:last-child { text-align: center; }
+body[data-theme="racing"] .phead > p { display: none; }
+body[data-theme="racing"] .facts { border-color: var(--rule); }
+body[data-theme="racing"] .facts .k { color: #222; }
+body[data-theme="racing"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="racing"] .bigbtn { text-align: center; }
+body[data-theme="racing"] .bigbtn a,
+body[data-theme="racing"] .bigbtn--get a {
+  display: inline-block; background: #022A55; color: #fff; border-radius: 100px; box-shadow: none;
+  font-family: "Barlow Semi Condensed", Arial, Helvetica, sans-serif; font-weight: 700;
+  font-size: 14px; line-height: 1; padding: 13px 26px; min-height: 0; width: auto;
+}
+body[data-theme="racing"] .bigbtn a:hover { background: #033A75; }
+body[data-theme="racing"] .beside__txt p {
+  font-family: Georgia, "Times New Roman", serif; font-size: 16px; text-align: center; color: #111;
+}
+body[data-theme="racing"] .shot figcaption,
+body[data-theme="racing"] figcaption { color: #000; }
+body[data-theme="racing"] .foot { background: rgba(255,255,255,.9); border-top: 0; }
+body[data-theme="racing"] .tile__frame { background: #BEBDB2; }
+body[data-theme="racing"] .article,
+body[data-theme="racing"] .article > *,
+body[data-theme="racing"] .phead > *,
+body[data-theme="racing"] .facts { margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  body[data-theme="racing"] .prose, body[data-theme="racing"] .prose p,
+  body[data-theme="racing"] .prose li { font-size: 17px; }
+}
+/* the players at the size the old page gave them */
+body[data-theme="racing"] .ytplain { max-width: 560px; margin-left: auto; margin-right: auto; }

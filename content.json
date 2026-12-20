@@ -1659,7 +1659,7 @@
     {
       "slug": "information-and-media-it-sounds-better-in-hebrew",
       "section": "diaries",
-      "title": "Information and Media: It Sounds Better in Hebrew",
+      "title": "Information and Media – It Sounds Better in Hebrew",
       "year": "2026",
       "description": "A diary entry.",
       "blocks": [],
@@ -1669,7 +1669,10 @@
         "Cinema"
       ],
       "hideDesc": true,
-      "text": "information-and-media"
+      "text": "information-and-media",
+      "theme": "racing",
+      "bg": "assets/img/racing-bars-bg.jpg",
+      "opener": false
     },
     {
       "slug": "1022-films",

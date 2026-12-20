@@ -434,6 +434,11 @@ export function parseText(md, lang) {
       if (last) last.hold = { file: m[1], ms: Math.round(parseFloat(m[2]) * 1000), text: m[3].trim() };
       continue;
     }
+    /* "@button url | label" a button out to somewhere else, opened in a new tab */
+    if ((m = c.match(/^@button\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
+      blocks.push({ type: 'button', href: m[1], label: (m[2] || 'Open').trim() });
+      continue;
+    }
     /* "@download path | label" offers a file of the page to keep */
     if ((m = c.match(/^@download\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
       blocks.push({ type: 'download', src: m[1], label: (m[2] || 'Download').trim() });
