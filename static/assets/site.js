@@ -1416,7 +1416,8 @@
       var v = (((py % tileH) + tileH) % tileH) / tileH;
       var ch = grid.charAt(Math.floor(v * GH) * GW + Math.floor(u * GW));
       var n = '0123456789a'.indexOf(ch);
-      return (n < 0 ? 0 : n) * STEP;
+      /* the lowest band of the map is the valley floor, ten metres below datum */
+      return ((n < 0 ? 0 : n) - 1) * STEP;
     }
 
     var given = false, dwell = null;
