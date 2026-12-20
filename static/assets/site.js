@@ -1403,6 +1403,12 @@
                   + '<div>ALT <b class="fix__alt"><span class="fix__a">0</span> m</b></div>';
     document.body.appendChild(fix);
     var elX = fix.querySelector('.fix__x'), elY = fix.querySelector('.fix__y'), elA = fix.querySelector('.fix__a');
+    /* a pointer has a crosshair of its own; a finger is given one to look at */
+    var xh = document.createElement('div');
+    xh.className = 'xh';
+    xh.setAttribute('aria-hidden', 'true');
+    xh.innerHTML = '<i></i>';
+    document.body.appendChild(xh);
 
     /* the heights live beside the map, so the path follows it on any base */
     var bg = (getComputedStyle(document.body).getPropertyValue('--bg') || '').match(/url\(['"]?([^'")]+)/);
@@ -1415,7 +1421,8 @@
     function height(px, py) {
       if (!grid) return null;
       /* the map is drawn across the body's own box, not the window, and repeats */
-      var mapW = document.body.clientWidth || document.documentElement.scrollWidth;
+      var scale = parseFloat(getComputedStyle(document.body).getPropertyValue('--map-scale')) || 1;
+      var mapW = (document.body.clientWidth || document.documentElement.scrollWidth) * scale;
       var tileH = mapW * (GH / GW);
       var u = Math.min(.9999, Math.max(0, px / mapW));
       var v = (((py % tileH) + tileH) % tileH) / tileH;
@@ -1464,9 +1471,19 @@
     }
     function at(e) {
       cx = e.clientX; cy = e.clientY; seen = true;
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+        xh.style.left = (cx + window.pageXOffset) + 'px';
+        xh.style.top = (cy + window.pageYOffset) + 'px';
+        xh.classList.add('is-on');
+      }
       if (!raf) raf = requestAnimationFrame(draw);
     }
     document.addEventListener('pointermove', at, { passive: true });
     document.addEventListener('pointerdown', at, { passive: true });
     window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+    setTimeout(function () {
+      if (seen) return;
+      cx = window.innerWidth / 2; cy = window.innerHeight / 2; seen = true;
+      draw();
+    }, 700);
   }
