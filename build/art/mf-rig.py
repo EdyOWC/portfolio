@@ -85,33 +85,25 @@ c.set_source_rgba(*SHADE, .18)                        # the marks stamped in it
 for y in (236, 254, 272):
     c.rectangle(-11, y, 22, 3); c.fill()
 
-chrome(-56, 112)                                      # the ring end at the foot
-c.arc(0, 512, 56, 0, 2 * math.pi); c.fill()
-c.set_operator(cairo.OPERATOR_CLEAR)
-c.arc(0, 512, 35, 0, 2 * math.pi); c.fill()
-c.set_operator(cairo.OPERATOR_OVER)
-c.set_source_rgba(*SHADE, .28)
-c.set_line_width(2.4); c.arc(0, 512, 36.5, 0, 2 * math.pi); c.stroke()
+chrome(-22, 44)                                       # a plain rounded tip
+c.arc(0, 470, 22, 0, 2 * math.pi); c.fill()
 c.restore()
 s.write_to_png(f'{OUT}/rig-wrench.png'); print('rig-wrench.png', WW, WH)
 
-# ---------- the lead, one tile of its curl ----------
+# ---------- the lead: one run, stretched to the page, so its ends always meet ----------
 CW, CH = 300, 760
-s, c = surface(CW, CH)
-def cable_path(ctx, amp=26, cx=228):
-    """the run of the lead, curling gently; it tiles head to tail"""
-    ctx.move_to(cx, 0)
-    steps = 140
-    for i in range(1, steps + 1):
-        t = i / steps
-        ctx.line_to(cx + math.sin(t * 2 * math.pi) * amp, t * CH)
-c.set_line_width(19); c.set_line_cap(cairo.LINE_CAP_ROUND)
-c.set_source_rgba(0, 0, 0, .22); cable_path(c); c.translate(3, 4); c.stroke()
-c.identity_matrix()
-c.set_source_rgba(*CABLE, 1); c.set_line_width(17); cable_path(c); c.stroke()
-c.set_source_rgba(1, 1, 1, .13); c.set_line_width(5)
-c.save(); c.translate(-4, 0); cable_path(c); c.stroke(); c.restore()
-s.write_to_png(f'{OUT}/rig-cable.png'); print('rig-cable.png', CW, CH)
+pts = []
+for i in range(161):
+    t = i / 160
+    pts.append((228 + math.sin(t * 2 * math.pi) * 26, t * CH))
+d = 'M %.1f %.1f ' % pts[0] + ' '.join('L %.1f %.1f' % q for q in pts[1:])
+svg = (
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="none">' % (CW, CH)
+  + '<path d="%s" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="19" transform="translate(3,4)"/>' % d
+  + '<path d="%s" fill="none" stroke="#1c261e" stroke-width="17"/>' % d
+  + '<path d="%s" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="5" transform="translate(-4,0)"/>' % d
+  + '</svg>')
+open(f'{OUT}/rig-cable.svg', 'w', encoding='utf-8').write(svg); print('rig-cable.svg', CW, CH)
 
 # ---------- its two ends, curling back rather than running off the page ----------
 def plug(name, flip):
@@ -119,7 +111,7 @@ def plug(name, flip):
     w, h = 300, 430
     s, c = surface(w, h)
     c.save()
-    if flip: c.translate(w, h); c.rotate(math.pi)
+    if flip: c.translate(0, h); c.scale(1, -1)
 
     def curl(ctx):
         ctx.move_to(228, h)                            # up from the run below
@@ -130,8 +122,8 @@ def plug(name, flip):
     c.set_source_rgba(0, 0, 0, .22); c.set_line_width(19)
     c.save(); c.translate(4, 5); curl(c); c.stroke(); c.restore()
     c.set_source_rgba(*CABLE, 1); c.set_line_width(17); curl(c); c.stroke()
-    c.set_source_rgba(1, 1, 1, .15); c.set_line_width(4.5)
-    c.save(); c.translate(-3, -3); curl(c); c.stroke(); c.restore()
+    c.set_source_rgba(1, 1, 1, .13); c.set_line_width(5)
+    c.save(); c.translate(-4, 0); curl(c); c.stroke(); c.restore()
 
     def rr(x, y, ww, hh, r):
         c.new_sub_path()
