@@ -1342,3 +1342,22 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
     setTimeout(fitAll, 400); setTimeout(fitAll, 1500);
   }());
+
+  /* ---------- a click leaves a mark ----------
+     The page is about interfaces, so the pointer is a digital one and every
+     place it was pressed keeps a small red stamp for the rest of the visit. */
+  if ((' ' + (document.body.dataset.fx || '') + ' ').indexOf(' cursor ') > -1) {
+    var stamps = document.createElement('div');
+    stamps.className = 'stamps';
+    stamps.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(stamps);
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (stamps.childNodes.length > 400) stamps.removeChild(stamps.firstChild);
+      var s = document.createElement('span');
+      s.className = 'stamp';
+      s.style.left = (e.pageX) + 'px';
+      s.style.top = (e.pageY) + 'px';
+      stamps.appendChild(s);
+    }, { passive: true });
+  }

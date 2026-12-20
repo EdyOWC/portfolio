@@ -2877,3 +2877,91 @@ body[data-theme="ledger"] .sect__kick,
 body[data-theme="ledger"] .more h2 { color: rgba(240,242,255,.78); }
 body[data-theme="ledger"] .shot figcaption,
 body[data-theme="ledger"] .gate__cap { color: rgba(240,242,255,.88); }
+
+/* ---- pixel: the page over a field of digits, behind a white scrim ----
+   Black text, bold green links, and a cursor that belongs to the subject. */
+body[data-theme="pixel"] {
+  --paper:   #F4F5F3;
+  --paper-2: #E9EBE8;
+  --paper-3: #DCDFDB;
+  --stage:   #E4E7E3;
+  --wash:    #EDEFEC;
+  --ink:     #06080A;
+  --ink-2:   #14181C;
+  --ink-3:   #41474C;
+  --rule:    rgba(6,8,10,.26);
+  --rule-2:  rgba(6,8,10,.45);
+  --off:     rgba(6,8,10,.06);
+  --mark:    #0A7A33;
+  --measure: 80ch;
+  color: var(--ink);
+  background: #F4F5F3;
+}
+body[data-theme="pixel"].has-bg::before {
+  background-image: linear-gradient(rgba(255,255,255,.66), rgba(255,255,255,.66)), var(--bg);
+  background-size: auto, 250px auto;
+  background-position: center, center top;
+  background-attachment: scroll, fixed;
+  background-repeat: no-repeat, repeat;
+}
+body[data-theme="pixel"]::after { content: none; }
+body[data-theme="pixel"] .mast {
+  background: rgba(244,245,243,.86);
+  backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid rgba(6,8,10,.2);
+}
+body[data-theme="pixel"] .mast__name, body[data-theme="pixel"] .phead h1 { color: var(--ink); }
+body[data-theme="pixel"] .mast__nav a { color: rgba(6,8,10,.76); }
+body[data-theme="pixel"] .mast__nav a:hover,
+body[data-theme="pixel"] .mast__nav a[aria-current="page"] { color: #000; border-bottom-color: var(--mark); }
+body[data-theme="pixel"] .nav__menu { background: #F4F5F3; border-color: var(--rule); }
+body[data-theme="pixel"] .crumb { color: #0A7A33; }
+body[data-theme="pixel"] .article h2 { color: #06080A; }
+body[data-theme="pixel"] .phead p, body[data-theme="pixel"] .prose { color: var(--ink-2); }
+/* the links are the live part of the page: heavier, green, and plainly marked */
+body[data-theme="pixel"] .prose a {
+  color: #06621F; font-weight: 600;
+  background: rgba(31,214,96,.2);
+  border-radius: 2px;
+  text-decoration-thickness: 2px; text-decoration-color: #1FA64A;
+}
+body[data-theme="pixel"] .prose a:hover { color: #04440F; background: rgba(31,214,96,.42); }
+body[data-theme="pixel"] .facts { border-color: var(--rule); }
+body[data-theme="pixel"] .facts .k { color: var(--ink-3); }
+body[data-theme="pixel"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="pixel"] .shot img { background: #F4F5F3; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+body[data-theme="pixel"] .foot { background: rgba(233,235,232,.9); border-top: 1px solid var(--rule); }
+body[data-theme="pixel"] .tile__frame { background: #E9EBE8; }
+body[data-theme="pixel"] .bigbtn--get a { background: #06621F; color: #EFFFF3; box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+body[data-theme="pixel"] .prose p { line-height: 1.85; }
+body[data-theme="pixel"] .article,
+body[data-theme="pixel"] .article > *,
+body[data-theme="pixel"] .phead > *,
+body[data-theme="pixel"] .facts { margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  body[data-theme="pixel"].has-bg::before {
+    background-size: auto, 190px auto;
+    background-attachment: scroll, scroll;
+  }
+}
+
+/* ---- the pointer goes digital, and every click leaves a red stamp ---- */
+body[data-fx~="cursor"],
+body[data-fx~="cursor"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg shape-rendering='crispEdges'%3E%3Cpath d='M4 2h3v3H4zM7 5h3v3H7zM10 8h3v3h-3zM13 11h3v3h-3zM16 14h3v3h-3zM4 5h3v3H4zM4 8h3v3H4zM4 11h3v3H4zM4 14h3v3H4zM4 17h3v3H4zM4 20h3v3H4zM7 20h3v3H7zM10 17h3v3h-3zM7 17h3v3H7zM10 20h3v3h-3zM13 17h3v3h-3z' fill='%2300120a'/%3E%3Cpath d='M6 4h2v2H6zM8 6h2v2H8zM10 8h2v2h-2zM12 10h2v2h-2zM14 12h2v2h-2zM6 6h2v2H6zM6 8h2v2H6zM6 10h2v2H6zM6 12h2v2H6zM6 14h2v2H6zM6 16h2v2H6zM6 18h2v2H6zM8 16h2v2H8zM10 16h2v2h-2zM8 18h2v2H8z' fill='%2334FF7A'/%3E%3C/g%3E%3C/svg%3E") 4 2, auto;
+}
+body[data-fx~="cursor"] a,
+body[data-fx~="cursor"] button,
+body[data-fx~="cursor"] summary,
+body[data-fx~="cursor"] [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg shape-rendering='crispEdges'%3E%3Cpath d='M8 2h6v2H8zM6 4h2v10H6zM14 4h2v4h-2zM16 8h6v2h-6zM22 10h2v10h-2zM8 20h14v2H8zM6 14h2v6H6z' fill='%2300120a'/%3E%3Cpath d='M9 4h4v8H9zM13 9h8v2h-8zM8 12h14v8H8z' fill='%2334FF7A'/%3E%3C/g%3E%3C/svg%3E") 8 2, pointer;
+}
+.stamps { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.stamp {
+  position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%; background: #D81226;
+  box-shadow: 0 0 0 1px rgba(120,0,12,.55), 0 1px 3px rgba(0,0,0,.35);
+  animation: stamp-in .22s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes stamp-in { from { transform: scale(.2); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }

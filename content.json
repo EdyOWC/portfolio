@@ -1748,7 +1748,7 @@
       "section": "diaries",
       "title": "Moving to the Digital Age",
       "year": "2025",
-      "description": "Four ways to study film that film studies does not teach: data, interfaces, cognitive experiments and design.",
+      "description": "BA + MFA insights",
       "blocks": [],
       "text": "moving-to-the-digital-age",
       "tags": [
@@ -1757,8 +1757,11 @@
         "Opinions"
       ],
       "cover": "assets/img/diary-moving-to-the-digital-age-ba-mfa.jpg",
-      "coverBg": "#F4F2EE",
-      "hideDesc": true
+      "hideDesc": true,
+      "theme": "pixel",
+      "fx": "cursor",
+      "bg": "assets/img/mda-digits-bg.jpg",
+      "opener": false
     },
     {
       "slug": "rokus-basilisk-1",
