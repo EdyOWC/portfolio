@@ -1390,9 +1390,9 @@
      from the picture itself, and each band climbed is another ten metres. The
      reading is given in degrees, on the scale of the real place it is drawn on. */
   if ((' ' + (document.body.dataset.fx || '') + ' ').indexOf(' survey ') > -1) {
-    var LAT0 = 32.606409675092675, LON0 = 35.11644346068311;   /* the foot of the sheet */
-    var SPAN = 0.02;                                           /* degrees across it */
-    var TARGET = { lat: 32.622086075092675, lon: 35.13081626068311, tol: 0.0001, hold: 3000 };
+    var LAT0 = 32.543704075092675, LON0 = 35.05895226068311;   /* the foot of the sheet */
+    var SPAN = 0.1;                                            /* degrees across it */
+    var TARGET = { lat: 32.622086075092675, lon: 35.13081626068311, tol: 0.0005, hold: 3000 };
     var grid = null, GW = 0, GH = 0, STEP = 10;
 
     var fix = document.createElement('div');
@@ -1404,15 +1404,20 @@
     document.body.appendChild(fix);
     var elX = fix.querySelector('.fix__x'), elY = fix.querySelector('.fix__y'), elA = fix.querySelector('.fix__a');
 
-    fetch('/assets/hills-levels.json').then(function (r) { return r.json(); }).then(function (j) {
-      grid = j.d; GW = j.w; GH = j.h; STEP = j.step || 10;
-    }).catch(function () { grid = null; });
+    /* the heights live beside the map, so the path follows it on any base */
+    var bg = (getComputedStyle(document.body).getPropertyValue('--bg') || '').match(/url\(['"]?([^'")]+)/);
+    if (bg) {
+      fetch(bg[1].replace(/[^/]+$/, 'hills-levels.json')).then(function (r) { return r.json(); }).then(function (j) {
+        grid = j.d; GW = j.w; GH = j.h; STEP = j.step || 10;
+      }).catch(function () { grid = null; });
+    }
 
     function height(px, py) {
-      if (!grid) return 0;
-      var docW = document.documentElement.scrollWidth;
-      var tileH = docW * (GH / GW);                 /* the map is drawn page-wide and repeats */
-      var u = Math.min(.9999, Math.max(0, px / docW));
+      if (!grid) return null;
+      /* the map is drawn across the body's own box, not the window, and repeats */
+      var mapW = document.body.clientWidth || document.documentElement.scrollWidth;
+      var tileH = mapW * (GH / GW);
+      var u = Math.min(.9999, Math.max(0, px / mapW));
       var v = (((py % tileH) + tileH) % tileH) / tileH;
       var ch = grid.charAt(Math.floor(v * GH) * GW + Math.floor(u * GW));
       var n = '0123456789a'.indexOf(ch);
@@ -1446,7 +1451,8 @@
       var lat = LAT0 + ((docH - py) / docH) * SPAN;
       elY.textContent = lat.toFixed(6);
       elX.textContent = lon.toFixed(6);
-      elA.textContent = height(px, py);
+      var h = height(px, py);
+      elA.textContent = (h === null ? '--' : h);
       fix.classList.add('is-on');
       var near = Math.abs(lat - TARGET.lat) < TARGET.tol && Math.abs(lon - TARGET.lon) < TARGET.tol;
       fix.classList.toggle('is-near', near && !given);
