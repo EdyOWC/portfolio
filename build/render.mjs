@@ -180,7 +180,8 @@ function block(b, page) {
     case 'aside': {
       /* A rail of things set beside the words: pictures, loops, recordings,
          or an embedded video, stacked in one column next to the paragraphs. */
-      const rail = (b.media || []).map(im => {
+      const list = b.media || (b.image ? [b.image] : []);
+      const rail = list.map(im => {
         const src = im.src || '';
         let el;
         if (/^youtube:/.test(src)) {
