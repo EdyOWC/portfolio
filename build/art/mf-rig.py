@@ -63,47 +63,110 @@ def chrome(x, w):
     g.add_color_stop_rgba(1, .40, .45, .43, 1)
     c.set_source(g)
 
-c.save(); c.translate(WW / 2, 96); c.rotate(math.radians(5))
+def edge(alpha=.34):
+    c.set_source_rgba(*SHADE, alpha); c.set_line_width(2.2); c.stroke()
 
-# the open end at the top, set at a slight angle as a real one is
-chrome(-58, 116)
+c.save(); c.translate(WW / 2, 104); c.rotate(math.radians(4))
+
+# the open end, set at the angle a real one is cut to
 c.save(); c.rotate(math.radians(-15))
-c.move_to(-54, 0); c.curve_to(-54, -66, -34, -86, 0, -86)
-c.curve_to(34, -86, 54, -66, 54, 0); c.line_to(-54, 0); c.close_path(); c.fill()
-c.set_operator(cairo.OPERATOR_CLEAR)                  # the jaws, cleared out
-c.move_to(-25, -92); c.line_to(25, -92); c.line_to(25, -36)
-c.curve_to(25, -22, 16, -16, 0, -16); c.curve_to(-16, -16, -25, -22, -25, -36)
+def head_path():
+    c.move_to(-52, 16)
+    c.curve_to(-56, -40, -38, -84, 0, -84)
+    c.curve_to(38, -84, 56, -40, 52, 16)
+    c.curve_to(40, 34, -40, 34, -52, 16); c.close_path()
+chrome(-56, 112); head_path(); c.fill()
+head_path(); edge(.3)
+c.set_operator(cairo.OPERATOR_CLEAR)                  # the jaws
+c.move_to(-24, -96); c.line_to(24, -96); c.line_to(24, -34)
+c.curve_to(24, -20, 15, -14, 0, -14); c.curve_to(-15, -14, -24, -20, -24, -34)
 c.close_path(); c.fill()
 c.set_operator(cairo.OPERATOR_OVER)
+c.set_source_rgba(*SHADE, .3)                         # the inner wall of the jaws
+c.set_line_width(2); c.move_to(-24, -74); c.line_to(-24, -34)
+c.curve_to(-24, -20, -15, -14, 0, -14); c.curve_to(15, -14, 24, -20, 24, -34)
+c.line_to(24, -74); c.stroke()
+c.set_source_rgba(1, 1, 1, .3)                        # a light along the top of the head
+c.set_line_width(4); c.move_to(-40, -56); c.curve_to(-26, -76, 16, -78, 34, -62); c.stroke()
 c.restore()
 
-chrome(-27, 54)                                       # the shank, waisted
-c.move_to(-27, 0); c.curve_to(-20, 120, -19, 330, -22, 470)
-c.line_to(22, 470); c.curve_to(19, 330, 20, 120, 27, 0)
-c.close_path(); c.fill()
-c.set_source_rgba(*SHADE, .18)                        # the marks stamped in it
-for y in (236, 254, 272):
+def shank_path():                                     # the shank, waisted and bevelled
+    c.move_to(-30, 6); c.curve_to(-22, 110, -20, 330, -21, 452)
+    c.curve_to(-21, 470, 21, 470, 21, 452)
+    c.curve_to(20, 330, 22, 110, 30, 6); c.close_path()
+chrome(-30, 60); shank_path(); c.fill()
+shank_path(); edge(.26)
+c.set_source_rgba(1, 1, 1, .2)                        # the bevel down its face
+c.set_line_width(3.4); c.move_to(-12, 40); c.curve_to(-7, 180, -7, 330, -8, 440); c.stroke()
+c.set_source_rgba(*SHADE, .16)                        # the marks stamped in it
+for y in (238, 256, 274):
     c.rectangle(-11, y, 22, 3); c.fill()
 
-chrome(-22, 44)                                       # a plain rounded tip
-c.arc(0, 470, 22, 0, 2 * math.pi); c.fill()
+chrome(-21, 42)                                       # a plain rounded tip
+c.arc(0, 452, 21, 0, 2 * math.pi); c.fill()
+c.arc(0, 452, 21, 0, 2 * math.pi); edge(.22)
 c.restore()
 s.write_to_png(f'{OUT}/rig-wrench.png'); print('rig-wrench.png', WW, WH)
 
-# ---------- the lead: one run, stretched to the page, so its ends always meet ----------
+# ---------- a plain screwdriver beside it ----------
+DW, DH = 170, 640
+s, c = surface(DW, DH)
+c.save(); c.translate(DW / 2, 0); c.rotate(math.radians(-3)); c.translate(0, 26)
+
+def chrome2(x, w):
+    g = cairo.LinearGradient(x, 0, x + w, 0)
+    g.add_color_stop_rgba(0, .44, .48, .46, 1)
+    g.add_color_stop_rgba(.22, .88, .91, .90, 1)
+    g.add_color_stop_rgba(.55, .64, .69, .66, 1)
+    g.add_color_stop_rgba(.82, .90, .92, .91, 1)
+    g.add_color_stop_rgba(1, .38, .43, .41, 1)
+    c.set_source(g)
+
+g = cairo.LinearGradient(-46, 0, 46, 0)               # the handle, moulded dark
+g.add_color_stop_rgba(0, .07, .10, .08, 1)
+g.add_color_stop_rgba(.3, .20, .25, .21, 1)
+g.add_color_stop_rgba(.62, .12, .16, .13, 1)
+g.add_color_stop_rgba(1, .05, .07, .06, 1)
+c.set_source(g)
+c.move_to(-40, 36); c.curve_to(-40, 2, -28, -14, 0, -14)
+c.curve_to(28, -14, 40, 2, 40, 36)
+c.curve_to(44, 150, 40, 210, 30, 238)
+c.line_to(-30, 238); c.curve_to(-40, 210, -44, 150, -40, 36); c.close_path(); c.fill()
+c.set_source_rgba(0, 0, 0, .5)                        # its flutes
+for k in range(5):
+    x = -30 + k * 15
+    c.set_line_width(5); c.move_to(x, 10); c.curve_to(x + 2, 120, x + 1, 190, x, 232); c.stroke()
+c.set_source_rgba(1, 1, 1, .1)
+c.set_line_width(3); c.move_to(-22, 6); c.curve_to(-20, 120, -21, 190, -22, 230); c.stroke()
+
+chrome2(-20, 40)                                      # the ferrule
+c.rectangle(-20, 236, 40, 22); c.fill()
+chrome2(-11, 22)                                      # the shaft
+c.rectangle(-11, 252, 22, 300); c.fill()
+chrome2(-14, 28)                                      # the flat tip
+c.move_to(-11, 540); c.line_to(11, 540); c.line_to(13, 580)
+c.line_to(-13, 580); c.close_path(); c.fill()
+c.set_source_rgba(*SHADE, .3)
+c.set_line_width(2); c.rectangle(-11, 252, 22, 300); c.stroke()
+c.restore()
+s.write_to_png(f'{OUT}/rig-driver.png'); print('rig-driver.png', DW, DH)
+
+# ---------- the lead, one tile of its curl; the page fits a whole number of them ----------
 CW, CH = 300, 760
-pts = []
-for i in range(161):
-    t = i / 160
-    pts.append((228 + math.sin(t * 2 * math.pi) * 26, t * CH))
-d = 'M %.1f %.1f ' % pts[0] + ' '.join('L %.1f %.1f' % q for q in pts[1:])
-svg = (
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" preserveAspectRatio="none">' % (CW, CH)
-  + '<path d="%s" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="19" transform="translate(3,4)"/>' % d
-  + '<path d="%s" fill="none" stroke="#1c261e" stroke-width="17"/>' % d
-  + '<path d="%s" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="5" transform="translate(-4,0)"/>' % d
-  + '</svg>')
-open(f'{OUT}/rig-cable.svg', 'w', encoding='utf-8').write(svg); print('rig-cable.svg', CW, CH)
+s, c = surface(CW, CH)
+def cable_path(ctx, amp=44, cx=228):
+    ctx.move_to(cx, 0)
+    steps = 300
+    for i in range(1, steps + 1):
+        t = i / steps
+        ctx.line_to(cx + math.sin(t * 2 * math.pi) * amp, t * CH)
+c.set_line_cap(cairo.LINE_CAP_ROUND)
+c.set_source_rgba(0, 0, 0, .22); c.set_line_width(19)
+c.save(); c.translate(3, 2); cable_path(c); c.stroke(); c.restore()
+c.set_source_rgba(*CABLE, 1); c.set_line_width(17); cable_path(c); c.stroke()
+c.set_source_rgba(1, 1, 1, .13); c.set_line_width(5)
+c.save(); c.translate(-4, 0); cable_path(c); c.stroke(); c.restore()
+s.write_to_png(f'{OUT}/rig-cable.png'); print('rig-cable.png', CW, CH)
 
 # ---------- its two ends, curling back rather than running off the page ----------
 def plug(name, flip):

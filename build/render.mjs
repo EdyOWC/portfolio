@@ -532,7 +532,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
   (' ' + fx + ' ').indexOf(' cards ') > -1
     ? '\n<div class="rain" aria-hidden="true"></div>' : ''}${
   (' ' + fx + ' ').indexOf(' rig ') > -1
-    ? '\n<div class="rig" aria-hidden="true"><span class="rig__screws"></span><span class="rig__wrench"></span>'
+    ? '\n<div class="rig" aria-hidden="true"><span class="rig__screws"></span><span class="rig__wrench"></span><span class="rig__driver"></span>'
       + '<span class="rig__cable"></span><span class="rig__plug rig__plug--top"></span>'
       + '<span class="rig__plug rig__plug--bottom"></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' film ') > -1

@@ -1309,3 +1309,21 @@
     setTimeout(function () { document.body.classList.add('is-worn'); }, 30000);
     setTimeout(function () { document.body.classList.add('is-faded'); }, 120000);
   }
+
+  /* the lead: fit a whole number of curls between its two plugs, so both ends meet */
+  (function () {
+    var cable = document.querySelector('.rig__cable');
+    if (!cable) return;
+    function fit() {
+      var w = cable.offsetWidth, h = cable.offsetHeight;
+      if (!w || !h) return;
+      var base = w * 760 / 300;
+      var n = Math.max(1, Math.round(h / base));
+      cable.style.backgroundSize = w + 'px ' + (h / n) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    setTimeout(fit, 400); setTimeout(fit, 1500);
+  }());
