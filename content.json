@@ -1675,16 +1675,20 @@
       "slug": "1022-films",
       "section": "diaries",
       "title": "1022 Films",
-      "year": "2025",
-      "description": "Every film I have ever seen, counted and sorted by decade, and what the shape of that curve says.",
+      "year": "2026",
+      "description": "Every film I have ever seen, listed and dated, and what the shape of that curve says about distribution",
       "blocks": [],
-      "cover": "assets/img/diary-1022-films.jpg",
+      "cover": "assets/img/films-1022-cover.jpg",
       "tags": [
         "Data",
-        "Cinema"
+        "Cinema",
+        "Opinions"
       ],
       "text": "1022-films",
-      "hideDesc": true
+      "hideDesc": true,
+      "theme": "ledger",
+      "bg": "assets/img/films-ledger-bg.jpg",
+      "opener": false
     },
     {
       "slug": "all-about-those-hills",

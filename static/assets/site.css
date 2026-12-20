@@ -2792,3 +2792,73 @@ body[data-fx~="rig"] .foot { position: relative; z-index: 1; }
   .rig__cable { width: 130px; background-size: 130px 329px; left: -2px; top: 182px; bottom: 332px; opacity: .5; }
   .rig__plug { width: 130px; height: 186px; left: -2px; opacity: .6; background-size: 130px 186px; }
 }
+
+/* ---- ledger: the list itself as the page, under a thin blue wash ----
+   The background is a photograph of his own spreadsheet. The layer over it is
+   kept light on purpose, so the rows and years stay legible behind the words. */
+body[data-theme="ledger"] {
+  --paper:   #E8EDF4;
+  --paper-2: #DEE5EF;
+  --paper-3: #CFD9E8;
+  --stage:   #D9E1EC;
+  --wash:    #E2E8F2;
+  --ink:     #10151F;
+  --ink-2:   #26324A;
+  --ink-3:   #4C5D7A;
+  --rule:    rgba(16,21,31,.22);
+  --rule-2:  rgba(16,21,31,.4);
+  --off:     rgba(16,21,31,.06);
+  --mark:    #11407F;
+  color: var(--ink);
+  background: #E8EDF4;
+}
+body[data-theme="ledger"].has-bg::before {
+  background-image: linear-gradient(180deg,
+      rgba(22,56,116,.34) 0%, rgba(22,56,116,.4) 55%, rgba(22,56,116,.44) 100%),
+    linear-gradient(rgba(238,243,250,.48), rgba(238,243,250,.48)), var(--bg);
+  background-size: auto, auto, 720px auto;
+  background-position: center, center, center top;
+  background-attachment: scroll, scroll, fixed;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+body[data-theme="ledger"]::after { content: none; }
+body[data-theme="ledger"] .mast {
+  background: rgba(226,233,243,.8);
+  backdrop-filter: saturate(120%) blur(10px);
+  border-bottom: 1px solid rgba(16,21,31,.18);
+}
+body[data-theme="ledger"] .mast__name, body[data-theme="ledger"] .phead h1 { color: var(--ink); }
+body[data-theme="ledger"] .mast__nav a { color: rgba(16,21,31,.74); }
+body[data-theme="ledger"] .mast__nav a:hover,
+body[data-theme="ledger"] .mast__nav a[aria-current="page"] { color: #06101F; border-bottom-color: var(--mark); }
+body[data-theme="ledger"] .nav__menu { background: #EEF2F8; border-color: var(--rule); }
+body[data-theme="ledger"] .crumb { color: var(--mark); }
+body[data-theme="ledger"] .article h2 { color: var(--mark); }
+body[data-theme="ledger"] .phead p, body[data-theme="ledger"] .prose { color: var(--ink-2); }
+body[data-theme="ledger"] .prose a { color: var(--mark); text-decoration-color: rgba(17,64,127,.5); }
+body[data-theme="ledger"] .prose a:hover { color: #06101F; }
+body[data-theme="ledger"] .facts { border-color: var(--rule); }
+body[data-theme="ledger"] .facts .k { color: var(--ink-3); }
+body[data-theme="ledger"] .facts > div { border-bottom-color: var(--rule); }
+body[data-theme="ledger"] .shot img { background: #EEF2F8; box-shadow: 0 18px 46px rgba(10,24,48,.34); }
+body[data-theme="ledger"] .gate, body[data-theme="ledger"] .widget {
+  box-shadow: 0 18px 46px rgba(10,24,48,.3); }
+body[data-theme="ledger"] .foot { background: rgba(222,229,239,.84); border-top: 1px solid var(--rule); }
+body[data-theme="ledger"] .tile__frame { background: #EEF2F8; }
+body[data-theme="ledger"] .bigbtn--get a { background: var(--mark); color: #F2F6FC; box-shadow: 0 12px 28px rgba(10,24,48,.34); }
+/* the words carry a little light of their own, so the rows behind them stay
+   visible without the text having to fight them */
+body[data-theme="ledger"] .prose p, body[data-theme="ledger"] .prose li,
+body[data-theme="ledger"] .phead h1, body[data-theme="ledger"] .phead p {
+  text-shadow: 0 1px 2px rgba(240,245,252,.9), 0 0 16px rgba(240,245,252,.75);
+}
+body[data-theme="ledger"] .prose p { line-height: 1.9; }
+@media (max-width: 720px) {
+  body[data-theme="ledger"].has-bg::before {
+    background-image: linear-gradient(180deg,
+        rgba(22,56,116,.4) 0%, rgba(22,56,116,.46) 55%, rgba(22,56,116,.5) 100%),
+      linear-gradient(rgba(238,243,250,.46), rgba(238,243,250,.46)), var(--bg);
+    background-size: auto, auto, 460px auto;
+    background-attachment: scroll, scroll, scroll;
+  }
+}
