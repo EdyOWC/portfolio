@@ -615,8 +615,36 @@ function foot(data) {
 
 /* ---------- pages ---------- */
 
+/* A steady number in [0,1) for a pair of pages, so each page gets its own
+   mix of neighbours that stays the same from one build to the next. */
+function pairChance(a, b) {
+  let h = 2166136261;
+  const str = a + '|' + b;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 1000003) / 1000003;
+}
+
 function related(data, page) {
-  const siblings = data.pages.filter(p => p.section === page.section && p.slug !== page.slug).slice(0, 3);
+  /* Every page gets its own three from its section, spread so that each
+     article is offered about as often as the others. A page can ask to be
+     offered less with "recommend" below 1 (or never, with 0). */
+  data._relatedPlan = data._relatedPlan || {};
+  if (!data._relatedPlan[page.section]) {
+    const pool = data.pages.filter(p => p.section === page.section);
+    const offered = Object.fromEntries(pool.map(p => [p.slug, 0]));
+    const plan = {};
+    for (const cur of pool) {
+      plan[cur.slug] = pool
+        .filter(p => p.slug !== cur.slug && (p.recommend ?? 1) > 0)
+        .map(p => ({ p, load: offered[p.slug] / (p.recommend ?? 1), tie: pairChance(cur.slug, p.slug) }))
+        .sort((x, y) => x.load - y.load || x.tie - y.tie)
+        .slice(0, 3)
+        .map(x => x.p);
+      plan[cur.slug].forEach(p => { offered[p.slug] += 1; });
+    }
+    data._relatedPlan[page.section] = plan;
+  }
+  const siblings = data._relatedPlan[page.section][page.slug] || [];
   if (!siblings.length) return '';
   return `<div class="wrap"><section class="related">
   <h2>Elsewhere in this section</h2>
