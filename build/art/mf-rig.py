@@ -142,12 +142,21 @@ c.set_line_width(3); c.move_to(-22, 6); c.curve_to(-20, 120, -21, 190, -22, 230)
 chrome2(-20, 40)                                      # the ferrule
 c.rectangle(-20, 236, 40, 22); c.fill()
 chrome2(-11, 22)                                      # the shaft
-c.rectangle(-11, 252, 22, 300); c.fill()
-chrome2(-14, 28)                                      # the flat tip
-c.move_to(-11, 540); c.line_to(11, 540); c.line_to(13, 580)
-c.line_to(-13, 580); c.close_path(); c.fill()
+c.rectangle(-11, 252, 22, 272); c.fill()
 c.set_source_rgba(*SHADE, .3)
-c.set_line_width(2); c.rectangle(-11, 252, 22, 300); c.stroke()
+c.set_line_width(2); c.rectangle(-11, 252, 22, 272); c.stroke()
+chrome2(-15, 30)                                      # ground to a flat blade
+c.move_to(-11, 506); c.line_to(11, 506)
+c.line_to(15, 556); c.line_to(15, 584); c.line_to(-15, 584)
+c.line_to(-15, 556); c.close_path(); c.fill()
+c.set_source_rgba(*SHADE, .34)                        # the two ground faces
+c.set_line_width(1.8)
+c.move_to(-11, 506); c.line_to(-15, 556); c.line_to(-15, 584)
+c.line_to(15, 584); c.line_to(15, 556); c.line_to(11, 506); c.stroke()
+c.set_source_rgba(1, 1, 1, .22)
+c.set_line_width(3); c.move_to(-4, 516); c.line_to(-6, 580); c.stroke()
+c.set_source_rgba(*SHADE, .45)                        # the squared-off end
+c.rectangle(-15, 580, 30, 4); c.fill()
 c.restore()
 s.write_to_png(f'{OUT}/rig-driver.png'); print('rig-driver.png', DW, DH)
 

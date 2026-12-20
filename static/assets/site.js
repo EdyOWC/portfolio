@@ -1321,9 +1321,20 @@
       var n = Math.max(1, Math.round(h / base));
       cable.style.backgroundSize = w + 'px ' + (h / n) + 'px';
     }
-    fit();
-    window.addEventListener('resize', fit);
-    window.addEventListener('load', fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    setTimeout(fit, 400); setTimeout(fit, 1500);
+    var screws = document.querySelector('.rig__screws');
+    function trim() {                                  /* no half a screw at the end of the trail */
+      if (!screws) return;
+      screws.style.height = '';
+      var w = screws.offsetWidth, room = screws.offsetHeight;
+      if (!w || !room) return;
+      var base = w * 880 / 170;
+      var n = Math.max(1, Math.floor(room / base));
+      screws.style.height = (n * base) + 'px';
+    }
+    function fitAll() { fit(); trim(); }
+    fitAll();
+    window.addEventListener('resize', fitAll);
+    window.addEventListener('load', fitAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    setTimeout(fitAll, 400); setTimeout(fitAll, 1500);
   }());
