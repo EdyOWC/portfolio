@@ -1493,7 +1493,7 @@
     {
       "slug": "media-visions-further-other-and-completely-new",
       "section": "diaries",
-      "title": "Further, Other and Completely New",
+      "title": "Media Visions- Further, Other and Completely New",
       "year": "2026",
       "description": "A model for telling real innovation from the same thing in green. Entertainment is a solved problem; what is the vision now?",
       "blocks": [],
@@ -1503,7 +1503,10 @@
         "Cinema"
       ],
       "cover": "assets/img/diary-media-visions-further-other-and-completely-new.jpg",
-      "hideDesc": true
+      "hideDesc": true,
+      "theme": "pinkdream",
+      "fx": "dream",
+      "opener": false
     },
     {
       "slug": "360",

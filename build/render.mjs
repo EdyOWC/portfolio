@@ -4,7 +4,7 @@
    Used by build.mjs (Node) and by build.html (browser).
    ========================================================= */
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap';
 
 /* Permissions handed to every embedded frame. This is the whole reason
    for leaving a hosted portfolio builder: XR, camera, gyroscope, fullscreen. */
@@ -559,7 +559,9 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
       + '<span class="rig__plug rig__plug--bottom"></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' film ') > -1
     ? '\n<div class="film" aria-hidden="true"><div class="film__roll"></div><div class="film__walk"></div><div class="film__wear"></div>'
-      + '<div class="film__cue"></div><div class="film__fade"></div></div>' : ''}`;
+      + '<div class="film__cue"></div><div class="film__fade"></div></div>' : ''}${
+  (' ' + fx + ' ').indexOf(' dream ') > -1
+    ? '\n<div class="dream" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' : ''}`;
 }
 
 function mast(data, current) {
