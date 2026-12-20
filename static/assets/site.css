@@ -2797,24 +2797,25 @@ body[data-fx~="rig"] .foot { position: relative; z-index: 1; }
    The background is a photograph of his own spreadsheet. The layer over it is
    kept light on purpose, so the rows and years stay legible behind the words. */
 body[data-theme="ledger"] {
-  --paper:   #E8EDF4;
-  --paper-2: #DEE5EF;
-  --paper-3: #CFD9E8;
-  --stage:   #D9E1EC;
-  --wash:    #E2E8F2;
-  --ink:     #10151F;
-  --ink-2:   #26324A;
-  --ink-3:   #4C5D7A;
-  --rule:    rgba(16,21,31,.22);
-  --rule-2:  rgba(16,21,31,.4);
-  --off:     rgba(16,21,31,.06);
-  --mark:    #11407F;
+  --paper:   #2D38FF;
+  --paper-2: #2733E6;
+  --paper-3: #1E29C8;
+  --stage:   #2630DB;
+  --wash:    #2A34F0;
+  --ink:     #FFFFFF;
+  --ink-2:   rgba(255,255,255,.92);
+  --ink-3:   rgba(255,255,255,.76);
+  --rule:    rgba(255,255,255,.3);
+  --rule-2:  rgba(255,255,255,.5);
+  --off:     rgba(255,255,255,.1);
+  --mark:    #FFFFFF;
+  --measure: 80ch;
   color: var(--ink);
-  background: #E8EDF4;
+  background: #2D38FF;
 }
 body[data-theme="ledger"].has-bg::before {
   background-image: linear-gradient(180deg,
-      rgba(45,56,255,.6) 0%, rgba(40,50,236,.64) 55%, rgba(36,46,214,.68) 100%), var(--bg);
+      rgba(45,56,255,.86) 0%, rgba(45,56,255,.88) 55%, rgba(45,56,255,.9) 100%), var(--bg);
   background-size: auto, 720px auto;
   background-position: center, center top;
   background-attachment: scroll, fixed;
@@ -2822,37 +2823,37 @@ body[data-theme="ledger"].has-bg::before {
 }
 body[data-theme="ledger"]::after { content: none; }
 body[data-theme="ledger"] .mast {
-  background: rgba(58,70,232,.62);
+  background: rgba(45,56,255,.86);
   backdrop-filter: saturate(120%) blur(10px);
   border-bottom: 1px solid rgba(16,21,31,.18);
 }
 body[data-theme="ledger"] .mast__name { color: #F2F4FF; }
-body[data-theme="ledger"] .phead h1 { color: var(--ink); }
+body[data-theme="ledger"] .phead h1 { color: #FFFFFF; }
 body[data-theme="ledger"] .mast__nav a { color: rgba(242,244,255,.82); }
 body[data-theme="ledger"] .mast__nav a:hover,
 body[data-theme="ledger"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
-body[data-theme="ledger"] .nav__menu { background: #2D38E8; border-color: rgba(255,255,255,.3); }
+body[data-theme="ledger"] .nav__menu { background: #2630DB; border-color: rgba(255,255,255,.3); }
 body[data-theme="ledger"] .nav__menu a { color: #F2F4FF; }
-body[data-theme="ledger"] .crumb { color: #16205E; }
-body[data-theme="ledger"] .article h2 { color: var(--mark); }
+body[data-theme="ledger"] .crumb { color: rgba(255,255,255,.86); }
+body[data-theme="ledger"] .article h2 { color: #FFFFFF; }
 body[data-theme="ledger"] .phead p, body[data-theme="ledger"] .prose { color: var(--ink-2); }
-body[data-theme="ledger"] .prose a { color: var(--mark); text-decoration-color: rgba(17,64,127,.5); }
-body[data-theme="ledger"] .prose a:hover { color: #06101F; }
+body[data-theme="ledger"] .prose a { color: #FFFFFF; text-decoration-color: rgba(255,255,255,.6); }
+body[data-theme="ledger"] .prose a:hover { color: #D7DBFF; }
 body[data-theme="ledger"] .facts { border-color: var(--rule); }
 body[data-theme="ledger"] .facts .k { color: var(--ink-3); }
 body[data-theme="ledger"] .facts > div { border-bottom-color: var(--rule); }
 body[data-theme="ledger"] .shot img { background: #EEF2F8; box-shadow: 0 18px 46px rgba(10,24,48,.34); }
 body[data-theme="ledger"] .gate, body[data-theme="ledger"] .widget {
   box-shadow: 0 18px 46px rgba(10,24,48,.3); }
-body[data-theme="ledger"] .foot { background: rgba(58,70,232,.66); border-top: 1px solid rgba(255,255,255,.26); color: #EEF0FF; }
+body[data-theme="ledger"] .foot { background: rgba(32,42,214,.9); border-top: 1px solid rgba(255,255,255,.26); color: #EEF0FF; }
 body[data-theme="ledger"] .foot a { color: #EEF0FF; }
 body[data-theme="ledger"] .tile__frame { background: #EEF2F8; }
-body[data-theme="ledger"] .bigbtn--get a { background: var(--mark); color: #F2F6FC; box-shadow: 0 12px 28px rgba(10,24,48,.34); }
+body[data-theme="ledger"] .bigbtn--get a { background: #FFFFFF; color: #1B24C8; box-shadow: 0 12px 28px rgba(10,24,48,.34); }
 /* the words carry a little light of their own, so the rows behind them stay
    visible without the text having to fight them */
 body[data-theme="ledger"] .prose p, body[data-theme="ledger"] .prose li,
 body[data-theme="ledger"] .phead h1, body[data-theme="ledger"] .phead p {
-  text-shadow: 0 1px 10px rgba(226,232,252,.45);
+  text-shadow: 0 1px 8px rgba(10,16,96,.45);
 }
 body[data-theme="ledger"] .prose p { line-height: 1.9; }
 body[data-theme="ledger"] .article,
@@ -2862,7 +2863,7 @@ body[data-theme="ledger"] .facts { margin-left: auto; margin-right: auto; }
 @media (max-width: 720px) {
   body[data-theme="ledger"].has-bg::before {
     background-image: linear-gradient(180deg,
-        rgba(45,56,255,.64) 0%, rgba(40,50,236,.68) 55%, rgba(36,46,214,.72) 100%), var(--bg);
+        rgba(45,56,255,.88) 0%, rgba(45,56,255,.9) 55%, rgba(45,56,255,.92) 100%), var(--bg);
     background-size: auto, 460px auto;
     background-attachment: scroll, scroll;
   }
