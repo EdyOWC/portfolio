@@ -2990,7 +2990,11 @@ body[data-theme="topo"] {
   color: var(--ink);
   background: #EFEDE1;
 }
+body[data-theme="topo"] { position: relative; }
+/* the map belongs to the page, not to the window: it scrolls with the words,
+   so a point on the sheet keeps its place, its reading and its height */
 body[data-theme="topo"].has-bg::before {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   background-image: linear-gradient(rgba(246,245,234,.62), rgba(246,245,234,.62)), var(--bg);
   background-size: auto, 100% auto;
   background-position: center, center top;
@@ -3048,6 +3052,8 @@ body[data-fx~="survey"] * {
   opacity: 0; transition: opacity .25s;
 }
 .fix.is-on { opacity: 1; }
+.fix.is-near { border-color: #1F7A2B; box-shadow: 0 0 0 3px rgba(31,122,43,.3), 0 8px 22px rgba(14,30,12,.22); }
+.fix.is-found { border-color: #1F7A2B; background: rgba(226,242,220,.95); }
 .fix b { font-weight: 700; }
 .fix .fix__alt { color: #22551F; }
 @media (max-width: 720px) { .fix { font-size: 11px; padding: .4rem .55rem; } }
