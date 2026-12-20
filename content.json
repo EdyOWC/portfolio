@@ -1597,7 +1597,10 @@
         "UX"
       ],
       "hideDesc": true,
-      "text": "pureimage"
+      "text": "pureimage",
+      "theme": "whitepage",
+      "dir": "rtl",
+      "opener": false
     },
     {
       "slug": "memory-room",

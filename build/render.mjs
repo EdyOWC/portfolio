@@ -213,15 +213,17 @@ function block(b, page) {
     case 'pair':
       /* in Hebrew the row reads from the right, so the first one named is
          the first one seen */
-      return `<div class="pair${b.fill ? ' pair--fill wide' : ''}"${
-        b.images.some(im => isHe(im.caption || '')) ? ' dir="rtl"' : ''}>${b.images.map(im => {
+      const rowCap = b.rowCaption
+        ? `<p class="pair__cap"${isHe(b.rowCaption) ? ' dir="rtl"' : ''}>${inline(b.rowCaption)}</p>` : '';
+      return `<div class="pair${b.fill ? ' pair--fill wide' : ''}${b.images.length > 2 ? ` pair--n${b.images.length}` : ''}"${
+        (b.images.some(im => isHe(im.caption || '')) || isHe(b.rowCaption || '')) ? ' dir="rtl"' : ''}>${b.images.map(im => {
         const loop = /\.(mp4|webm)$/i.test(im.src || '');
         const media = loop
           ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
           : `<img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
         return `<figure>${media}${
           im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
-      }).join('')}</div>`;
+      }).join('')}</div>${rowCap}`;
 
     /* A carousel invites the hand: the next frame is always half in view,
        so the row reads as something to push rather than a block of images. */
@@ -437,6 +439,12 @@ export function parseText(md, lang) {
     /* "@button url | label" a button out to somewhere else, opened in a new tab */
     if ((m = c.match(/^@button\s+(\S+)\s*(?:\|\s*([\s\S]+))?$/))) {
       blocks.push({ type: 'button', href: m[1], label: (m[2] || 'Open').trim() });
+      continue;
+    }
+    /* "@cap words" a caption for the whole row of pictures just above */
+    if ((m = c.match(/^@cap\s+([\s\S]+)$/))) {
+      const last = blocks[blocks.length - 1];
+      if (last) last.rowCaption = m[1].trim();
       continue;
     }
     /* "@download path | label" offers a file of the page to keep */
