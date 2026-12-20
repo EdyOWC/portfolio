@@ -1324,12 +1324,11 @@
     var screws = document.querySelector('.rig__screws');
     function trim() {                                  /* no half a screw at the end of the trail */
       if (!screws) return;
-      screws.style.height = '';
       var w = screws.offsetWidth, room = screws.offsetHeight;
       if (!w || !room) return;
       var base = w * 880 / 170;
-      var n = Math.max(1, Math.floor(room / base));
-      screws.style.height = (n * base) + 'px';
+      var n = Math.max(1, Math.round(room / base));
+      screws.style.backgroundSize = w + 'px ' + (room / n) + 'px';
     }
     function fitAll() { fit(); trim(); }
     fitAll();

@@ -2757,7 +2757,7 @@ body[data-fx~="rig"] { position: relative; }
 .rig > * { position: absolute; display: block; }
 /* the trail of screws down the right, running into the wrench at its end */
 .rig__screws {
-  top: 2rem; bottom: 620px; right: 3vw; width: 74px;
+  top: 2rem; bottom: 500px; right: 3vw; width: 74px;
   background: url("img/rig-screws.png") repeat-y center top;
   background-size: 74px 383px;
   opacity: .5;
@@ -2786,7 +2786,7 @@ body[data-fx~="rig"] .mast,
 body[data-fx~="rig"] main,
 body[data-fx~="rig"] .foot { position: relative; z-index: 1; }
 @media (max-width: 1100px) {
-  .rig__screws { width: 52px; background-size: 52px 270px; right: 1vw; bottom: 470px; opacity: .42; }
+  .rig__screws { width: 52px; background-size: 52px 270px; right: 1vw; bottom: 372px; opacity: .42; }
   .rig__wrench { width: 86px; height: 240px; right: .4vw; bottom: 150px; opacity: .5; }
   .rig__driver { width: 52px; height: 196px; right: calc(.4vw + 78px); bottom: 172px; opacity: .42; }
   .rig__cable { width: 130px; background-size: 130px 329px; left: -2px; top: 182px; bottom: 332px; opacity: .5; }
