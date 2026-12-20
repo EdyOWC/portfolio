@@ -1284,12 +1284,17 @@
       fig.classList.add('is-given');
       setTimeout(function () { fig.classList.remove('is-given'); }, 1400);
       try {
-        var blob = new Blob([fig.dataset.holdText + '\n'], { type: 'text/plain;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = fig.dataset.holdFile || 'note.txt';
+        var a = document.createElement('a'), url = null;
+        if (fig.dataset.holdSrc) {
+          a.href = fig.dataset.holdSrc;
+        } else {
+          var blob = new Blob([fig.dataset.holdText + '\n'], { type: 'text/plain;charset=utf-8' });
+          url = URL.createObjectURL(blob);
+          a.href = url;
+        }
+        a.download = fig.dataset.holdFile || 'note.txt';
         document.body.appendChild(a); a.click();
-        setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 2000);
+        setTimeout(function () { a.remove(); if (url) URL.revokeObjectURL(url); }, 2000);
       } catch (e) { /* then it stays a secret */ }
     }
     function start() { clearTimeout(timer); if (!given) timer = setTimeout(give, wait); }

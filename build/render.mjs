@@ -169,7 +169,8 @@ function block(b, page) {
         : `<img src="${u(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
       /* a picture that gives something to whoever lingers on it */
       const hold = b.hold
-        ? ` data-hold="${b.hold.ms}" data-hold-file="${esc(b.hold.file)}" data-hold-text="${esc(b.hold.text)}"`
+        ? ` data-hold="${b.hold.ms}" data-hold-file="${esc(b.hold.file)}"${
+            b.hold.src ? ` data-hold-src="${u(b.hold.src)}"` : ` data-hold-text="${esc(b.hold.text)}"`}`
         : '';
       return `<figure class="shot${b.hold ? ' shot--hold' : ''}"${hold}${b.width ? ` style="max-width:${parseInt(b.width, 10)}px;margin-inline:auto"` : ''}>${media}${
         b.caption ? `<figcaption${isHe(b.caption) ? ' dir="rtl"' : ''}>${inline(b.caption)}</figcaption>` : ''}</figure>`;
@@ -420,6 +421,13 @@ export function parseText(md, lang) {
     }
     /* "@hold name.txt | 4 | the words in it" hangs a small file on the
        picture just above, for whoever rests the pointer on it long enough */
+    /* "@hold assets/img/x.png | 2" hands over a file that is already on the
+       site, rather than a note written here */
+    if ((m = c.match(/^@hold\s+(\S+)\s*\|\s*([\d.]+)\s*$/))) {
+      const last = blocks[blocks.length - 1];
+      if (last) last.hold = { src: m[1], file: m[1].split('/').pop(), ms: Math.round(parseFloat(m[2]) * 1000) };
+      continue;
+    }
     if ((m = c.match(/^@hold\s+(\S+)\s*\|\s*([\d.]+)\s*\|\s*([\s\S]+)$/))) {
       const last = blocks[blocks.length - 1];
       if (last) last.hold = { file: m[1], ms: Math.round(parseFloat(m[2]) * 1000), text: m[3].trim() };

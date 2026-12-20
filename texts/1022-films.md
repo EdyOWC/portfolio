@@ -12,9 +12,9 @@ The new development I want to describe here is my use of the API (Application Pr
 
 Finally, under review of the films and their years, I created the following summary table:
 
-@image assets/img/films-decades-table.jpg =460 | The summary table: films per decade, and each decade's share of the 1022.
+@image assets/img/films-decades-table.jpg =460 | The summary table: films per decade, and each decade's share of the 1022. Rest on it for two seconds and the updated table is yours.
 
-@widget films-per-decade | The same table, decade by decade. Switch between the count, the share and the running total, and select a decade for its numbers.
+@hold assets/img/1022-films-by-decade-updated.png | 2
 
 And here lies the real value of the effort. Out of all the films I have watched- and as a film student who did not cut corners and watched everything that was required- 80% of the films I have seen are from my birth decade onward; 90% were made after 1970; over 95% were made after World War II; and only 20 films were made pre-WW2. The oldest film I have watched is "Nosferatu" (1922), followed by "The Kid" and "Battleship Potemkin" (1925). Much as I like to think of myself as someone knowledgeable about early cinema, I still have a long way to go before I can truly claim that.
 
