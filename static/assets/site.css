@@ -2863,7 +2863,7 @@ body[data-theme="ledger"] .facts { margin-left: auto; margin-right: auto; }
 @media (max-width: 720px) {
   body[data-theme="ledger"].has-bg::before {
     background-image: linear-gradient(180deg,
-        rgba(45,56,255,.8) 0%, rgba(45,56,255,.82) 55%, rgba(45,56,255,.84) 100%), var(--bg);
+        rgba(45,56,255,.72) 0%, rgba(45,56,255,.74) 55%, rgba(45,56,255,.76) 100%), var(--bg);
     background-size: auto, 560px auto;
     background-attachment: scroll, scroll;
   }
