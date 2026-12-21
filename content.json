@@ -512,43 +512,16 @@
       ],
       "description": "An open-world PC game that lets us talk with the Israelites before crossing the Red Sea. Our mission is to find Moses’ staff by exposing the undocumented stories of the subaltern people. Made with Unity.",
       "cover": "assets/img/exodus-water.jpg",
-      "blocks": [
-        {
-          "type": "credits",
-          "rows": [
-            [
-              "Oded Y. Strauss",
-              "Product management, concept, script, Unity design and AI"
-            ],
-            [
-              "Elior Zilberstein",
-              "Programming, environment design"
-            ],
-            [
-              "Dor Atias",
-              "3D modelling, environment design"
-            ],
-            [
-              "Voices",
-              "Replica"
-            ],
-            [
-              "Engine",
-              "Unity"
-            ]
-          ]
-        },
-        {
-          "type": "todo",
-          "body": "Two things on this page still need you. Five images are referenced (exodus-01 to exodus-05); Adobe's CDN is unreachable from the build, so they need uploading. And all three videos above are hosted on Adobe's servers, re-upload them to YouTube and switch the blocks to @youtube before you cancel."
-        }
-      ],
       "text": "exodus",
       "coverFit": "cover",
       "shots": [
         "assets/img/exodus-water.jpg",
         "assets/img/exodus-npc.jpg"
-      ]
+      ],
+      "theme": "desert",
+      "fx": "desert",
+      "opener": false,
+      "hideDesc": true
     },
     {
       "slug": "mvp",

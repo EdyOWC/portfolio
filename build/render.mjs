@@ -567,7 +567,9 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
     ? '\n<div class="film" aria-hidden="true"><div class="film__roll"></div><div class="film__walk"></div><div class="film__wear"></div>'
       + '<div class="film__cue"></div><div class="film__fade"></div></div>' : ''}${
   (' ' + fx + ' ').indexOf(' dream ') > -1
-    ? '\n<div class="dream" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' : ''}`;
+    ? '\n<div class="dream" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' : ''}${
+  (' ' + fx + ' ').indexOf(' desert ') > -1
+    ? '\n<div class="desert" aria-hidden="true"><canvas class="desert__sand"></canvas><div class="desert__weed"><span></span></div></div>' : ''}`;
 }
 
 function mast(data, current) {

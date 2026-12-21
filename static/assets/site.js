@@ -1275,6 +1275,42 @@
     document.querySelectorAll('figure.swap.is-on').forEach(function (o) { if (o !== f) o.classList.remove('is-on'); });
     if (f && !e.target.closest('a')) f.classList.toggle('is-on');
   });
+
+  /* ---- desert: sand blowing in the wind, and the sea parted above the footer ---- */
+  if (/(^|\s)desert(\s|$)/.test(document.body.dataset.fx || '')) {
+    var foot = document.querySelector('footer.foot');
+    if (foot) { var sea = document.createElement('div'); sea.className = 'redsea'; sea.setAttribute('aria-hidden', 'true'); foot.parentNode.insertBefore(sea, foot); }
+    var cv = document.querySelector('.desert__sand');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (cv && cv.getContext && !still) {
+      var cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), grains = [], gust = 0, t = 0;
+      var cols = ['246,232,200', '233,210,160', '201,164,106', '255,246,226'];
+      function size() {
+        W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(220, W * H / 7000));
+        while (grains.length < n) grains.push(grain(true));
+        grains.length = n;
+      }
+      function grain(any) {
+        return { x: any ? Math.random() * W : -10 - Math.random() * 60, y: Math.random() * H,
+                 v: .8 + Math.random() * 2.6, r: .6 + Math.random() * 1.6, a: .25 + Math.random() * .45,
+                 c: cols[(Math.random() * cols.length) | 0], w: Math.random() * 6.28 };
+      }
+      function step() {
+        t += 1; gust = .5 + .5 * Math.sin(t / 240) + .35 * Math.sin(t / 61);
+        cx.clearRect(0, 0, W, H);
+        for (var i = 0; i < grains.length; i++) {
+          var g = grains[i], sp = g.v * (1 + gust * 1.4);
+          g.x += sp; g.y += Math.sin((t + g.w * 50) / 38) * .35 + .08;
+          if (g.x > W + 20 || g.y > H + 10) { grains[i] = grain(false); continue; }
+          cx.strokeStyle = 'rgba(' + g.c + ',' + g.a + ')'; cx.lineWidth = g.r; cx.lineCap = 'round';
+          cx.beginPath(); cx.moveTo(g.x, g.y); cx.lineTo(g.x - sp * 2.2, g.y - .3); cx.stroke();
+        }
+        requestAnimationFrame(step);
+      }
+      size(); window.addEventListener('resize', size); requestAnimationFrame(step);
+    }
+  }
 })();
 
   /* ---------- what a long look earns ----------
