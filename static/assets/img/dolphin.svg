@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90">
-<path d="M8 52 C30 30 70 22 110 26 C140 29 162 38 178 48 C186 52 194 52 198 50 C192 58 182 60 172 58 C160 64 140 68 112 66 C92 65 76 68 60 74 C52 77 46 78 40 76 L22 86 L26 70 C18 66 12 60 8 52 Z" fill="#6F8FA8"/>
-<path d="M98 26 C104 12 116 4 128 2 C122 10 120 20 122 30 Z" fill="#5C7C96"/>
-<path d="M18 62 L2 50 L6 64 L0 80 L20 70 Z" fill="#5C7C96"/>
-<path d="M110 60 C120 70 126 78 124 86 C116 80 108 72 100 64 Z" fill="#5C7C96"/>
-<path d="M40 60 C80 58 130 58 172 56 C160 62 140 66 112 66 C86 65 64 68 50 70 Z" fill="#D9E6EF"/>
-<circle cx="170" cy="46" r="2.4" fill="#1D2A36"/>
-<path d="M176 52 C184 54 192 53 198 50" stroke="#41596D" stroke-width="1.2" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E6E8A"/><stop offset=".55" stop-color="#7C9BB4"/><stop offset="1" stop-color="#9DB6CA"/></linearGradient>
+<linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F1F6"/><stop offset="1" stop-color="#C9D8E3"/></linearGradient>
+</defs>
+<!-- tail flukes, behind (left) -->
+<path d="M40 70 C28 60 14 46 2 40 C12 56 18 66 22 74 C16 84 10 96 4 110 C18 102 32 90 42 80 Z" fill="#46657F"/>
+<!-- dorsal fin sweeping back -->
+<path d="M150 34 C146 20 136 8 120 2 C128 14 130 26 128 40 Z" fill="#46657F"/>
+<!-- body: tail stock on the left, melon and beak on the right -->
+<path d="M38 74 C60 60 92 42 132 34 C176 26 214 30 240 40 C252 44 262 50 272 56 C282 58 292 58 298 60 C292 66 280 68 268 68 C252 76 226 84 192 88 C150 92 110 90 80 86 C64 84 50 80 38 74 Z" fill="url(#b)"/>
+<!-- pale belly -->
+<path d="M82 84 C116 86 156 86 194 82 C222 78 248 72 266 66 C250 76 224 86 190 90 C150 94 112 92 82 84 Z" fill="url(#u)"/>
+<!-- pectoral fin sweeping back -->
+<path d="M196 78 C190 92 180 104 164 112 C168 100 172 90 176 80 Z" fill="#46657F"/>
+<!-- eye, mouth line, blowhole -->
+<circle cx="250" cy="50" r="3.2" fill="#14212C"/>
+<circle cx="251" cy="49" r="1" fill="#fff"/>
+<path d="M266 62 C276 63 288 62 297 60" stroke="#2F4658" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M218 34 C221 32 224 32 227 34" stroke="#2F4658" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M60 70 C100 52 150 42 200 42" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>

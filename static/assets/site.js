@@ -1291,22 +1291,38 @@
         seen.observe(sea);
       }
     }
-    /* things half sunk in the sand along the page: bones, basalt stones, an acacia */
+    /* the sky over the top of the page, as far as the credits */
+    var sky = document.createElement('div'); sky.className = 'desert-sky'; sky.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(sky, document.body.firstChild);
+    function skyTo() {
+      var ps = document.querySelectorAll('.article .prose p, .article .lede'), last = null;
+      for (var i = 0; i < ps.length; i++) if (/Atias/.test(ps[i].textContent)) last = ps[i];
+      var end = last ? last.getBoundingClientRect().bottom + window.scrollY : 600;
+      sky.style.height = (end + 90) + 'px';
+      return end + 90;
+    }
+    /* things in the sand along the page, set by hand so they do not read as a pattern:
+       where on the page (0 to 1), which side, how big */
     (function () {
-      var kinds = ['acacia', 'bones', 'basalt', 'basalt', 'bones', 'acacia', 'basalt'];
+      var plan = [
+        ['acacia', .05, 'L', 1.0], ['basalt', .17, 'R', .9], ['basalt', .31, 'L', .62],
+        ['bones', .46, 'R', 1.0], ['acacia', .58, 'L', .72], ['basalt', .7, 'R', 1.15], ['basalt', .86, 'L', .8]
+      ];
       var field = document.createElement('div'); field.className = 'dunes'; field.setAttribute('aria-hidden', 'true');
       document.body.appendChild(field);
       function lay() {
+        var top = skyTo() + 40, bottom = (sea ? sea.offsetTop : document.documentElement.scrollHeight) - 140;
         field.innerHTML = '';
-        var H = (sea ? sea.offsetTop : document.documentElement.scrollHeight) - 120, step = window.innerWidth < 720 ? 760 : 620;
-        for (var y = 420, i = 0; y < H; y += step, i++) {
-          var k = kinds[i % kinds.length], el = document.createElement('span');
-          el.className = 'dunes__' + k + (i % 2 ? ' is-right' : ' is-left');
-          el.style.top = (y + (i * 137 % 180)) + 'px';
+        plan.forEach(function (p, i) {
+          var el = document.createElement('span');
+          el.className = 'dunes__' + p[0] + (p[2] === 'R' ? ' is-right' : ' is-left');
+          el.style.top = Math.round(top + p[1] * (bottom - top)) + 'px';
+          el.style.transform = 'scale(' + p[3] + ')' + (p[2] === 'R' && p[0] !== 'basalt' ? ' scaleX(-1)' : '');
           field.appendChild(el);
-        }
+        });
       }
       lay(); window.addEventListener('load', lay); window.addEventListener('resize', lay);
+      if ('ResizeObserver' in window) { var lastH = 0; new ResizeObserver(function () { var h = document.body.offsetHeight; if (Math.abs(h - lastH) > 40) { lastH = h; lay(); } }).observe(document.body); }
     })();
     /* the tumbleweed keeps to the line of the page where it set out:
        each pass starts near the bottom of the screen, then scrolls with the page */
@@ -1314,7 +1330,7 @@
       var weed = lane.querySelector('.desert__weed');
       function placeLane() {
         var y = window.scrollY + window.innerHeight * (0.7 + Math.random() * 0.2) - 160;
-        var max = document.documentElement.scrollHeight - 160;
+        var seaTop = document.querySelector('.redsea'), max = (seaTop ? seaTop.offsetTop : document.documentElement.scrollHeight) - 150;
         lane.style.top = Math.max(0, Math.min(y, max)) + 'px';
       }
       placeLane();

@@ -3779,36 +3779,35 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
 .dunes .is-right { right: max(1.5vw, calc(50% - 760px)); }
 .dunes__acacia { width: 210px; height: 171px; background-image: url("img/desert-acacia.svg"); }
 .dunes__bones  { width: 170px; height: 93px; background-image: url("img/desert-bones.svg"); }
-.dunes__basalt { width: 190px; height: 95px; background-image: url("img/desert-basalt.svg"); }
-.dunes .is-right.dunes__bones { transform: scaleX(-1); }
+.dunes__basalt { width: 190px; height: 119px; background-image: url("img/desert-basalt.svg"); }
 @media (max-width: 1240px) {
   .dunes__acacia { width: 180px; height: 147px; }
   .dunes__bones  { width: 130px; height: 71px; }
-  .dunes__basalt { width: 140px; height: 70px; }
+  .dunes__basalt { width: 140px; height: 88px; }
   .dunes .is-left  { left: -40px; } .dunes .is-right { right: -40px; }
   .dunes span { opacity: .55; }
 }
 /* the sea: fish swim in the walls; a dolphin leaps across the dry way once */
 .redsea { position: relative; overflow: hidden; }
-.redsea__leap { position: absolute; left: 22%; top: 46%; width: 15%; aspect-ratio: 200 / 90; opacity: 0; }
+.redsea__leap { position: absolute; left: 18%; top: 44%; width: 22%; aspect-ratio: 300 / 130; opacity: 0; }
 .redsea__leap span { display: block; width: 100%; height: 100%; background: url("img/dolphin.svg") center / contain no-repeat; }
 .redsea__splash { position: absolute; top: 50%; width: 9%; aspect-ratio: 2 / 1; opacity: 0;
   border-radius: 50%; border: 3px solid rgba(255,255,255,.85); border-bottom-color: transparent; }
-.redsea__splash--in  { left: 24%; } .redsea__splash--out { left: 66%; }
-.redsea.is-leaping .redsea__leap { animation: leap-x 2.6s cubic-bezier(.35,.1,.65,.9) .2s 1 both; }
-.redsea.is-leaping .redsea__leap span { animation: leap-y 2.6s ease-in-out .2s 1 both; }
+.redsea__splash--in  { left: 22%; } .redsea__splash--out { left: 70%; }
+.redsea.is-leaping .redsea__leap { animation: leap-x 2.8s cubic-bezier(.35,.1,.65,.9) .2s 1 both; }
+.redsea.is-leaping .redsea__leap span { animation: leap-y 2.8s ease-in-out .2s 1 both; }
 .redsea.is-leaping .redsea__splash--in  { animation: splash .9s ease-out .25s 1 both; }
-.redsea.is-leaping .redsea__splash--out { animation: splash .9s ease-out 2.6s 1 both; }
+.redsea.is-leaping .redsea__splash--out { animation: splash .9s ease-out 2.8s 1 both; }
 @keyframes leap-x {
   0%   { transform: translateX(0);    opacity: 0; }
   6%   { opacity: 1; }
   94%  { opacity: 1; }
-  100% { transform: translateX(290%); opacity: 0; }
+  100% { transform: translateX(240%); opacity: 0; }
 }
 @keyframes leap-y {
-  0%   { transform: translateY(40%)   rotate(-38deg); }
-  50%  { transform: translateY(-190%) rotate(0deg); }
-  100% { transform: translateY(40%)   rotate(40deg); }
+  0%   { transform: translateY(40%)   rotate(-34deg); }
+  50%  { transform: translateY(-150%) rotate(0deg); }
+  100% { transform: translateY(40%)   rotate(36deg); }
 }
 @keyframes splash {
   0%   { opacity: 0; transform: scale(.3) translateY(10%); }
@@ -3816,3 +3815,21 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
   100% { opacity: 0; transform: scale(1.4) translateY(-30%); }
 }
 @media (prefers-reduced-motion: reduce) { .redsea__leap, .redsea__splash { display: none; } }
+
+.dunes span { transform-origin: center bottom; }
+/* the sky over the top of the page, as far as the credits, with the sun at
+   the top left throwing its rays across to the right */
+.desert-sky { position: absolute; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: linear-gradient(180deg, #5FA6DE 0%, #8EC3EA 45%, #C8E2F2 78%, rgba(227,199,146,0) 100%); }
+.desert-sky::before { content: ""; position: absolute; left: 1.5%; top: 70px; width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(circle, #FFFBE6 0 34%, #FFE9A6 46%, rgba(255,226,140,.55) 58%, rgba(255,226,140,0) 72%); }
+.desert-sky::after { content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 78deg at calc(1.5% + 65px) 135px,
+    rgba(255,248,214,.42) 0deg 3deg, rgba(255,248,214,0) 3deg 9deg);
+  -webkit-mask: radial-gradient(130% 120% at calc(1.5% + 65px) 135px, #000 0%, rgba(0,0,0,.65) 35%, transparent 75%),
+                conic-gradient(from 78deg at calc(1.5% + 65px) 135px, #000 0deg 96deg, transparent 96deg 360deg);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: rays-turn 18s ease-in-out infinite alternate; transform-origin: calc(1.5% + 65px) 135px; }
+@keyframes rays-turn { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .desert-sky::after { animation: none; } }
+@media (max-width: 720px) { .desert-sky::before { width: 90px; height: 90px; left: -10px; top: 90px; } }
