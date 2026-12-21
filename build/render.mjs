@@ -224,6 +224,11 @@ function block(b, page) {
           return `<figure class="swap" tabindex="0"><img src="${u(first)}" alt="${esc(im.caption || '')}" loading="lazy"><img class="swap__alt" src="${u(alt)}" alt="" loading="lazy" aria-hidden="true">${
             im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
         }
+        /* "short:ID" in a row: a YouTube Short in its own upright player, bare */
+        if (/^short:[\w-]+$/.test(im.src || '')) {
+          return `<figure class="pair__short"><iframe src="https://www.youtube.com/embed/${esc(im.src.slice(6))}" title="YouTube" loading="lazy" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>`;
+        }
         /* "clip.mp4|controls" in a row: a film with its sound, played by the visitor, no frame of ours */
         if (loop && im.caption === 'controls') {
           return `<figure><video src="${u(im.src)}" controls playsinline preload="metadata"${im.poster ? ` poster="${u(im.poster)}"` : ''}></video></figure>`;

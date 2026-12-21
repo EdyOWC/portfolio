@@ -3889,3 +3889,5 @@ body[data-theme="eventblue"] .tile, body[data-theme="eventblue"] .tile * { color
 body[data-theme="eventblue"] .tile__frame { background: #3A44FF; }
 body[data-theme="eventblue"] .pair { max-width: 900px; align-items: center; }
 body[data-theme="eventblue"] .pair img, body[data-theme="eventblue"] .pair video { max-height: 640px; width: auto; max-width: 100%; display: block; margin-inline: auto; background: #000; }
+.pair__short { margin: 0; display: flex; justify-content: center; }
+.pair__short iframe { width: min(360px, 100%); aspect-ratio: 9 / 16; height: auto; border: 0; display: block; }

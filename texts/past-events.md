@@ -2,11 +2,11 @@
 
 On 26 October 2026 I produced the conference marking ten years of the Digital Media track at the Steve Tisch School of Film and Television, Tel Aviv University. Graduates and students of the track came together at the Mexico Building for an evening of short talks, an industry panel, a guest lecture and an exhibition of selected works.
 
-Steering committee: [Udi Ben Arie](https://www.linkedin.com/in/udibenarie/), [Maya Shekel](https://www.linkedin.com/in/maya-shekel-811811144/) and [Tal Haring](https://www.linkedin.com/in/tal-michael-haring-92483324/), who also moderated the evening.
+I sat on the steering committee together with [Udi Ben Arie](https://www.linkedin.com/in/udibenarie/), [Maya Shekel](https://www.linkedin.com/in/maya-shekel-811811144/) and [Tal Haring](https://www.linkedin.com/in/tal-michael-haring-92483324/), who also moderated the evening.
 
 Taking part: [Maya Shekel](https://www.linkedin.com/in/maya-shekel-811811144/), [Natalia Chigirinsky](https://www.linkedin.com/in/natalia-chigirinsky-80087834a/), [Shani Mezer](https://www.linkedin.com/in/shanimezer/), [Royi Rozen](https://www.linkedin.com/in/royi-rozen/), [Jonathan Oberklied](https://www.linkedin.com/in/jonathan-oberklied/), [Ron Shalev](https://www.linkedin.com/in/ron-shalev-42b352217/), [Sahar Machluf Ziv](https://www.linkedin.com/in/sahar-machluf-ziv/), [Shiri Michaelovich](https://www.linkedin.com/in/shiri-michealovich/) and guest lecturer [Itay Schiff](https://www.linkedin.com/in/itay-schiff-598238112/).
 
-@pair assets/img/dm10-poster.jpg || assets/video/dm10-conference.mp4|controls
+@pair assets/img/dm10-poster.jpg || short:skLFWX4jxbg
 
 ## Tel Aviv International Student Film Festival (2023)
 
@@ -14,4 +14,14 @@ In 2023, I co-directed the Exhibit and Competition of Digital Media at the Tel A
 
 @image assets/img/past-events-cover.png =885
 
-@image assets/img/tisff-2023-vr.jpg =700
+@image assets/img/tisff-2023-team.jpg =885
+
+@pair assets/img/tisff-2023-hall.jpg || assets/img/tisff-2023-vr-demo.jpg
+
+@pair assets/img/tisff-2023-stations.jpg || assets/img/tisff-2023-vr.jpg
+
+## Comparative Perspectives on the XR Industry (2022)
+
+In 2022 I was the associate producer of the Makor Foundation's Media Incubator. As part of it we held an open industry day at the Institut Français in Tel Aviv on 15 November 2022, with Amit Goren (CEO and artistic director, Makor Foundation), Nir Sa'ar (artistic director), Avi Dabach (VR creator), Marie Albert (immersive production director), Ellen Kuo (XR Market, Newimages Festival), Quentin Darras (animator, director and VR creator) and Doron Friedman (ARL, Reichman University).
+
+@pair assets/img/makor-2022-xr-industry-day.jpg || assets/img/makor-2022-incubator.jpg
