@@ -3671,6 +3671,7 @@ body[data-theme="checker"] .bigbtn a:hover { background: #fff; color: #111; }
 /* ---- desert (Exodus): sand, a tumbleweed rolling through as in a western,
    sand blowing in the wind, and the sea parted at the foot of the page ---- */
 body[data-theme="desert"] {
+  position: relative;
   --paper: #DDBF8A; --paper-2: #D6B67E; --paper-3: #CDAA6F; --stage: #DDBF8A; --wash: #DDBF8A;
   --ink: #2E1F0E; --ink-2: #3B2914; --ink-3: #5A4222;
   --rule: rgba(60,40,15,.28); --rule-2: rgba(60,40,15,.45); --off: rgba(60,40,15,.06);
@@ -3682,8 +3683,12 @@ body[data-theme="desert"] {
 body[data-theme="desert"]::before, body[data-theme="desert"]::after { content: none; }
 .desert { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .desert__sand { position: absolute; inset: 0; width: 100%; height: 100%; }
+.desert__lane {
+  position: absolute; left: 0; right: 0; top: 0; height: 160px; overflow: hidden;
+  z-index: -1; pointer-events: none;
+}
 .desert__weed {
-  position: absolute; left: 0; bottom: 3vh; width: 96px; height: 96px;
+  position: absolute; left: 0; bottom: 0; width: 96px; height: 96px;
   animation: weed-roll 17s linear infinite; animation-delay: 1.5s; transform: translateX(-140px);
 }
 .desert__weed span {
@@ -3709,7 +3714,7 @@ body[data-theme="desert"]::before, body[data-theme="desert"]::after { content: n
   62%   { transform: translateY(0)     rotate(1120deg); }
   100%  { transform: translateY(0)     rotate(1120deg); }
 }
-@media (prefers-reduced-motion: reduce) { .desert__weed, .desert__weed span { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { .desert__lane { display: none; } }
 @media (max-width: 720px) { .desert__weed { width: 64px; height: 64px; } }
 
 body[data-theme="desert"] .mast { background: #FFFFFF; backdrop-filter: none; border-bottom: 0; }

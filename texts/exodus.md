@@ -1,7 +1,7 @@
-Exodus is an open-world PC game that lets us discuss with the Israelites before crossing the red rea. our mission is to find Moses' staff by exposing the undocumented stories of the subaltern people. Made with Unity.
+Exodus is an open-world PC game that lets us discuss with the Israelites before crossing the Red Sea. Our mission is to find Moses' staff by exposing the undocumented stories of the subaltern people. Made with Unity.
 
 Oded Y. Strauss- Product Management, Concept, Script Writer, Unity Design and AI
-Elior Zilberstein- Programing, Environment Design.
+Elior Zilberstein- Programming, Environment Design.
 Dor Atias- 3D Modeling, Environment Design
 
 @youtube be0kv2jJbRY =885 | plain

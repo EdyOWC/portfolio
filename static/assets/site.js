@@ -1280,6 +1280,15 @@
   if (/(^|\s)desert(\s|$)/.test(document.body.dataset.fx || '')) {
     var foot = document.querySelector('footer.foot');
     if (foot) { var sea = document.createElement('div'); sea.className = 'redsea'; sea.setAttribute('aria-hidden', 'true'); foot.parentNode.insertBefore(sea, foot); }
+    /* the tumbleweed keeps to the line of the page where it set out:
+       each pass starts near the bottom of the screen, then scrolls with the page */
+    var lane = document.querySelector('.desert__lane'), weed = lane && lane.querySelector('.desert__weed');
+    function placeLane() {
+      var y = window.scrollY + window.innerHeight * (0.78 + Math.random() * 0.12) - 160;
+      var max = document.documentElement.scrollHeight - 160;
+      lane.style.top = Math.max(0, Math.min(y, max)) + 'px';
+    }
+    if (lane) { placeLane(); weed.addEventListener('animationiteration', placeLane); }
     var cv = document.querySelector('.desert__sand');
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (cv && cv.getContext && !still) {
