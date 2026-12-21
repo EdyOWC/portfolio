@@ -50,7 +50,38 @@
     var lbCap = lb.querySelector('figcaption');
     var lastFocus = null;
 
+    var set = [], at = -1, prev, next;
+    prev = document.createElement('button'); prev.className = 'lb__nav lb__nav--prev'; prev.type = 'button'; prev.setAttribute('aria-label', 'Previous picture'); prev.textContent = '\u2039';
+    next = document.createElement('button'); next.className = 'lb__nav lb__nav--next'; next.type = 'button'; next.setAttribute('aria-label', 'Next picture'); next.textContent = '\u203A';
+    lb.appendChild(prev); lb.appendChild(next);
+    function zoomAt(e) {
+      if (lbImg.classList.contains('is-zoom')) { lbImg.classList.remove('is-zoom'); return; }
+      var r = lbImg.getBoundingClientRect();
+      lbImg.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+      lbImg.classList.add('is-zoom');
+    }
+    lbImg.addEventListener('mousemove', function (e) {
+      if (!lbImg.classList.contains('is-zoom')) return;
+      var r = lbImg.getBoundingClientRect(), w = r.width / 2.4, h = r.height / 2.4, x0 = r.left + (r.width - w) * 0, y0 = r.top;
+      var bx = lbImg.offsetLeft, by = lbImg.offsetTop;
+      var px = (e.clientX - (lb.getBoundingClientRect().left + bx)) / lbImg.offsetWidth * 100;
+      var py = (e.clientY - (lb.getBoundingClientRect().top + by)) / lbImg.offsetHeight * 100;
+      lbImg.style.transformOrigin = Math.max(0, Math.min(100, px)) + '% ' + Math.max(0, Math.min(100, py)) + '%';
+    });
+    function step(d) {
+      if (at < 0 || set.length < 2) return;
+      at = (at + d + set.length) % set.length; show(set[at]);
+    }
+    function show(img) {
+      lbImg.classList.remove('is-zoom');
+      lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt || '';
+      var fig = img.closest('figure'), cap = fig && fig.querySelector('figcaption');
+      lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+    }
     function open(img) {
+      var group = img.closest('.reel__track');
+      set = group ? Array.prototype.slice.call(group.querySelectorAll('img')) : [];
+      at = set.indexOf(img); prev.hidden = next.hidden = set.length < 2;
       lastFocus = document.activeElement;
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt || '';
@@ -63,18 +94,24 @@
     }
     function close() {
       lb.hidden = true;
-      lbImg.removeAttribute('src');
+      lbImg.removeAttribute('src'); lbImg.classList.remove('is-zoom');
       document.body.style.overflow = '';
       if (lastFocus) lastFocus.focus();
     }
 
     document.addEventListener('click', function (e) {
-      var img = e.target.closest('.gallery img, .shot img');
-      if (img) { e.preventDefault(); open(img); return; }
+      var img = e.target.closest('.gallery img, .shot img, .reel img');
+      if (!img) { var item = e.target.closest('.reel__item'); if (item) img = item.querySelector('img'); }
+      if (img && !img.closest('.lb')) { e.preventDefault(); open(img); return; }
+      if (e.target === lbImg) { zoomAt(e); return; }
+      var nav = e.target.closest('.lb__nav');
+      if (nav) { step(nav.classList.contains('lb__nav--next') ? 1 : -1); return; }
       if (e.target.closest('[data-lb-close]') || e.target === lb) close();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !lb.hidden) close();
+      if (!lb.hidden && e.key === 'ArrowRight') step(1);
+      if (!lb.hidden && e.key === 'ArrowLeft') step(-1);
     });
   }
 
@@ -421,12 +458,15 @@
       startX = e.clientX; startLeft = track.scrollLeft;
       track.classList.add('is-dragging');
       track.style.scrollSnapType = 'none';
-      try { track.setPointerCapture(e.pointerId); } catch (err) {}
     });
     track.addEventListener('pointermove', function (e) {
       if (!down) return;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 3) e.preventDefault();
+      if (Math.abs(dx) > 3) {
+        e.preventDefault();
+        /* hold the pointer only once it is a drag, so a plain click still reaches the picture */
+        if (!track.hasPointerCapture || !track.hasPointerCapture(e.pointerId)) { try { track.setPointerCapture(e.pointerId); } catch (err) {} }
+      }
       moved = Math.max(moved, Math.abs(dx));
       track.scrollLeft = startLeft - dx;
     });

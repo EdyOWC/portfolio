@@ -404,6 +404,12 @@ export function parseText(md, lang) {
     if (c === '@/aside') { if (pendingAside) flushAside(); continue; }
 
     let m;
+    /* "@reel a.jpg || b.jpg" a row of pictures to push along; a click opens one large */
+    if (c.startsWith('@reel ')) {
+      const parts = c.slice(6).split('||').map(x => x.trim()).filter(Boolean);
+      blocks.push({ type: 'carousel', images: parts.map(x => { const [src, cap] = x.split('|').map(y => y.trim()); return { src, alt: cap || '', caption: cap || '' }; }) });
+      continue;
+    }
     if (c.startsWith('@pair ')) {
       let body = c.slice(6).trim();
       /* "@pair fill a|cap || b|cap" lets the two fill the wider column, for
