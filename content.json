@@ -1659,7 +1659,9 @@
       ],
       "cover": "assets/img/diary-jaguar-411-the-secrets-of-ar.jpg",
       "coverBg": "#000000",
-      "hideDesc": true
+      "hideDesc": true,
+      "theme": "pirate",
+      "opener": false
     },
     {
       "slug": "information-and-media-it-sounds-better-in-hebrew",

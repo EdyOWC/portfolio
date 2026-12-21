@@ -3388,3 +3388,95 @@ body[data-theme="violet"] .facts { margin-left: auto; margin-right: auto; }
 @media (max-width: 720px) {
   body[data-theme="violet"] .prose, body[data-theme="violet"] .prose p, body[data-theme="violet"] .prose li { font-size: 18px; }
 }
+
+/* ---- pirate (Jaguar 411): the old page's dark grey, close to black, with
+   white sans text. The links that open a Snapchat lens are lit up in the
+   lens yellow so a reader can find the playable parts at a glance. ---- */
+body[data-theme="pirate"] {
+  --paper:   #1C1C1C;
+  --paper-2: #242424;
+  --paper-3: #2E2E2E;
+  --stage:   #1C1C1C;
+  --wash:    #1C1C1C;
+  --ink:     #FFFFFF;
+  --ink-2:   #EDEDED;
+  --ink-3:   #BDBDBD;
+  --rule:    rgba(255,255,255,.18);
+  --rule-2:  rgba(255,255,255,.32);
+  --off:     rgba(255,255,255,.06);
+  --mark:    #FFFC00;
+  --measure: 1000px;
+  color: #fff;
+  background: #1C1C1C;
+}
+body[data-theme="pirate"]::before,
+body[data-theme="pirate"]::after { content: none; }
+body[data-theme="pirate"] .mast { background: #FFFFFF; backdrop-filter: none; border-bottom: 0; }
+body[data-theme="pirate"] .mast__name,
+body[data-theme="pirate"] .mast__nav a { color: #111; }
+body[data-theme="pirate"] .mast__nav a:hover,
+body[data-theme="pirate"] .mast__nav a[aria-current="page"] { color: #000; border-bottom-color: #000; }
+body[data-theme="pirate"] .nav__menu { background: #fff; border-color: rgba(0,0,0,.2); }
+body[data-theme="pirate"] .nav__menu a { color: #111; }
+body[data-theme="pirate"] .crumb,
+body[data-theme="pirate"] .crumb a { color: #BDBDBD; }
+body[data-theme="pirate"] .phead h1 {
+  color: #fff; text-align: center; text-transform: uppercase;
+  font-family: "Barlow Semi Condensed", "Arial Narrow", Arial, Helvetica, sans-serif;
+  font-weight: 700; letter-spacing: .02em; font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+  max-width: none; line-height: 1.25;
+}
+body[data-theme="pirate"] .phead > p { display: none; }
+body[data-theme="pirate"] .prose,
+body[data-theme="pirate"] .prose p,
+body[data-theme="pirate"] .prose li {
+  font-family: Aptos, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 18px; line-height: 1.45; color: #fff;
+}
+body[data-theme="pirate"] .prose a { color: #fff; text-decoration: underline; text-underline-offset: 2px; font-weight: 400; }
+body[data-theme="pirate"] .prose a:hover { color: #FFFC00; }
+/* the lenses */
+body[data-theme="pirate"] .prose a[href*="snapchat.com"] {
+  color: #111; background: #FFFC00; text-decoration: none; font-weight: 700;
+  padding: .06em .42em .1em; border-radius: .35em; white-space: nowrap;
+  box-shadow: 0 0 0 0 rgba(255,252,0,.55); transition: box-shadow .2s ease, background .2s ease;
+}
+body[data-theme="pirate"] .prose a[href*="snapchat.com"]::before {
+  content: "\25CE"; margin-right: .3em; font-weight: 400;
+}
+body[data-theme="pirate"] .prose a[href*="snapchat.com"]:hover,
+body[data-theme="pirate"] .prose a[href*="snapchat.com"]:focus-visible {
+  color: #000; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,252,0,.45);
+}
+/* the credit line, larger as on the old page */
+body[data-theme="pirate"] .beside:has(img[src$="jag-logo.jpg"]) .beside__txt { align-self: center; }
+body[data-theme="pirate"] .beside:has(img[src$="jag-logo.jpg"]) .beside__txt p { font-size: 25px; }
+body[data-theme="pirate"] .bigbtn { text-align: center; }
+body[data-theme="pirate"] .bigbtn a,
+body[data-theme="pirate"] .bigbtn--get a {
+  display: inline-block; background: #fff; color: #111; border-radius: 100px; box-shadow: none;
+  font-weight: 700; font-size: 14px; line-height: 1; padding: 13px 26px; min-height: 0; width: auto;
+}
+body[data-theme="pirate"] .bigbtn a:hover { background: #FFFC00; }
+body[data-theme="pirate"] figcaption { color: #BDBDBD; }
+body[data-theme="pirate"] .facts { border-color: var(--rule); }
+body[data-theme="pirate"] .facts .k { color: #BDBDBD; }
+body[data-theme="pirate"] .foot { background: #1C1C1C; color: #DDD; border-top: 1px solid var(--rule); }
+body[data-theme="pirate"] .foot a { color: #DDD; }
+body[data-theme="pirate"] .tile__frame { background: #242424; }
+body[data-theme="pirate"] .tile, body[data-theme="pirate"] .tile * { color: #fff; }
+body[data-theme="pirate"] .article,
+body[data-theme="pirate"] .article > *,
+body[data-theme="pirate"] .phead > *,
+body[data-theme="pirate"] .facts { margin-left: auto; margin-right: auto; }
+body[data-theme="pirate"] .ytplain { max-width: 640px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  body[data-theme="pirate"] .prose, body[data-theme="pirate"] .prose p,
+  body[data-theme="pirate"] .prose li { font-size: 17px; }
+  body[data-theme="pirate"] .beside:has(img[src$="jag-logo.jpg"]) .beside__txt p { font-size: 21px; }
+  body[data-theme="pirate"] .prose a[href*="snapchat.com"] { white-space: normal; }
+}
+/* a row of four at one height: each column as wide as its picture is */
+.pair--n4 { grid-template-columns: 1.78fr 1.79fr .74fr 1.58fr; align-items: start; }
+.pair--n4 img { width: 100%; height: auto; }
+@media (max-width: 680px) { .pair--n4 { gap: 6px; } }
