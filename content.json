@@ -707,75 +707,11 @@
       ],
       "description": "Fifteen years of work in one page, from a garage olive-oil commercial in 2012 to interactive art in Unity.",
       "cover": "assets/img/old-works-cover.jpg",
-      "blocks": [
-        {
-          "type": "text",
-          "body": "Do you believe in the power of development and the persistence of habit? What about the impact of long-term dedication, similar to how interest compounds over time?\n\nIf so, you’ve come to the right page. Oded has been creating art for 15 years. In 2023 his dedication was recognized with a scholarship. Here is a selection of the works."
-        },
-        {
-          "type": "image",
-          "src": "assets/img/old-works-scholarship.jpg",
-          "alt": "Megiddo Regional Council scholarship",
-          "caption": "2024. Megiddo Regional Council granted a scholarship as an artist for 15 years."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/SWHvjhNsytv/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "1948 interactive artwork",
-          "ratio": "16/9",
-          "caption": "2022. After learning the basics of interactions, I made this artwork to reflect the events of 1948. It depicts the chaotic movement of people and Ben Gurion’s declaration of independence. I also designed a Hebrew font based on the Star of David. Completed within three months of starting to learn Unity.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/8RHXCi_tsAC/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Split screen experiment",
-          "ratio": "16/9",
-          "caption": "2020. The split screen is an underused visual tool in Israeli cinema, and using it for more than two simultaneous scenes is rarer still. My approach aims to be both clear and experimental.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/BasGreE5ZCQ/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Cinema without cameras",
-          "ratio": "16/9",
-          "caption": "2020. I was fascinated by the idea of making cinema without physical cameras. Limited by budget and outdated equipment, I made videos out of existing media. I later found that this is a fundamental idea in digital art: recombining media, yours or others’, into a new creation.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/NM_vcx6e83_/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Running bars, sizes of cities in Israel",
-          "ratio": "16/9",
-          "caption": "2020. I discovered a video format called running bars and watched several a day for weeks. Most were about army sizes or best-selling products outside my country, so I made one about the sizes of cities in Israel. The census updates roughly every five years, which made it hard. About a month of work, and it shows things like the rise and fall of Haifa.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/Fvd6AqHCNJY/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Forrest Gump re-cut as horror",
-          "ratio": "16/9",
-          "caption": "2018. I found a trend called “editing is everything”, where people re-cut films into different genres. I chose Forrest Gump, a film with plenty of unsettling moments, and reimagined it as a mid-west horror film.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/8tF9hSz-hog/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Family at the sea",
-          "ratio": "16/9",
-          "caption": "2014. One day my extended family went to the sea. I noticed my cousin digging a hole while my father watched for a moment before walking away. At home I started experimenting with the digital image, no formal training, pure experimentation. Breaking away from realism felt avant-garde.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/Vrr7IemfBPy/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "Olive oil commercial",
-          "ratio": "16/9",
-          "caption": "2012. My parents owned a small packing factory for olive oil. When I was around 15 they asked me to make a short commercial. I aimed for the vibe of a fast, efficient industrial operation while keeping its roots as a family business in our garage. Naturally, not many people saw it.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        }
-      ],
-      "coverFit": "cover"
+      "coverFit": "cover",
+      "text": "old-works",
+      "theme": "oldblue",
+      "hideDesc": true,
+      "opener": false
     },
     {
       "slug": "about-1",

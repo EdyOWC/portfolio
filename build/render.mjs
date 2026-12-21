@@ -4,7 +4,7 @@
    Used by build.mjs (Node) and by build.html (browser).
    ========================================================= */
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap';
 
 /* Permissions handed to every embedded frame. This is the whole reason
    for leaving a hosted portfolio builder: XR, camera, gyroscope, fullscreen. */
@@ -385,7 +385,7 @@ export function parseText(md, lang) {
     const rtl = lang === 'he' || /[\u0590-\u05FF]/.test(c);
     const dir = rtl ? 'rtl' : undefined;
 
-    const marker = /^(@|##\s|>\s|\d+\.\s|[-*]\s)/.test(c);
+    const marker = /^(@|##\s|>\s|\d{1,3}\.\s|[-*]\s)/.test(c);
     /* A picture set beside the words keeps taking paragraphs until the article
        turns to something else, so the column of text runs the figure's height
        instead of stopping short of it. */
@@ -494,7 +494,7 @@ export function parseText(md, lang) {
       blocks.push({ type: 'quote', body: lines.map(l => l.replace(/^>\s?/, '')).join('\n'), cite, dir });
       continue;
     }
-    if (/^(\d+\.|[-*])\s/.test(c)) {
+    if (/^(\d{1,3}\.|[-*])\s/.test(c)) {
       const ordered = /^\d+\./.test(c);
       const items = c.split('\n').map(l => l.replace(/^(\d+\.|[-*])\s*/, '').trim()).filter(Boolean);
       blocks.push({ type: 'list', ordered, items, dir });
