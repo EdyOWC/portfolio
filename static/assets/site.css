@@ -3671,7 +3671,7 @@ body[data-theme="checker"] .bigbtn a:hover { background: #fff; color: #111; }
 /* ---- desert (Exodus): sand, a tumbleweed rolling through as in a western,
    sand blowing in the wind, and the sea parted at the foot of the page ---- */
 body[data-theme="desert"] {
-  position: relative;
+  position: relative; overflow-x: clip;
   --paper: #DDBF8A; --paper-2: #D6B67E; --paper-3: #CDAA6F; --stage: #DDBF8A; --wash: #DDBF8A;
   --ink: #2E1F0E; --ink-2: #3B2914; --ink-3: #5A4222;
   --rule: rgba(60,40,15,.28); --rule-2: rgba(60,40,15,.45); --off: rgba(60,40,15,.06);
@@ -3771,3 +3771,48 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
   60%  { transform: translateY(0)     rotate(-1000deg); }
   100% { transform: translateY(0)     rotate(-1000deg); }
 }
+
+/* bones, basalt and an acacia stuck in the sand, in the margins of the page */
+.dunes { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.dunes span { position: absolute; background-position: center bottom; background-size: contain; background-repeat: no-repeat; opacity: .92; }
+.dunes .is-left  { left: max(1.5vw, calc(50% - 760px)); }
+.dunes .is-right { right: max(1.5vw, calc(50% - 760px)); }
+.dunes__acacia { width: 210px; height: 171px; background-image: url("img/desert-acacia.svg"); }
+.dunes__bones  { width: 170px; height: 93px; background-image: url("img/desert-bones.svg"); }
+.dunes__basalt { width: 190px; height: 95px; background-image: url("img/desert-basalt.svg"); }
+.dunes .is-right.dunes__bones { transform: scaleX(-1); }
+@media (max-width: 1240px) {
+  .dunes__acacia { width: 180px; height: 147px; }
+  .dunes__bones  { width: 130px; height: 71px; }
+  .dunes__basalt { width: 140px; height: 70px; }
+  .dunes .is-left  { left: -40px; } .dunes .is-right { right: -40px; }
+  .dunes span { opacity: .55; }
+}
+/* the sea: fish swim in the walls; a dolphin leaps across the dry way once */
+.redsea { position: relative; overflow: hidden; }
+.redsea__leap { position: absolute; left: 22%; top: 46%; width: 15%; aspect-ratio: 200 / 90; opacity: 0; }
+.redsea__leap span { display: block; width: 100%; height: 100%; background: url("img/dolphin.svg") center / contain no-repeat; }
+.redsea__splash { position: absolute; top: 50%; width: 9%; aspect-ratio: 2 / 1; opacity: 0;
+  border-radius: 50%; border: 3px solid rgba(255,255,255,.85); border-bottom-color: transparent; }
+.redsea__splash--in  { left: 24%; } .redsea__splash--out { left: 66%; }
+.redsea.is-leaping .redsea__leap { animation: leap-x 2.6s cubic-bezier(.35,.1,.65,.9) .2s 1 both; }
+.redsea.is-leaping .redsea__leap span { animation: leap-y 2.6s ease-in-out .2s 1 both; }
+.redsea.is-leaping .redsea__splash--in  { animation: splash .9s ease-out .25s 1 both; }
+.redsea.is-leaping .redsea__splash--out { animation: splash .9s ease-out 2.6s 1 both; }
+@keyframes leap-x {
+  0%   { transform: translateX(0);    opacity: 0; }
+  6%   { opacity: 1; }
+  94%  { opacity: 1; }
+  100% { transform: translateX(290%); opacity: 0; }
+}
+@keyframes leap-y {
+  0%   { transform: translateY(40%)   rotate(-38deg); }
+  50%  { transform: translateY(-190%) rotate(0deg); }
+  100% { transform: translateY(40%)   rotate(40deg); }
+}
+@keyframes splash {
+  0%   { opacity: 0; transform: scale(.3) translateY(10%); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.4) translateY(-30%); }
+}
+@media (prefers-reduced-motion: reduce) { .redsea__leap, .redsea__splash { display: none; } }

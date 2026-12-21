@@ -1278,8 +1278,36 @@
 
   /* ---- desert: sand blowing in the wind, and the sea parted above the footer ---- */
   if (/(^|\s)desert(\s|$)/.test(document.body.dataset.fx || '')) {
-    var foot = document.querySelector('footer.foot');
-    if (foot) { var sea = document.createElement('div'); sea.className = 'redsea'; sea.setAttribute('aria-hidden', 'true'); foot.parentNode.insertBefore(sea, foot); }
+    var foot = document.querySelector('footer.foot'), sea = null;
+    if (foot) {
+      sea = document.createElement('div'); sea.className = 'redsea'; sea.setAttribute('aria-hidden', 'true');
+      sea.innerHTML = '<div class="redsea__leap"><span></span></div><i class="redsea__splash redsea__splash--in"></i><i class="redsea__splash redsea__splash--out"></i>';
+      foot.parentNode.insertBefore(sea, foot);
+      /* the dolphin leaps once from one wall of water to the other, the first time the sea comes into view */
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio > .55) { sea.classList.add('is-leaping'); seen.disconnect(); } });
+        }, { threshold: [0, .55, .8] });
+        seen.observe(sea);
+      }
+    }
+    /* things half sunk in the sand along the page: bones, basalt stones, an acacia */
+    (function () {
+      var kinds = ['acacia', 'bones', 'basalt', 'basalt', 'bones', 'acacia', 'basalt'];
+      var field = document.createElement('div'); field.className = 'dunes'; field.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(field);
+      function lay() {
+        field.innerHTML = '';
+        var H = (sea ? sea.offsetTop : document.documentElement.scrollHeight) - 120, step = window.innerWidth < 720 ? 760 : 620;
+        for (var y = 420, i = 0; y < H; y += step, i++) {
+          var k = kinds[i % kinds.length], el = document.createElement('span');
+          el.className = 'dunes__' + k + (i % 2 ? ' is-right' : ' is-left');
+          el.style.top = (y + (i * 137 % 180)) + 'px';
+          field.appendChild(el);
+        }
+      }
+      lay(); window.addEventListener('load', lay); window.addEventListener('resize', lay);
+    })();
     /* the tumbleweed keeps to the line of the page where it set out:
        each pass starts near the bottom of the screen, then scrolls with the page */
     Array.prototype.forEach.call(document.querySelectorAll('.desert__lane'), function (lane) {

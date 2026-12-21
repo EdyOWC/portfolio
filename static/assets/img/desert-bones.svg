@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120">
+<ellipse cx="110" cy="104" rx="100" ry="13" fill="#CFAE73"/>
+<g fill="#F1E8D2" stroke="#B9A27A" stroke-width="1.5">
+<!-- long bones -->
+<g transform="rotate(-14 70 86)"><rect x="30" y="81" width="80" height="9" rx="4"/><circle cx="30" cy="80" r="6"/><circle cx="30" cy="91" r="6"/><circle cx="110" cy="80" r="6"/><circle cx="110" cy="91" r="6"/></g>
+<g transform="rotate(18 140 88)"><rect x="105" y="84" width="70" height="8" rx="4"/><circle cx="105" cy="83" r="5.5"/><circle cx="105" cy="93" r="5.5"/><circle cx="175" cy="83" r="5.5"/><circle cx="175" cy="93" r="5.5"/></g>
+<!-- ribs -->
+<path d="M120 98 C118 70 136 58 158 60" fill="none" stroke-width="5" stroke="#E8DCC0"/>
+<path d="M132 99 C132 76 146 68 166 70" fill="none" stroke-width="5" stroke="#E8DCC0"/>
+<path d="M144 100 C146 82 156 76 172 80" fill="none" stroke-width="5" stroke="#E8DCC0"/>
+<!-- skull with horns -->
+<path d="M58 70 C50 48 62 34 80 34 C98 34 110 48 102 70 C98 82 90 92 80 94 C70 92 62 82 58 70 Z"/>
+<path d="M62 44 C44 40 34 28 30 14 C42 24 54 30 66 34" />
+<path d="M98 44 C116 40 126 28 130 14 C118 24 106 30 94 34" />
+</g>
+<g fill="#5A4630"><ellipse cx="71" cy="58" rx="6" ry="7"/><ellipse cx="89" cy="58" rx="6" ry="7"/><ellipse cx="77" cy="80" rx="2.2" ry="3"/><ellipse cx="83" cy="80" rx="2.2" ry="3"/></g>
+<path d="M10 104 C50 92 170 92 210 104 C170 112 50 114 10 104 Z" fill="#D8BA82"/>
+</svg>
