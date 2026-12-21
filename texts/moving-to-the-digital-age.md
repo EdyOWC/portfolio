@@ -1,5 +1,3 @@
-@download assets/docs/moving-to-the-digital-age-oded-y-strauss.pdf | Download this text as a PDF
-
 Film studies mostly discuss content; Representations of gender, race, sexuality and such are at the center of the discourse for years. When it's not, we tend to discuss outdated business models, distribution or technologies. We are still fascinated by Bazin's theory that the camera captures everything in front of the lens as an act of magic, yet we are aware that VFX are deceiving our perception (years before generative artificial intelligence [GAI] do the same).
 
 I think it is time to move on and understand that the way we consume media has rapidly and radically changed- remote controls, smart TVs, streaming, user interfaces, hidden algorithms and much more; They need to be part of the studies in the undergraduate level of film studies. I wasn't lucky enough to learn that in any of my academic courses, but explored a little bit of that by myself and wrote several of my seminars about that approach:

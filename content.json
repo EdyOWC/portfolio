@@ -1525,7 +1525,8 @@
       "text": "protest-360",
       "dir": "rtl",
       "theme": "protest",
-      "opener": false
+      "opener": false,
+      "wideLines": true
     },
     {
       "slug": "heritageoffilm",
@@ -1546,7 +1547,8 @@
       "dir": "rtl",
       "theme": "reel",
       "opener": false,
-      "fx": "film"
+      "fx": "film",
+      "wideLines": true
     },
     {
       "slug": "169c575dd48513",
@@ -1564,7 +1566,8 @@
       "text": "mechanical-fathers",
       "theme": "green",
       "fx": "rig",
-      "opener": false
+      "opener": false,
+      "wideLines": true
     },
     {
       "slug": "hot-2026",
@@ -1622,7 +1625,8 @@
       "opener": false,
       "theme": "cream",
       "bg": "assets/img/mr-board-big.jpg",
-      "veil": "rgba(252,250,246,.80)"
+      "veil": "rgba(252,250,246,.80)",
+      "wideLines": true
     },
     {
       "slug": "multimedia-auschwitz-lfgiohio",
@@ -1643,7 +1647,8 @@
       "theme": "hall",
       "opener": false,
       "bg": "assets/img/ma-hall.jpg",
-      "veil": "rgba(12,10,8,.80)"
+      "veil": "rgba(12,10,8,.80)",
+      "wideLines": true
     },
     {
       "slug": "jaguar-411-the-secrets-of-ar",
@@ -1737,7 +1742,8 @@
       "coverPos": "82% 72%",
       "hideDesc": true,
       "theme": "magic",
-      "fx": "smoke cards"
+      "fx": "smoke cards",
+      "wideLines": true
     },
     {
       "slug": "how-to-watch-a-film",

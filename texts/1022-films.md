@@ -1,5 +1,3 @@
-@download assets/docs/1022-films-hebrew.pdf | להורדת הטקסט לקריאה נוחה בעברית
-
 ## Background:
 
 In my first year at university, I began compiling a list that includes all the films I have watched in my life- 26 years at the time. When I told people about it, they raised eyebrows. First around the question of why such a list was needed at all, and second around the very possibility of creating such a thing. Many argued that a person simply cannot remember all the films they have watched in their lifetime.

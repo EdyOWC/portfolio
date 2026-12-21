@@ -1,5 +1,3 @@
-@download assets/docs/information-and-media-oded-y-strauss.pdf | להורדת הטקסט לקריאה נוחה בעברית
-
 We come into this world without the slightest idea of what is going on. It takes us a year or two just to manage to stand on our feet and say “dad.” We learn the facts of life gradually in the years that follow. Sometimes it is heartbreaking to watch a child realize for the first time what their favorite food is made of, that everyone dies eventually, or that Santa Claus is not real. Even after that, we need many more years to understand complex ideas such as “love,” “money,” or “war.” At times, it seems that educational figures avoid teaching us directly about topics that allow for diverse and even contradictory perspectives. The most striking example, in my view, is sex. One could almost say that my generation learned most of what it knows about sex from media, not necessarily from pornography. My argument here is that media functions as a mediating force for storytelling.
 
 The following text will shine a light on a type of creation that seeks to provide us with knowledge: “racing bars” videos.

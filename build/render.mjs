@@ -521,7 +521,7 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx, frame, veil }) {
+function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx, frame, veil, wideLines }) {
   const s = data.site;
   const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
   const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
@@ -549,8 +549,8 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
 <body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${
-  [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).length
-    ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : ''].filter(Boolean).join(' ')}"` : ''
+  [bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : '', wideLines ? 'wide-lines' : ''].filter(Boolean).length
+    ? ` class="${[bg ? 'has-bg' : '', bg && bgTile ? 'has-bg--tile' : '', frame ? 'has-frame' : '', lang === 'he' ? 'rtl-page' : '', wideLines ? 'wide-lines' : ''].filter(Boolean).join(' ')}"` : ''
 }${bg ? ` style="--bg:url('${esc(u(bg))}')${veil ? `;--veil:${esc(veil)}` : ''}${bgMark ? `;--mark:url('${esc(u(bgMark))}')` : ''}${bgMarkM ? `;--mark-m:url('${esc(u(bgMarkM))}')` : ''}${bgMark2 ? `;--mark2:url('${esc(u(bgMark2))}')` : ''}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>${
   /^|\s/.test(fx) && (' ' + fx + ' ').indexOf(' chains ') > -1
@@ -752,7 +752,7 @@ export function renderPage(data, page) {
       path: `${page.slug}/index.html`,
       image: page.cover,
       lang: page.lang || s.lang,
-      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx, frame: page.frame, veil: page.veil
+      theme: page.theme, bg: page.bg, bgTile: page.bgTile, bgMark: page.bgMark, bgMarkM: page.bgMarkM, bgMark2: page.bgMark2, fx: page.fx, frame: page.frame, veil: page.veil, wideLines: page.wideLines
     }),
     mast(data, section ? '/' + section.slug : '/'),
     `<main id="main">

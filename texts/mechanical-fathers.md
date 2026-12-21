@@ -1,5 +1,3 @@
-@download assets/docs/mechanical-fathers-hebrew.pdf | להורדת הטקסט לקריאה נוחה בעברית
-
 When I enlisted into the IDF in 2015, my father told me that the military would introduce me to technologies that hadn't yet reached the civilian market, so it was important that after I'll finish my some of my service as a warrior (and thus became part of the family legacy) I'll make sure to transfer to the intelligence department. There, he believed, I would become familiar with technologies that only the military have, and when they hit the civilian market, I would be among the first to submit my resume.
 
 @image assets/img/mf-cover.jpg | Made by Gemini
