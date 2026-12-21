@@ -1305,8 +1305,9 @@
        where on the page (0 to 1), which side, how big */
     (function () {
       var plan = [
-        ['acacia', .05, 'L', 1.0], ['basalt', .17, 'R', .9], ['basalt', .31, 'L', .62],
-        ['bones', .46, 'R', 1.0], ['acacia', .58, 'L', .72], ['basalt', .7, 'R', 1.15], ['basalt', .86, 'L', .8]
+        ['acacia', .04, 'L', 1.0], ['columns', .15, 'R', .95], ['scatter', .27, 'L', .8],
+        ['bones', .4, 'R', 1.0], ['boulder', .52, 'L', .9], ['acacia', .63, 'R', .7],
+        ['slab', .75, 'L', 1.0], ['basalt', .88, 'R', .85]
       ];
       var field = document.createElement('div'); field.className = 'dunes'; field.setAttribute('aria-hidden', 'true');
       document.body.appendChild(field);
@@ -1317,7 +1318,7 @@
           var el = document.createElement('span');
           el.className = 'dunes__' + p[0] + (p[2] === 'R' ? ' is-right' : ' is-left');
           el.style.top = Math.round(top + p[1] * (bottom - top)) + 'px';
-          el.style.transform = 'scale(' + p[3] + ')' + (p[2] === 'R' && p[0] !== 'basalt' ? ' scaleX(-1)' : '');
+          el.style.transform = 'scale(' + p[3] + ')' + (p[2] === 'R' && (p[0] === 'acacia' || p[0] === 'bones' || p[0] === 'slab') ? ' scaleX(-1)' : '');
           field.appendChild(el);
         });
       }

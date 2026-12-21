@@ -1,22 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150">
 <defs>
-<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E6E8A"/><stop offset=".55" stop-color="#7C9BB4"/><stop offset="1" stop-color="#9DB6CA"/></linearGradient>
-<linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F1F6"/><stop offset="1" stop-color="#C9D8E3"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3B566C"/><stop offset=".42" stop-color="#5F7E97"/><stop offset=".62" stop-color="#8CA6BA"/><stop offset="1" stop-color="#B9CCDA"/>
+</linearGradient>
+<linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FA"/><stop offset="1" stop-color="#CCD9E3"/></linearGradient>
+<linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6880"/><stop offset="1" stop-color="#2F475B"/></linearGradient>
+<radialGradient id="shine" cx=".55" cy=".25" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 </defs>
-<!-- tail flukes, behind (left) -->
-<path d="M40 70 C28 60 14 46 2 40 C12 56 18 66 22 74 C16 84 10 96 4 110 C18 102 32 90 42 80 Z" fill="#46657F"/>
-<!-- dorsal fin sweeping back -->
-<path d="M150 34 C146 20 136 8 120 2 C128 14 130 26 128 40 Z" fill="#46657F"/>
-<!-- body: tail stock on the left, melon and beak on the right -->
-<path d="M38 74 C60 60 92 42 132 34 C176 26 214 30 240 40 C252 44 262 50 272 56 C282 58 292 58 298 60 C292 66 280 68 268 68 C252 76 226 84 192 88 C150 92 110 90 80 86 C64 84 50 80 38 74 Z" fill="url(#b)"/>
-<!-- pale belly -->
-<path d="M82 84 C116 86 156 86 194 82 C222 78 248 72 266 66 C250 76 224 86 190 90 C150 94 112 92 82 84 Z" fill="url(#u)"/>
-<!-- pectoral fin sweeping back -->
-<path d="M196 78 C190 92 180 104 164 112 C168 100 172 90 176 80 Z" fill="#46657F"/>
-<!-- eye, mouth line, blowhole -->
-<circle cx="250" cy="50" r="3.2" fill="#14212C"/>
-<circle cx="251" cy="49" r="1" fill="#fff"/>
-<path d="M266 62 C276 63 288 62 297 60" stroke="#2F4658" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-<path d="M218 34 C221 32 224 32 227 34" stroke="#2F4658" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-<path d="M60 70 C100 52 150 42 200 42" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- water drops shaken off the tail -->
+<g fill="#E6F4FC">
+  <circle cx="22" cy="56" r="3.2" opacity=".9"/><circle cx="10" cy="70" r="2.2" opacity=".8"/><circle cx="30" cy="40" r="2" opacity=".75"/>
+  <circle cx="6" cy="92" r="2.6" opacity=".7"/><circle cx="18" cy="104" r="1.6" opacity=".6"/><ellipse cx="38" cy="112" rx="3" ry="1.8" opacity=".6"/>
+</g>
+<!-- far pectoral fin, half hidden -->
+<path d="M206 92 C212 104 214 114 210 124 C204 114 198 104 196 94 Z" fill="#2E4458" opacity=".85"/>
+<!-- tail flukes, curved and notched -->
+<path d="M66 80 C56 70 44 62 34 50 C30 46 26 46 24 50 C28 60 36 70 48 80 C38 86 28 96 22 110 C24 114 28 114 32 110 C42 98 54 90 66 86 Z" fill="url(#fin)"/>
+<!-- body -->
+<path d="M62 82 C78 74 98 62 124 52 C152 41 186 36 218 38 C244 40 266 46 282 54 C292 59 300 64 308 68 C318 70 330 70 338 71
+         C334 77 324 80 312 80 C306 84 296 88 284 92 C262 100 236 106 206 108 C172 111 140 108 114 100 C94 94 76 88 62 82 Z" fill="url(#back)"/>
+<!-- melon bulge above the beak -->
+<path d="M282 54 C296 56 306 62 310 68 C302 66 294 64 286 62 Z" fill="#567690" opacity=".7"/>
+<!-- pale belly sweeping up to the jaw -->
+<path d="M110 98 C142 104 178 104 210 100 C244 96 274 88 302 78 C318 76 330 76 338 72
+         C330 80 316 82 304 84 C282 96 250 106 208 110 C170 113 136 108 110 98 Z" fill="url(#belly)"/>
+<!-- dorsal fin swept back -->
+<path d="M176 42 C172 28 162 14 144 4 C140 2 138 6 140 10 C146 22 148 34 146 46 Z" fill="url(#fin)"/>
+<!-- near pectoral fin swept back -->
+<path d="M226 94 C222 108 212 122 196 132 C192 134 190 130 192 126 C200 116 206 104 208 94 Z" fill="url(#fin)"/>
+<!-- light on the back -->
+<path d="M90 76 C130 56 180 46 236 48" stroke="#fff" stroke-opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="230" cy="58" rx="60" ry="14" fill="url(#shine)"/>
+<!-- face: eye, smile line, blowhole -->
+<path d="M288 66 C296 70 304 73 312 74 C322 75 330 74 337 72" stroke="#2A3E4E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="282" cy="62" rx="3.6" ry="3" fill="#121C25"/>
+<circle cx="283.2" cy="60.8" r="1.1" fill="#fff"/>
+<path d="M276 58 C280 56 286 56 290 59" stroke="#2A3E4E" stroke-width="1" fill="none" opacity=".6"/>
+<path d="M248 42 C251 39.5 255 39.5 258 42" stroke="#22374A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 </svg>
