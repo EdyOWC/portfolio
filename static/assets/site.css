@@ -3685,7 +3685,7 @@ body[data-theme="desert"]::before, body[data-theme="desert"]::after { content: n
 .desert__sand { position: absolute; inset: 0; width: 100%; height: 100%; }
 .desert__lane {
   position: absolute; left: 0; right: 0; top: 0; height: 160px; overflow: hidden;
-  z-index: -1; pointer-events: none;
+  z-index: 40; pointer-events: none;
 }
 .desert__weed {
   position: absolute; left: 0; bottom: 0; width: 96px; height: 96px;
@@ -3749,3 +3749,25 @@ body[data-theme="desert"] .tile__frame { background: #CDAA6F; }
 }
 body[data-theme="desert"] .foot { background: #0B3A66; color: #EAF4FB; border-top: 0; margin-top: 0; }
 body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #EAF4FB; }
+
+/* the second one rolls the other way, from the right out past the left edge */
+.desert__lane--back .desert__weed,
+.desert__lane--back .desert__weed span { animation-duration: 21s; animation-delay: 9s; }
+.desert__lane--back .desert__weed { animation-name: weed-roll-back; transform: translateX(calc(100vw + 40px)); }
+.desert__lane--back .desert__weed span { animation-name: weed-bounce-back; }
+@keyframes weed-roll-back {
+  0%   { transform: translateX(calc(100vw + 40px)); }
+  60%  { transform: translateX(-140px); }
+  100% { transform: translateX(-140px); }
+}
+@keyframes weed-bounce-back {
+  0%   { transform: translateY(0)     rotate(0deg); }
+  9%   { transform: translateY(-38px) rotate(-150deg); }
+  18%  { transform: translateY(0)     rotate(-300deg); }
+  27%  { transform: translateY(-52px) rotate(-460deg); }
+  36%  { transform: translateY(0)     rotate(-620deg); }
+  45%  { transform: translateY(-26px) rotate(-760deg); }
+  53%  { transform: translateY(0)     rotate(-900deg); }
+  60%  { transform: translateY(0)     rotate(-1000deg); }
+  100% { transform: translateY(0)     rotate(-1000deg); }
+}

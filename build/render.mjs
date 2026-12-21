@@ -569,7 +569,7 @@ function head(data, { title, description, path, image, lang, theme, bg, bgTile, 
   (' ' + fx + ' ').indexOf(' dream ') > -1
     ? '\n<div class="dream" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' : ''}${
   (' ' + fx + ' ').indexOf(' desert ') > -1
-    ? '\n<div class="desert" aria-hidden="true"><canvas class="desert__sand"></canvas></div><div class="desert__lane" aria-hidden="true"><div class="desert__weed"><span></span></div></div>' : ''}`;
+    ? '\n<div class="desert" aria-hidden="true"><canvas class="desert__sand"></canvas></div><div class="desert__lane" aria-hidden="true"><div class="desert__weed"><span></span></div></div><div class="desert__lane desert__lane--back" aria-hidden="true"><div class="desert__weed"><span></span></div></div>' : ''}`;
 }
 
 function mast(data, current) {
