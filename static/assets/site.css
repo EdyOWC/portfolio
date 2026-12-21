@@ -3779,7 +3779,7 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
 .dunes .is-right { right: max(1.5vw, calc(50% - 760px)); }
 .dunes__acacia { width: 210px; height: 171px; background-image: url("img/desert-acacia.svg"); }
 .dunes__bones  { width: 170px; height: 93px; background-image: url("img/desert-bones.svg"); }
-.dunes__basalt { width: 190px; height: 103px; background-image: url("img/desert-basalt.svg"); }
+.dunes__basalt { width: 190px; height: 103px; background-image: url("img/desert-basalt-v2.svg"); }
 @media (max-width: 1240px) {
   .dunes__acacia { width: 180px; height: 147px; }
   .dunes__bones  { width: 130px; height: 71px; }
@@ -3790,7 +3790,7 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
 /* the sea: fish swim in the walls; a dolphin leaps across the dry way once */
 .redsea { position: relative; overflow-x: clip; overflow-y: visible; }
 .redsea__leap { position: absolute; left: 17%; top: 42%; width: 23%; aspect-ratio: 340 / 150; opacity: 0; }
-.redsea__leap span { display: block; width: 100%; height: 100%; background: url("img/dolphin.svg") center / contain no-repeat; }
+.redsea__leap span { display: block; width: 100%; height: 100%; background: url("img/dolphin-v2.svg") center / contain no-repeat; }
 .redsea__splash { position: absolute; top: 50%; width: 9%; aspect-ratio: 2 / 1; opacity: 0;
   border-radius: 50%; border: 3px solid rgba(255,255,255,.85); border-bottom-color: transparent; }
 .redsea__splash--in  { left: 22%; } .redsea__splash--out { left: 70%; }
@@ -3834,10 +3834,10 @@ body[data-theme="desert"] .foot a, body[data-theme="desert"] .foot * { color: #E
 @media (prefers-reduced-motion: reduce) { .desert-sky::after { animation: none; } }
 @media (max-width: 720px) { .desert-sky::before { width: 90px; height: 90px; left: -10px; top: 90px; } }
 
-.dunes__columns { width: 200px; height: 113px; background-image: url("img/desert-basalt-columns.svg"); }
-.dunes__boulder { width: 180px; height: 110px; background-image: url("img/desert-basalt-boulder.svg"); }
-.dunes__slab    { width: 180px; height: 98px; background-image: url("img/desert-basalt-slab.svg"); }
-.dunes__scatter { width: 180px; height: 102px; background-image: url("img/desert-basalt-scatter.svg"); }
+.dunes__columns { width: 200px; height: 113px; background-image: url("img/desert-basalt-columns-v2.svg"); }
+.dunes__boulder { width: 180px; height: 110px; background-image: url("img/desert-basalt-boulder-v2.svg"); }
+.dunes__slab    { width: 180px; height: 98px; background-image: url("img/desert-basalt-slab-v2.svg"); }
+.dunes__scatter { width: 180px; height: 102px; background-image: url("img/desert-basalt-scatter-v2.svg"); }
 @media (max-width: 1240px) {
   .dunes__columns { width: 140px; height: 79px; } .dunes__boulder { width: 130px; height: 79px; }
   .dunes__slab { width: 130px; height: 71px; } .dunes__scatter { width: 130px; height: 74px; }
