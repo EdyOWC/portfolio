@@ -3591,3 +3591,12 @@ body[data-theme="oldblue"] .article > .lede {
 body[data-theme="oldblue"] .article > .lede::first-letter { all: unset; }
 body[data-theme="oldblue"] .shot figcaption { color: #fff; text-align: center; font-family: "Barlow", Arial, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25; opacity: 1; }
 body[data-theme="oldblue"] .shot { margin-bottom: clamp(2.2rem, 5vw, 3.6rem); }
+/* "Songs in Pictures": the same blue, its note small and centred */
+body[data-theme="oldblue"].rtl-page .phead h1 { font-family: var(--he), Arial, sans-serif; text-transform: none; }
+body[data-theme="oldblue"].rtl-page .article > .lede,
+body[data-theme="oldblue"].rtl-page .prose p {
+  font-family: var(--he), Arial, sans-serif; font-weight: 400;
+  font-size: 18px; line-height: 1.34; text-align: center; margin-bottom: 1em;
+}
+body[data-theme="oldblue"].rtl-page .shot { margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+body[data-theme="oldblue"].rtl-page .shot img { width: 100%; height: auto; }

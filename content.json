@@ -655,45 +655,13 @@
       ],
       "description": "תערוכת תמונות ושירים שנוצרה בסוף ימי התיכון והוצגה לראשונה בחנוכה 2017.",
       "cover": "assets/img/songsnpic-cover.jpg",
-      "blocks": [
-        {
-          "type": "text",
-          "dir": "rtl",
-          "body": "שירים בתמונות היא תערוכת תמונות ושירים שיצרתי בסוף ימי התיכון לקראת הגיוס לצבא, והוצגה לראשונה בחנוכה 2017.\n\nהיא מהווה ביטוי למחשבות של נער שמתרוצץ בפינות שונות בארץ ומוחו סוער בין אופטימיות לדאגה, בין רמזים עקיפים לאלמנטים מהטבע, בין פירות בשלים ובוסרות אישית.\n\nהתערוכה הוצגה באזור עמק יזרעאל בכמה גלריות."
-        },
-        {
-          "type": "gallery",
-          "columns": 3,
-          "images": [
-            {
-              "src": "assets/img/songsnpic-01.jpg",
-              "alt": "תמונה מהתערוכה"
-            },
-            {
-              "src": "assets/img/songsnpic-02.jpg",
-              "alt": "תמונה מהתערוכה"
-            },
-            {
-              "src": "assets/img/songsnpic-03.jpg",
-              "alt": "תמונה מהתערוכה"
-            },
-            {
-              "src": "assets/img/songsnpic-04.jpg",
-              "alt": "תמונה מהתערוכה"
-            },
-            {
-              "src": "assets/img/songsnpic-05.jpg",
-              "alt": "תמונה מהתערוכה"
-            },
-            {
-              "src": "assets/img/songsnpic-06.jpg",
-              "alt": "תמונה מהתערוכה"
-            }
-          ]
-        }
-      ],
       "coverFit": "cover",
-      "coverPos": "50% 40%"
+      "coverPos": "50% 40%",
+      "text": "songsnpic",
+      "theme": "oldblue",
+      "dir": "rtl",
+      "opener": false,
+      "hideDesc": true
     },
     {
       "slug": "old-works",
