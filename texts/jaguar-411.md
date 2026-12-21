@@ -1,12 +1,8 @@
-@download assets/docs/jaguar-411-oded-y-strauss.pdf | להורדת הטקסט לקריאה נוחה בעברית
-
 @aside right assets/img/jag-logo.jpg =460
 
 Technical AR implementation: [Reli Magnezi](https://www.linkedin.com/in/relimagnezi/)
 
 @/aside
-
-@aside right assets/img/jag-trigger-key-content.jpg =270
 
 At the beginning of 2022, I participated in my third course in my undergraduate degree in [Interactive Experience Design](https://www.ims.tau.ac.il/tal/syllabus/Syllabus_L.aspx?lang=HE&course=0851830001&year=2020). Until then, I was mainly familiar with relatively simple tools such as EKO (Z"L) by Yoni Bloch, and with design tools that formed the background of my non-interactive creative work. In another, parallel course during the same semester, I began struggling with the Unity game engine and the C# programming language. This later became much easier, about a year later, when artificial intelligence tools became widely accessible.
 
@@ -14,7 +10,7 @@ However, what truly amazed me at the time was something else entirely: Snapchat,
 
 To spark our enthusiasm for the technology, the course instructors invited someone from Snapchat to explain its capabilities and demonstrate how to create lenses. At its core, the idea is simple: define a trigger object that, when recognized by the camera, causes another object to appear. He demonstrated this using a drawing placed on a table, onto which a smiling emoji was overlaid on the phone screen. Naturally, someone observing from the side could only see the drawing, not the emoji. This moment immediately struck me. An entire world of hidden message transmission suddenly revealed itself.
 
-@/aside
+@image assets/img/jag-trigger-key-content.jpg
 
 In fact, the system consists of three parts: the trigger, the key, and the content. The "trigger" can be any object in physical space, for example graffiti, a bus timetable, or money. The "key" is the code that links the seemingly innocent object to the content, and it does not necessarily indicate which object should be scanned. The content is the content itself, potentially something secret: instructions for preparing a popular drink, the location of a treasure, or a computer password. Minimal traces. Only the combination of the trigger and the key leads to the hidden content.
 
@@ -44,9 +40,7 @@ When the player reached the lab door and encountered a keypad, they received [an
 
 Anyone with experience in escape rooms or puzzle games would immediately understand that, in order to enter, four objects must be found to form the code. The colors and shapes hint at the sequence of inputs on the keypad (a green circle, followed by a blue rectangle, and so on). But how are the numbers themselves found? By searching the surroundings for objects to scan according to the colors, and by following hints from Jaguar:
 
-@pair assets/img/jag-pad.jpg || assets/img/jag-pad-with.jpg
-
-@pair assets/img/jag-208-with.jpg || assets/img/jag-208.jpg || assets/img/jag-pizza.jpg || assets/img/jag-exit.jpg
+@pair fill assets/img/jag-pad.jpg>>assets/img/jag-pad-with.jpg || assets/img/jag-208.jpg>>assets/img/jag-208-with.jpg || assets/img/jag-pizza.jpg || assets/img/jag-exit.jpg
 
 Anyone who managed to enter the lab effectively completed the mission and won.
 

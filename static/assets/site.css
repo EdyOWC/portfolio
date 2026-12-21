@@ -3477,6 +3477,37 @@ body[data-theme="pirate"] .ytplain { max-width: 640px; margin-left: auto; margin
   body[data-theme="pirate"] .prose a[href*="snapchat.com"] { white-space: normal; }
 }
 /* a row of four at one height: each column as wide as its picture is */
-.pair--n4 { grid-template-columns: 1.78fr 1.79fr .74fr 1.58fr; align-items: start; }
-.pair--n4 img { width: 100%; height: auto; }
-@media (max-width: 680px) { .pair--n4 { gap: 6px; } }
+
+/* a picture that turns into a second one while the pointer rests on it */
+.pair figure.swap { position: relative; cursor: pointer; }
+.pair figure.swap .swap__alt {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-height: none;
+  object-fit: cover; opacity: 0; transition: opacity .35s ease;
+}
+@media (hover: hover) { .pair figure.swap:hover .swap__alt { opacity: 1; } }
+.pair figure.swap:focus-visible .swap__alt,
+.pair figure.swap.is-on .swap__alt { opacity: 1; }
+.pair figure.swap:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+
+/* Jaguar 411: no picture grows under the pointer here */
+body[data-theme="pirate"] .beside__fig:hover img,
+body[data-theme="pirate"] .beside__fig:hover video { transform: none !important; box-shadow: none; }
+body[data-theme="pirate"] .beside__fig:hover figcaption { opacity: .78; }
+body[data-theme="pirate"] .shot img { cursor: default; }
+/* the closing row of four at one height, as wide as the page allows,
+   each column as wide as its picture is */
+body[data-theme="pirate"] .article > .wide:has(> .pair--n4) {
+  max-width: none; width: min(1320px, calc(100vw - 4rem));
+  margin-left: 50%; transform: translateX(-50%);
+}
+body[data-theme="pirate"] .pair.pair--n4 {
+  display: grid; grid-template-columns: .647fr 1.79fr .737fr 1.58fr; gap: clamp(.5rem, 1.4vw, 1.25rem);
+  max-width: none; width: 100%;
+}
+body[data-theme="pirate"] .pair--n4 img { width: 100%; height: auto; max-height: none; }
+@media (max-width: 680px) {
+  body[data-theme="pirate"] .article > .wide:has(> .pair--n4) { width: 100%; margin-left: 0; transform: none; }
+  body[data-theme="pirate"] .pair.pair--n4 { grid-template-columns: .647fr .737fr; }
+  body[data-theme="pirate"] .pair--n4 figure:nth-child(2) { grid-column: 1 / -1; order: 3; }
+  body[data-theme="pirate"] .pair--n4 figure:nth-child(4) { grid-column: 1 / -1; order: 4; }
+}

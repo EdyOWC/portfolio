@@ -218,6 +218,12 @@ function block(b, page) {
       return `<div class="pair${b.fill ? ' pair--fill wide' : ''}${b.images.length > 2 ? ` pair--n${b.images.length}` : ''}"${
         (b.images.some(im => isHe(im.caption || '')) || isHe(b.rowCaption || '')) ? ' dir="rtl"' : ''}>${b.images.map(im => {
         const loop = /\.(mp4|webm)$/i.test(im.src || '');
+        /* "a.jpg>>b.jpg" shows a, and b while the pointer rests on it (a tap on a phone) */
+        const [first, alt] = (im.src || '').split('>>');
+        if (alt) {
+          return `<figure class="swap" tabindex="0"><img src="${u(first)}" alt="${esc(im.caption || '')}" loading="lazy"><img class="swap__alt" src="${u(alt)}" alt="" loading="lazy" aria-hidden="true">${
+            im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
+        }
         const media = loop
           ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
           : `<img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;

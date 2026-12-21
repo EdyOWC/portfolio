@@ -1268,6 +1268,13 @@
     if (hm) toPart(Math.min(leaves.length - 1, parseInt(hm[1], 10)));
   }
 
+
+  /* ---- a picture with a second one under the pointer: a tap shows it on a phone ---- */
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('figure.swap');
+    document.querySelectorAll('figure.swap.is-on').forEach(function (o) { if (o !== f) o.classList.remove('is-on'); });
+    if (f && !e.target.closest('a')) f.classList.toggle('is-on');
+  });
 })();
 
   /* ---------- what a long look earns ----------
