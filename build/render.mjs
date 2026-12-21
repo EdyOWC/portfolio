@@ -224,6 +224,10 @@ function block(b, page) {
           return `<figure class="swap" tabindex="0"><img src="${u(first)}" alt="${esc(im.caption || '')}" loading="lazy"><img class="swap__alt" src="${u(alt)}" alt="" loading="lazy" aria-hidden="true">${
             im.caption ? `<figcaption${isHe(im.caption) ? ' dir="rtl"' : ''}>${inline(im.caption)}</figcaption>` : ''}</figure>`;
         }
+        /* "clip.mp4|controls" in a row: a film with its sound, played by the visitor, no frame of ours */
+        if (loop && im.caption === 'controls') {
+          return `<figure><video src="${u(im.src)}" controls playsinline preload="metadata"${im.poster ? ` poster="${u(im.poster)}"` : ''}></video></figure>`;
+        }
         const media = loop
           ? `<video src="${u(im.src)}" autoplay loop muted playsinline preload="metadata" aria-label="${esc(im.caption || '')}"></video>`
           : `<img src="${u(im.src)}" alt="${esc(im.caption || '')}" loading="lazy" onerror="this.closest('figure').remove()">`;
