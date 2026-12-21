@@ -16,6 +16,6 @@ level-designing - Reli Magnezi
 Technologies:
 Unity (C#), Insta360, and Tobii SDK (camera's required)
 
-A note before you download: the game was made as a semester project, in which we were asked to create a work with technological tools, within three months and alongside other studies. It is not perfect, technically or in its story, and parts of it were fixed later, after AI entered our lives. It runs on Windows and needs a Tobii eye-tracking camera.
-
 @button https://drive.google.com/file/d/1ijGqI1Ww4ehv0fQqi8AHdF02qR6yCRC3/view?usp=sharing | Download the game (Windows, 4.3 GB)
+
+*A note before you download: the game was made as a semester project, in which we were asked to create a work with technological tools, within three months and alongside other studies. It is not perfect, technically or in its story, and parts of it were fixed later, after AI entered our lives. It runs on Windows and needs a Tobii eye-tracking camera.
