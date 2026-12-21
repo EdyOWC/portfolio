@@ -416,50 +416,22 @@
       "slug": "past-events",
       "section": "work",
       "title": "Past Events",
-      "year": "2023",
+      "year": "2026",
       "tags": [
         "Curation",
         "Festival",
         "Exhibition"
       ],
-      "description": "Co-directing the Digital Media exhibit and competition at the Tel Aviv International Student Film Festival, held at the Tel Aviv Cinematheque.",
+      "description": "Producing the conference for ten years of the Digital Media track at Tel Aviv University, and co-directing the Digital Media exhibit at TISFF.",
       "cover": "assets/img/past-events-cover.png",
-      "blocks": [
-        {
-          "type": "text",
-          "body": "In 2023 I co-directed the exhibit and competition of Digital Media at the Tel Aviv International Student Film Festival (TISFF), held at the Tel Aviv Cinematheque. Collaborating with Naomi Marchese, our team, a technical producer and ten volunteers, curated a selection of VR experiences, short animated films and video games. The role let me develop skills in managing and presenting a wide range of digital media projects."
-        },
-        {
-          "type": "gallery",
-          "images": [
-            {
-              "src": "assets/img/past-events-01.jpg",
-              "alt": "TISFF digital media exhibition"
-            },
-            {
-              "src": "assets/img/past-events-02.jpg",
-              "alt": "Visitors trying a VR piece"
-            },
-            {
-              "src": "assets/img/past-events-03.jpg",
-              "alt": "Exhibition floor"
-            },
-            {
-              "src": "assets/img/past-events-04.jpg",
-              "alt": "Competition screening"
-            }
-          ]
-        },
-        {
-          "type": "link",
-          "href": "https://www.taufilmfest.com/competition/",
-          "label": "To the exhibition"
-        }
-      ],
       "coverFit": "contain",
       "coverBg": "#3B0A17",
       "tileCover": "assets/img/past-events-tile.jpg",
-      "tileFit": "cover"
+      "tileFit": "cover",
+      "text": "past-events",
+      "theme": "eventblue",
+      "opener": false,
+      "hideDesc": true
     },
     {
       "slug": "one-world-city",
