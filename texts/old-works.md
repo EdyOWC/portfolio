@@ -6,6 +6,8 @@ If so, you've come to the right page!
 
 Oded has been creating art for 15 years. In 2023, his dedication to art was recognized with a scholarship given to him. Here is a selection of his works:
 
+@image assets/img/old-works-scholarship-2024.jpg =400 | 2024. Megiddo Regional Council granted a scholarship as an artist for 15 years
+
 @youtube 3SpKxyYsD8o =800 | plain
 
 2022. After learning the basics of interactions, I wanted to create this artwork to reflect the events of 1948. It depicts the chaotic movement of people and Ben Gurion's declaration of Israel's independence. I also designed a Hebrew font based on the Star of David. This project was completed within just three months of starting to learn the Unity game engine.
