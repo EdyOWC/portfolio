@@ -2,7 +2,7 @@ Inspired by a [philosophical question about technology and morals](https://en.wi
 
 In that film, we are in the role of John Cohen (an Israeli "John Doe") trying to figure out how we got into that investigation chair.
 
-@youtube 8UrkKGNJp20 =948 | plain חלק 1 בחוויה האינטראקטיבית
+@youtube 8UrkKGNJp20 =948 | plain Part 1 of the interactive experience
 
 @image assets/img/roko-choice-1.jpg =948
 
