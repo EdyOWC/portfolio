@@ -283,7 +283,7 @@ function block(b, page) {
          frame of ours around it. */
       if (b.short || b.plain) {
         return `<div class="${b.short ? 'ytshort' : 'ytplain'}"${!b.short && b.width ? ` style="--yt:${parseInt(b.width, 10)}px"` : ''}>
-          <iframe src="https://www.youtube.com/embed/${esc(b.id)}" title="${esc(b.title || 'YouTube')}"
+          <iframe src="https://www.youtube.com/embed/${esc(b.id)}${b.start ? `?start=${parseInt(b.start, 10)}` : ''}" title="${esc(b.title || 'YouTube')}"
             width="${b.short ? 315 : 560}" height="${b.short ? 560 : 315}" loading="lazy" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>

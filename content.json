@@ -1762,7 +1762,8 @@
       "bg": "assets/img/htw-house-light.jpg",
       "veil": "rgba(250,247,240,.84)",
       "theme": "cream",
-      "fx": "popcorn"
+      "fx": "popcorn",
+      "wideLines": true
     },
     {
       "slug": "moving-to-the-digital-age-ba-mfa",

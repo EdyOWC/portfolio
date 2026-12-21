@@ -57,7 +57,7 @@ In the project, there are several items that are played when grabbed. If we grab
 
 When we get to the photos from my mandatory service, we can look at them. When grabbed, that man with the guitar will start strumming. By the way, you will not hear him singing, although the original video does have that, due to the concept of gradual exposure to the character of Oded- there is always something missing at any point until the very end of the experience (much like the shark in Jaws).
 
-@youtube nmSn8veBRbw:108 | wide
+@youtube nmSn8veBRbw:108 =900 | plain
 
 ## 5. Visitors' book – QR code in VR
 
