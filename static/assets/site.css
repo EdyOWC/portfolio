@@ -3600,3 +3600,63 @@ body[data-theme="oldblue"].rtl-page .prose p {
 }
 body[data-theme="oldblue"].rtl-page .shot { margin-bottom: clamp(1.2rem, 3vw, 2rem); }
 body[data-theme="oldblue"].rtl-page .shot img { width: 100%; height: auto; }
+
+/* ---- checker (Roko's Basilisk): the orange and black floor of the film's
+   room, turned on the diagonal, under a light dark veil so the floor shows ---- */
+body[data-theme="checker"] {
+  --paper: #141414; --paper-2: #1E1E1E; --paper-3: #282828; --stage: #141414; --wash: #141414;
+  --ink: #FFFFFF; --ink-2: #F2F2F2; --ink-3: rgba(255,255,255,.82);
+  --rule: rgba(255,255,255,.3); --rule-2: rgba(255,255,255,.5); --off: rgba(255,255,255,.08);
+  --mark: #F0782A; --measure: 800px;
+  color: #fff; background: #141414; position: relative; overflow-x: clip;
+}
+body[data-theme="checker"]::before {
+  content: ""; position: fixed; z-index: -2; pointer-events: none;
+  left: 50%; top: 50%; width: 300vmax; height: 300vmax;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: repeating-conic-gradient(#E9762B 0 25%, #121212 0 50%) 0 0 / 120px 120px;
+}
+body[data-theme="checker"]::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(8,8,8,.38);
+}
+body[data-theme="checker"] .mast { background: #FFFFFF; backdrop-filter: none; border-bottom: 0; }
+body[data-theme="checker"] .mast__name, body[data-theme="checker"] .mast__nav a { color: #111; }
+body[data-theme="checker"] .mast__nav a[aria-current="page"], body[data-theme="checker"] .mast__nav a:hover { color: #000; border-bottom-color: #000; }
+body[data-theme="checker"] .nav__menu { background: #fff; }
+body[data-theme="checker"] .nav__menu a { color: #111; }
+body[data-theme="checker"] .crumb { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+body[data-theme="checker"] .phead h1 {
+  color: #fff; text-align: center; text-transform: uppercase; max-width: none;
+  font-family: "Barlow", Arial, sans-serif; font-weight: 600; letter-spacing: .02em;
+  font-size: clamp(1.2rem, 2vw, 1.45rem); text-shadow: 0 2px 6px rgba(0,0,0,.8);
+}
+body[data-theme="checker"] .phead > p { display: none; }
+body[data-theme="checker"] .facts { border-color: var(--rule); background: rgba(10,10,10,.55); padding-inline: 1rem; }
+body[data-theme="checker"] .facts .k { color: rgba(255,255,255,.75); }
+body[data-theme="checker"] .facts a { color: #fff; }
+body[data-theme="checker"] .article,
+body[data-theme="checker"] .article > *,
+body[data-theme="checker"] .phead > *,
+body[data-theme="checker"] .facts { margin-left: auto; margin-right: auto; }
+body[data-theme="checker"] .lede,
+body[data-theme="checker"] .prose p {
+  font-family: "Barlow", Arial, Helvetica, sans-serif; font-weight: 500; color: #fff;
+  font-size: 18px; line-height: 1.34; text-align: center; max-width: var(--measure);
+  letter-spacing: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.6);
+}
+body[data-theme="checker"] .article > .lede { max-width: var(--measure) !important; width: 100%; margin: 0 auto 1em; }
+body[data-theme="checker"] .prose a { color: #fff; text-decoration: underline; text-decoration-color: #F0782A; text-underline-offset: 3px; }
+body[data-theme="checker"] .prose a:hover { color: #F0782A; }
+body[data-theme="checker"] .ytplain .gate__cap {
+  text-align: center; color: #fff; font-size: 15px; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+body[data-theme="checker"] .shot img { width: 100%; height: auto; }
+body[data-theme="checker"] .foot { background: #141414; color: #fff; border-top: 0; }
+body[data-theme="checker"] .foot a, body[data-theme="checker"] .foot * { color: #fff; }
+body[data-theme="checker"] .tile__frame { background: #1E1E1E; }
+body[data-theme="checker"] .tile, body[data-theme="checker"] .tile * { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+body[data-theme="checker"] .related { background: rgba(10,10,10,.55); padding: 1rem; }
+@media (max-width: 720px) {
+  body[data-theme="checker"]::before { background-size: 70px 70px; }
+}

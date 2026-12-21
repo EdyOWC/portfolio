@@ -593,54 +593,12 @@
       ],
       "description": "A short interactive film operated by a Tobii eye-tracking camera, inspired by a philosophical question about technology and morals.",
       "cover": "assets/img/roko-cover.jpg",
-      "blocks": [
-        {
-          "type": "text",
-          "body": "Inspired by [a philosophical question about technology and morals](https://en.wikipedia.org/wiki/Roko%27s_basilisk), I created a short interactive film operated by a Tobii eye-tracking camera.\n\nIn that film we are in the role of John Cohen, an Israeli “John Doe”, trying to figure out how we got into that investigation chair."
-        },
-        {
-          "type": "youtube",
-          "id": "8UrkKGNJp20",
-          "title": "Roko’s Basilisk, part 1",
-          "caption": "חלק 1 בחוויה האינטראקטיבית"
-        },
-        {
-          "type": "text",
-          "body": "Using the Tobii eye tracker, we can navigate to see different parts of the frame, like a head turn, and choose the path of the narrative we wish to watch, as a branching story."
-        },
-        {
-          "type": "gallery",
-          "images": [
-            {
-              "src": "assets/img/roko-01.jpg",
-              "alt": "Roko’s Basilisk, the chair"
-            },
-            {
-              "src": "assets/img/roko-02.jpg",
-              "alt": "Roko’s Basilisk, eye tracking setup"
-            }
-          ]
-        },
-        {
-          "type": "credits",
-          "rows": [
-            [
-              "Oded Y. Strauss",
-              "Script, production, directing, editing, game design"
-            ],
-            [
-              "Reli Magnezi",
-              "Level design"
-            ],
-            [
-              "Technology",
-              "Unity (C#), Insta360, Tobii SDK (camera required)"
-            ]
-          ]
-        }
-      ],
       "coverFit": "cover",
-      "coverPos": "50% 88%"
+      "coverPos": "50% 88%",
+      "text": "rokus-basilisk",
+      "theme": "checker",
+      "opener": false,
+      "hideDesc": true
     },
     {
       "slug": "songsnpic",
