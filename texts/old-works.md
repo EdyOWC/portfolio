@@ -18,7 +18,7 @@ Oded has been creating art for 15 years. In 2023, his dedication to art was reco
 
 @youtube rP0GBSclY2Y =800 | plain
 
-2020. I was fascinated by the idea of creating cinema without physical cameras. Limited by budget and outdated equipment, I decided to try something new—creating videos using existing media. I later discovered that this is a fundamental concept in digital art: combining different pieces of media, whether created by yourself or others, to form a new creation. The technology we work with isn't about generating new media, but about reorganizing existing media into innovative creations.
+2020. I was fascinated by the idea of creating cinema without physical cameras. Limited by budget and outdated equipment, I decided to try something new- creating videos using existing media. I later discovered that this is a fundamental concept in digital art: combining different pieces of media, whether created by yourself or others, to form a new creation. The technology we work with isn't about generating new media, but about reorganizing existing media into innovative creations.
 
 @youtube OaWC_6qsfZQ =800 | plain
 
