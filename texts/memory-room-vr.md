@@ -12,7 +12,7 @@ During that visit we hear Ofra's notes regarding our behavior- she may encourage
 
 @/aside
 
-@image assets/img/mr-vr-real-and-virtual.jpg =960
+@image assets/img/mr-vr-real-and-virtual.jpg =960 | Left: the room rebuilt in VR. Right: my real room.
 
 Unlike other memorial spaces, this experience is inviting us to do, and by doing, we reveal a hidden plot- Oded's inside thoughts and self-disappointments, his locked away will, Ofra's inner thoughts while waiting for any kind of news, and the end of the story. The more we do, the more we discover.
 

@@ -4125,11 +4125,13 @@ body[data-theme="vigil"] .phead h1 { font-family: "Spectral", Georgia, serif; fo
 body[data-theme="vigil"] .article > .lede { font-family: "Spectral", Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--ink); text-align: center; margin-block: 1rem 1.6rem; }
 body[data-theme="vigil"] .prose p { font-family: "Spectral", Georgia, serif; font-size: 20px; line-height: 1.62; color: var(--ink); max-width: 860px; text-shadow: 0 0 10px #0B0807, 0 0 3px #0B0807; }
 body[data-theme="vigil"] .prose a { color: var(--mark); text-decoration: underline; text-underline-offset: 3px; }
+body[data-theme="vigil"] .shot figcaption { max-width: none; font: 400 18px/1.45 "Spectral", Georgia, serif; color: var(--ink-2); text-align: center; }
 body[data-theme="vigil"] .beside { max-width: 960px; margin-inline: auto; align-items: center; }
 body[data-theme="vigil"] .pair { max-width: 960px; margin-inline: auto; }
 body[data-theme="vigil"] :is(.beside__fig, .pair, .shot) img { border: 0; border-radius: 0; box-shadow: none; }
 
-.vigil { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0B0807; }
+body[data-theme="vigil"] { position: relative; }
+.vigil { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0B0807; }
 .vigil__glow { position: absolute; left: 0; top: 0; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; opacity: 0; will-change: transform, opacity;
   background: radial-gradient(closest-side, rgba(226,128,48,.34), rgba(190,92,30,.2) 22%, rgba(120,54,18,.1) 48%, rgba(60,26,10,.03) 76%, transparent); }
 .vigil canvas { position: absolute; left: 0; top: 0; will-change: transform; }

@@ -1576,18 +1576,18 @@
     var at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     var U = {}; ['t', 'lit', 'shine', 'ember', 'smoke', 'seed'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
 
-    var spot = -1, seed = 0, born = 0, life = 0, last = 0;
+    var spot = -1, from = 0, seed = 0, born = 0, life = 0, last = 0;
     function place() {
       var vw = window.innerWidth, vh = window.innerHeight, s = (vw < 900 ? SLIM : WIDE)[spot];
       var R = Math.max(20, Math.min(44, vw * .026)) * s[2], w = R * W, hh = R * H, d = Math.min(window.devicePixelRatio || 1, 1.5);
       cv.style.width = w + 'px'; cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d); gl.viewport(0, 0, cv.width, cv.height);
-      var x = vw * s[0], y = vh * s[1];
+      var x = vw * s[0], y = from + vh * s[1];   /* it stands on the page, and scrolls away with it */
       cv.style.transform = 'translate(' + (x - w / 2) + 'px,' + (y - (H - BASE) * R) + 'px)';
       glow.style.transform = 'translate(' + x + 'px,' + (y - R * 1.4) + 'px) scale(' + (.55 + R / 80) + ')';
     }
     function next(now) {
       var n; do { n = Math.floor(Math.random() * 5); } while (n === spot);
-      spot = n; seed = Math.random() * 10; born = now; life = 9 + Math.random() * 5; place();
+      spot = n; from = window.scrollY; seed = Math.random() * 10; born = now; life = 9 + Math.random() * 5; place();
       box.dataset.spot = spot;
     }
     function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }

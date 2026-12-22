@@ -793,10 +793,8 @@ function listing(data, section, pages) {
 /* ---------- article ---------- */
 
 function facts(data, page) {
-  const section = data.sections.find(x => x.id === page.section);
   const rows = [];
   if (page.year) rows.push(['Year', esc(page.year)]);
-  if (section) rows.push(['Section', `<a href="${u(section.slug)}" style="color:inherit">${esc(section.title)}</a>`]);
   if (page.tags && page.tags.length) rows.push(['Subject', page.tags.map(esc).join(', ')]);
   const n = mediaCount(page);
   if (n) rows.push(['On this page', n === 1 ? 'One piece plays here' : `${n} pieces play here`]);
