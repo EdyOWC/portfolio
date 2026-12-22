@@ -18,7 +18,7 @@ This film is dedicated to his memory.
 
 ## How many films have I seen?
 
-Around the same time, as I began asking myself questions about cinematic identity, I wondered how many films I had seen in my life. I plowed through Wikipedia pages and IMDb, asked friends and family, raised memories upon memories, and put together a list of about 550. My studies added hundreds more.
+Around the same time, as I began asking myself questions about cinematic identity, I wondered how many films I had seen in my life. I plowed through Wikipedia pages and IMDB, asked friends and family, raised memories upon memories, and put together a list of about 550. My studies added hundreds more.
 
 In the film, each frame lasts 1/25 of a second. Here you can stop on any one of them. How many do you recognize?
 

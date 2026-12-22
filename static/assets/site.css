@@ -4028,3 +4028,7 @@ body[data-theme="projector"] .beside__fig:hover img { transform: none; box-shado
   body[data-theme="projector"] .prose p { font-size: 18px; }
   .fw__screen { top: 84px; } .tally__sq i { width: 26px; height: 16px; } .tally > div { gap: .5rem 1rem; }
 }
+
+.prose .fw__name, .fw__name { margin: .55rem auto 0 !important; max-width: 720px !important; min-height: 1.35em; text-align: center; font: 500 19px/1.35 "Barlow", Heebo, Arial, sans-serif !important; color: var(--ink); }
+.fw__keys { margin-top: .3rem; }
+@media (max-width: 720px) { .fw__name { min-height: 2.7em; font-size: 17px !important; } }

@@ -286,7 +286,7 @@ function block(b, page) {
     /* every frame of a film standing still: a wall of small ones and one large */
     case 'frames':
       return `<div class="fw" data-dir="${u(b.dir)}" data-n="${b.n}" data-cols="${b.cols}">
-  <div class="fw__screen"><img alt="A single frame from the film" src="${u(b.dir + '/' + String(b.start).padStart(3, '0') + '.jpg')}" data-at="${b.start}" width="432" height="243"></div>
+  <div class="fw__screen"><img alt="A single frame from the film" src="${u(b.dir + '/' + String(b.start).padStart(3, '0') + '.jpg')}" data-at="${b.start}" width="432" height="243"><p class="fw__name" dir="auto"></p></div>
   <div class="fw__keys"><button type="button" data-go="-1" aria-label="Previous frame">\u2039</button><button type="button" data-play aria-pressed="false">Play slowly</button><button type="button" data-go="1" aria-label="Next frame">\u203A</button></div>
   <canvas class="fw__wall" role="img" aria-label="A wall of all the frames in the order of the film"></canvas>
 </div>`;

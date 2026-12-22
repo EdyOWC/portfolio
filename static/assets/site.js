@@ -1460,7 +1460,9 @@
   document.querySelectorAll('.fw').forEach(function (fw) {
     var dir = fw.dataset.dir, N = +fw.dataset.n, SC = +fw.dataset.cols, img = fw.querySelector('.fw__screen img');
     var cv = fw.querySelector('canvas'), cx = cv.getContext('2d'), play = fw.querySelector('[data-play]');
-    var at = +img.dataset.at, cols = SC, cw = 0, ch = 0, timer = 0, sheet = new Image(), want = '';
+    var at = +img.dataset.at, cols = SC, cw = 0, ch = 0, timer = 0, sheet = new Image(), want = '', names = [], name = fw.querySelector('.fw__name');
+    function label(i) { if (names[i]) { name.textContent = names[i]; img.alt = 'A frame from ' + names[i]; } }
+    fetch(dir + '/titles.json').then(function (r) { return r.json(); }).then(function (t) { names = t; label(at); }).catch(function () {});
     function url(i) { return dir + '/' + ('00' + i).slice(-3) + '.jpg'; }
     function draw() {
       if (!sheet.naturalWidth || !cw) return;
@@ -1478,7 +1480,7 @@
     function show(i) {
       i = (i + N) % N; if (i === at) return; at = i; draw();
       var s = want = url(i), n = new Image();
-      n.onload = function () { if (want === s) img.src = s; }; n.src = s;
+      n.onload = function () { if (want === s) { img.src = s; label(i); } }; n.src = s;
     }
     function stop() { clearInterval(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.textContent = 'Play slowly'; }
     function pick(e) {
