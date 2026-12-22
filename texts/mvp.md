@@ -4,7 +4,7 @@
 
 *Please note: the film contains rapidly flashing images.
 
-MVP is an experimental short film. It raises the discussion about the single frame as the atom of cinema. It is made of 840 films, one frame from each, and each frame shows the most memorable moment of every film I have ever seen. A process of 3 years came together into one video.
+MVP is an experimental short film. It raises the discussion about the single frame as the atom of cinema. It is made of 870 films, one frame from each, and each frame shows the most memorable moment of every film I have ever seen. A process of 3 years came together into one video.
 
 ## For Sapir
 

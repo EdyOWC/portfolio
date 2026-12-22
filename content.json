@@ -176,7 +176,7 @@
           "slug": "mvp",
           "accent": "#F43F5E",
           "label": "Experimental video",
-          "caption": "840 frames, one from every film I have ever seen, a twenty-fourth of a second each.",
+          "caption": "870 frames, one from every film I have ever seen, a twenty-fourth of a second each.",
           "hit": {
             "x": 11,
             "y": 74.5,
@@ -525,7 +525,7 @@
         "Experimental film",
         "Research"
       ],
-      "description": "An experimental short film about the single frame as the atom of cinema: 840 films, one frame from each, in memory of Sapir Banda.",
+      "description": "An experimental short film about the single frame as the atom of cinema: 870 films, one frame from each, in memory of Sapir Banda.",
       "cover": "assets/img/mvp-cover.jpg",
       "coverFit": "cover",
       "text": "mvp",
