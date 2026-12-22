@@ -4108,3 +4108,30 @@ body[data-theme="teal"]::after {
 }
 @media (max-width: 1250px) { body[data-theme="teal"]::after { opacity: .35; background-size: 119px 210px; } }
 @media (max-width: 760px) { body[data-theme="teal"]::after { top: 87px; opacity: .22; background-size: 102px 180px; } }
+
+/* ---- vigil (Memory Room): a dark room, one candle at a time ---- */
+body[data-theme="vigil"] {
+  --paper: #0B0807; --paper-2: #15100D; --paper-3: #1E1713; --stage: #0B0807; --wash: #0B0807;
+  --ink: #F4ECE2; --ink-2: #DDD2C5; --ink-3: #ADA194; --rule: rgba(244,236,226,.2); --rule-2: rgba(244,236,226,.34);
+  --mark: #F0AE6A; --off: rgba(255,255,255,.07); --measure: 860px; background: #0B0807;
+}
+body[data-theme="vigil"]::before, body[data-theme="vigil"]::after { content: none; }
+body[data-theme="vigil"] .mast { background: rgba(11,8,7,.86); }
+body[data-theme="vigil"] .phead > *, body[data-theme="vigil"] .facts,
+body[data-theme="vigil"] .article > .prose, body[data-theme="vigil"] .article > .lede,
+body[data-theme="vigil"] .credits { max-width: 860px !important; width: 100%; margin-inline: auto; }
+body[data-theme="vigil"] .phead > p { display: none; }
+body[data-theme="vigil"] .phead h1 { font-family: "Spectral", Georgia, serif; font-weight: 500; text-align: center; }
+body[data-theme="vigil"] .article > .lede { font-family: "Spectral", Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--ink); text-align: center; margin-block: 1rem 1.6rem; }
+body[data-theme="vigil"] .prose p { font-family: "Spectral", Georgia, serif; font-size: 20px; line-height: 1.62; color: var(--ink); max-width: 860px; text-shadow: 0 0 10px #0B0807, 0 0 3px #0B0807; }
+body[data-theme="vigil"] .prose a { color: var(--mark); text-decoration: underline; text-underline-offset: 3px; }
+body[data-theme="vigil"] .beside { max-width: 960px; margin-inline: auto; align-items: center; }
+body[data-theme="vigil"] .pair { max-width: 960px; margin-inline: auto; }
+body[data-theme="vigil"] :is(.beside__fig, .pair, .shot) img { border: 0; border-radius: 0; box-shadow: none; }
+
+.vigil { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0B0807; }
+.vigil__glow { position: absolute; left: 0; top: 0; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(226,128,48,.34), rgba(190,92,30,.2) 22%, rgba(120,54,18,.1) 48%, rgba(60,26,10,.03) 76%, transparent); }
+.vigil canvas { position: absolute; left: 0; top: 0; will-change: transform; }
+@media (max-width: 1240px) { .vigil { opacity: .55; } }
+body[data-theme="vigil"] .article, body[data-theme="vigil"] .article > * { margin-inline: auto; }

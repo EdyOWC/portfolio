@@ -1523,6 +1523,97 @@
     flat.querySelectorAll('video').forEach(function (v) { v.addEventListener('click', function () { if (v.controls) return; if (v.paused) v.play(); else v.pause(); }); });
     new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }, { threshold: .15 }).observe(flat);
   });
+
+  /* ---- candles: one burns, goes out, and after a moment another is lit elsewhere ---- */
+  if (/(^|\s)candles(\s|$)/.test(document.body.dataset.fx || '')) (function () {
+    var box = document.createElement('div'); box.className = 'vigil'; box.setAttribute('aria-hidden', 'true');
+    var glow = document.createElement('div'); glow.className = 'vigil__glow';
+    var cv = document.createElement('canvas'); box.appendChild(glow); box.appendChild(cv); document.body.insertBefore(box, document.body.firstChild);
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* where they stand: across, down, and how near (as shares of the window) */
+    var WIDE = [[.085, .84, 1], [.15, .43, .72], [.925, .58, .9], [.865, .95, 1.12], [.90, .30, .62]];
+    var SLIM = [[.17, .92, .8], [.86, .80, .7], [.80, .40, .55], [.15, .52, .6], [.52, .97, .85]];
+    var W = 10, H = 15, BASE = 7.2;            /* the picture, in candle radii */
+    var VS = 'attribute vec2 a;varying vec2 p;void main(){p=(a*.5+.5)*vec2(10.,15.)-vec2(5.,7.2);gl_Position=vec4(a,0.,1.);}';
+    var FS = [
+      'precision highp float;varying vec2 p;uniform float t,lit,shine,ember,smoke,seed;',
+      'float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+      'void main(){vec3 c=vec3(0.);float a=0.;',
+      /* the wax: lit from within near the top, lost in the dark further down */
+      'float top=.20*sqrt(max(0.,1.-p.x*p.x));float lip=.035*sin(p.x*5.+seed*9.)+.02*sin(p.x*11.+seed*4.);',
+      'float body=smoothstep(1.,.975,abs(p.x))*smoothstep(.02,-.02,p.y-top-lip);',
+      'float inPool=smoothstep(1.,.93,length(vec2(p.x/.9,(p.y-lip*.5)/.165)));',
+      'float round=sqrt(max(0.,1.-p.x*p.x*.94));',
+      'float d=min(0.,p.y);vec3 wax=vec3(1.,.60,.27)*exp(d*1.15)*(.72+.45*round)+vec3(.62,.36,.18)*exp(d*.34)*(.18+.62*round);',
+      'wax*=.9+.12*n(vec2(p.x*3.+seed*7.,p.y*1.1));wax+=vec3(.5,.28,.1)*smoothstep(.10,.0,abs(p.y-top-lip+.03))*step(p.y,.3)*(1.-inPool);',
+      'vec3 pool=mix(vec3(1.,.55,.2),vec3(1.,.84,.5),exp(-length(vec2(p.x,p.y*4.))*1.9));',
+      'float fade=smoothstep(-6.6,-1.6,p.y);float la=body*fade*min(1.,shine*1.4);c=mix(wax,pool,inPool)*shine*body*fade;a=la;',
+      /* the wick */
+      'float wx=.05*sin(p.y*4.)*p.y;float wk=smoothstep(.05,.03,abs(p.x-wx))*step(-.02,p.y)*smoothstep(.44,.40,p.y);',
+      'float vis=max(shine,ember*.5);c=mix(c,vec3(.10,.05,.03)*vis,wk*min(1.,vis*2.));a=max(a,wk*min(1.,vis*2.));',
+      'float em=exp(-length((p-vec2(.05,.40))*vec2(1.,.8))*13.);c+=vec3(1.,.28,.05)*em*ember*1.5;a=max(a,em*ember);',
+      /* the flame */
+      'if(lit>.01){float HH=2.7*lit*(1.+.06*(n(vec2(t*2.3,seed))-.5)*2.);float y=(p.y-.16)/HH;',
+      'float sw=(n(vec2(t*.9,seed+3.))-.5)*.55+(n(vec2(t*3.1,seed+8.))-.5)*.16;float x=p.x-.02-sw*max(y,0.)*max(y,0.)-(n(vec2(p.y*1.4-t*3.2,seed))-.5)*.16*max(y,0.);',
+      'float yy=clamp(y,0.,1.);float w=.62*pow(lit,.6)*pow(yy,.55)*pow(1.-yy,.82)*1.55;',
+      'float r=abs(x)/max(w,.001);float in1=smoothstep(1.,.45,r)*step(0.,y)*step(y,1.);float core=smoothstep(.95,.05,r)*smoothstep(.02,.35,y)*smoothstep(1.,.55,y);',
+      'vec3 f=mix(vec3(1.,.42,.08),vec3(1.,.80,.36),smoothstep(0.,.7,in1));f=mix(f,vec3(1.,.96,.80),core);',
+      'float low=smoothstep(.30,.02,y);f=mix(f,vec3(.20,.32,.95),low*.55*(1.-core));float fa=in1*mix(1.,.55,low);',
+      'c=c*(1.-fa*.92)+f*fa;a=max(a,fa);',
+      'float hr=length((p-vec2(sw*.3,.16+HH*.42))*vec2(1.,.62));float ha=exp(-hr*1.05)*.55*lit+exp(-hr*.42)*.16*lit;ha*=smoothstep(5.,2.6,abs(p.x))*smoothstep(7.6,4.,p.y)*smoothstep(-6.8,-1.,p.y);c+=vec3(1.,.52,.18)*ha;}',
+      /* and what is left of it */
+      'if(smoke>.001){float y=(p.y-.45);float up=smoothstep(0.,.3,y)*smoothstep(1.4+smoke*7.,.2+smoke*4.,y);',
+      'float x=p.x-.05-(n(vec2(y*.75-t*.55,seed+5.))-.5)*(.25+y*.42)-(n(vec2(y*2.1-t*1.1,seed))-.5)*.12*y;float w=.05+y*.055;',
+      'float s=exp(-x*x/(w*w))*up*(1.-smoke)*.34*smoothstep(0.,.06,smoke);c+=vec3(.62,.60,.60)*s;a=max(a,s*.4);}',
+      'c=clamp(c,0.,1.);gl_FragColor=vec4(c,clamp(max(a,0.),0.,1.));}'
+    ].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['t', 'lit', 'shine', 'ember', 'smoke', 'seed'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+
+    var spot = -1, seed = 0, born = 0, life = 0, last = 0;
+    function place() {
+      var vw = window.innerWidth, vh = window.innerHeight, s = (vw < 900 ? SLIM : WIDE)[spot];
+      var R = Math.max(20, Math.min(44, vw * .026)) * s[2], w = R * W, hh = R * H, d = Math.min(window.devicePixelRatio || 1, 1.5);
+      cv.style.width = w + 'px'; cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d); gl.viewport(0, 0, cv.width, cv.height);
+      var x = vw * s[0], y = vh * s[1];
+      cv.style.transform = 'translate(' + (x - w / 2) + 'px,' + (y - (H - BASE) * R) + 'px)';
+      glow.style.transform = 'translate(' + x + 'px,' + (y - R * 1.4) + 'px) scale(' + (.55 + R / 80) + ')';
+    }
+    function next(now) {
+      var n; do { n = Math.floor(Math.random() * 5); } while (n === spot);
+      spot = n; seed = Math.random() * 10; born = now; life = 9 + Math.random() * 5; place();
+      box.dataset.spot = spot;
+    }
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    var OUT = .55, REST = 4.6;                  /* going out, then ember, smoke and the dark */
+    function draw(now) {
+      var s = now - born, on = ease(s / 1.5), off = s - life, lit = on, ember = 0, smoke = 0;
+      if (off > 0) {
+        lit = Math.max(0, 1 - off / OUT); lit *= lit < 1 ? .75 + .25 * Math.sin(off * 40) * lit : 1;
+        ember = off > OUT * .7 ? Math.exp(-(off - OUT * .7) * 1.1) : 0;
+        smoke = Math.max(0, Math.min(1, (off - OUT * .7) / 3.4));
+      }
+      var fl = still ? 1 : .93 + .05 * Math.sin(now * 7.3 + seed) * Math.sin(now * 2.9) + .04 * Math.sin(now * 13.1);
+      gl.uniform1f(U.t, still ? 1 : now); gl.uniform1f(U.lit, lit); gl.uniform1f(U.shine, lit * fl); gl.uniform1f(U.ember, ember); gl.uniform1f(U.smoke, smoke); gl.uniform1f(U.seed, seed);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      glow.style.opacity = (lit * fl).toFixed(3);
+      return off > REST;
+    }
+    if (still) { next(0); born = -9; life = 1e9; draw(0); window.addEventListener('resize', function () { place(); draw(0); }); return; }
+    window.addEventListener('resize', function () { if (spot >= 0) place(); });
+    (function loop(ms) {
+      requestAnimationFrame(loop); if (ms - last < 30) return;
+      var gap = ms - last; last = ms; if (gap > 1000) born += (gap - 33) / 1000;   /* the tab was away: do not skip ahead */
+      if (spot < 0) next(ms / 1000);
+      if (draw(ms / 1000)) next(ms / 1000);
+    })(performance.now());
+  })();
 })();
 
   /* ---------- what a long look earns ----------
