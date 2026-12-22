@@ -413,6 +413,27 @@
       "coverPosM": "50% 0%"
     },
     {
+      "slug": "the-revolution-will-not-be-televised",
+      "section": "work",
+      "title": "המהפכה לא תשודר בטלוויזיה",
+      "year": "2026",
+      "lang": "he",
+      "dir": "rtl",
+      "tags": [
+        "ספר",
+        "רשתות חברתיות",
+        "AI"
+      ],
+      "description": "ספר על הדימויים התרבותיים של הטראמפיזם, ובו פרק שכתבתי על דונלד טראמפ, הרשתות החברתיות והבינה המלאכותית.",
+      "cover": "assets/img/trumpism-tile.jpg",
+      "coverFit": "cover",
+      "coverPos": "50% 30%",
+      "text": "trumpism-book",
+      "theme": "mirror",
+      "opener": false,
+      "hideDesc": true
+    },
+    {
       "slug": "past-events",
       "section": "work",
       "title": "Past Events",

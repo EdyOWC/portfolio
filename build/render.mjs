@@ -4,7 +4,7 @@
    Used by build.mjs (Node) and by build.html (browser).
    ========================================================= */
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Jost:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap';
 
 /* Permissions handed to every embedded frame. This is the whole reason
    for leaving a hosted portfolio builder: XR, camera, gyroscope, fullscreen. */
@@ -271,6 +271,24 @@ function block(b, page) {
       return `<p class="note"${b.dir ? ` dir="${esc(b.dir)}"` : ''}>${inline(b.body)}</p>`;
 
     /* one oversized button, the way the original page has it */
+    /* a printed book standing before a mirror that shows the same side of it,
+       as on its cover. Turned by hand: script moves --ry on the scene. */
+    case 'book': {
+      const faces = `<div class="bk__in"><i class="bk__f bk__f--front" style="background-image:url('${u(b.front)}')"></i><i class="bk__f bk__f--back" style="background-image:url('${u(b.back)}')"></i><i class="bk__f bk__f--spine" style="background-image:url('${u(b.spine)}')"></i><i class="bk__f bk__f--pages"></i><i class="bk__f bk__f--top"></i><i class="bk__f bk__f--foot"></i></div>`;
+      return `<div class="bookstage"><div class="bk__scene" tabindex="0" role="img" aria-label="${esc(b.label || '')}">
+  <div class="bk__frame"><div class="bk__glass"><div class="bk bk--echo">${faces}</div></div></div>
+  <div class="bk__shelf"></div>
+  <div class="bk bk--real">${faces}</div>
+</div>
+<div class="bk__turns" dir="rtl"><button type="button" data-turn="-24">כריכה קדמית</button><button type="button" data-turn="-90">שדרה</button><button type="button" data-turn="-180">כריכה אחורית</button></div></div>`;
+    }
+
+    /* dated lines; a line that names a number of posts gets one dot per hundred */
+    case 'dated':
+      return `<div class="dated" dir="rtl"><ol>${b.rows.map(x => `<li${x.n === 0 ? ' class="is-silent"' : ''}><time>${esc(x.date)}</time><div><p>${inline(x.text)}</p>${
+        x.n ? `<span class="dated__dots" style="--n:${Math.max(1, Math.round(x.n / 100))}" aria-hidden="true">${'<i></i>'.repeat(Math.max(1, Math.round(x.n / 100)))}</span>` : ''}</div></li>`).join('')}</ol>${
+        b.key ? `<p class="dated__key"><i></i>${inline(b.key)}</p>` : ''}</div>`;
+
     case 'button':
       return `<p class="bigbtn${b.tone ? ` bigbtn--${esc(b.tone)}` : ''}"><a href="${esc(b.href)}" target="_blank" rel="noopener">${esc(b.label)}</a></p>`;
 
@@ -408,6 +426,20 @@ export function parseText(md, lang) {
     if (c.startsWith('@reel ')) {
       const parts = c.slice(6).split('||').map(x => x.trim()).filter(Boolean);
       blocks.push({ type: 'carousel', images: parts.map(x => { const [src, cap] = x.split('|').map(y => y.trim()); return { src, alt: cap || '', caption: cap || '' }; }) });
+      continue;
+    }
+    if (c.startsWith('@book ')) {
+      const [front, spine, back, label] = c.slice(6).split('|').map(x => x.trim());
+      blocks.push({ type: 'book', front, spine, back, label });
+      continue;
+    }
+    /* "@dated key" then one "date | words | number" to a line */
+    if (c.startsWith('@dated')) {
+      const [head, ...ls] = c.split('\n');
+      blocks.push({ type: 'dated', key: head.slice(6).trim(), rows: ls.map(l => {
+        const [date, text, n] = l.split('|').map(x => x.trim());
+        return { date, text, n: n === undefined || n === '' ? undefined : +n };
+      }) });
       continue;
     }
     if (c.startsWith('@pair ')) {
@@ -714,7 +746,7 @@ function facts(data, page) {
 }
 
 /* Media and galleries break out of the text measure; prose stays narrow. */
-const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair']);
+const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair', 'book', 'dated']);
 
 export function renderPage(data, page) {
   const s = data.site;

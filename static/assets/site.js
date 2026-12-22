@@ -1409,6 +1409,52 @@
       size(); window.addEventListener('resize', size); requestAnimationFrame(step);
     }
   }
+
+  /* ---- the book before the mirror: drag to turn it, or pick a side ---- */
+  document.querySelectorAll('.bookstage').forEach(function (st) {
+    var sc = st.querySelector('.bk__scene'), btns = st.querySelectorAll('.bk__turns button');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var a = -24, goal = -24, v = 0, held = false, lx = 0, sway = !calm, t0 = 0, seen = true, running = false;
+    function paint(x) { sc.style.setProperty('--ry', x.toFixed(2) + 'deg'); }
+    function mark(b) { btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); }
+    function near(d) { while (d - a > 180) d -= 360; while (d - a < -180) d += 360; return d; }
+    function run() { if (!running) { running = true; requestAnimationFrame(step); } }
+    function step(now) {
+      if (!t0) t0 = now;
+      if (!held) {
+        if (Math.abs(v) > .05) { a += v; v *= .88; goal = a; }
+        else { v = 0; a += (goal - a) * (calm ? 1 : .09); }
+      }
+      paint(a + (sway && !held ? Math.sin((now - t0) / 1500) * 9 : 0));
+      if (seen && (sway || held || v || Math.abs(goal - a) > .05)) requestAnimationFrame(step); else running = false;
+    }
+    sc.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      held = true; sway = false; v = 0; lx = e.clientX; sc.classList.add('is-held'); mark(null);
+      try { sc.setPointerCapture(e.pointerId); } catch (err) {} run();
+    });
+    sc.addEventListener('pointermove', function (e) { if (!held) return; v = (e.clientX - lx) * .5; lx = e.clientX; a += v; goal = a; v = Math.max(-7, Math.min(7, v)); });
+    function drop() { held = false; sc.classList.remove('is-held'); if (calm) v = 0; run(); }
+    sc.addEventListener('pointerup', drop); sc.addEventListener('pointercancel', drop);
+    sc.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); sway = false; v = 0; goal += e.key === 'ArrowRight' ? 30 : -30; mark(null); run();
+    });
+    btns.forEach(function (b, i) {
+      b.setAttribute('aria-pressed', i ? 'false' : 'true');
+      b.addEventListener('click', function () { sway = false; v = 0; goal = near(+b.dataset.turn); mark(b); run(); });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) run(); }).observe(sc);
+    run();
+  });
+  /* the posts arrive one after another as their line comes into view */
+  if ('IntersectionObserver' in window) document.querySelectorAll('.dated').forEach(function (d) {
+    d.classList.add('is-armed');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-seen'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    d.querySelectorAll('.dated__dots').forEach(function (g) {
+      Array.prototype.forEach.call(g.children, function (x, i) { x.style.setProperty('--i', i); }); io.observe(g);
+    });
+  });
 })();
 
   /* ---------- what a long look earns ----------
