@@ -471,7 +471,7 @@
           "type": "credits",
           "rows": [
             [
-              "Programme",
+              "Program",
               "M.F.A. Digital Media, Steve Tisch School of Film and Television, Tel Aviv University"
             ],
             [
@@ -490,8 +490,9 @@
       "opener": false,
       "coverFit": "contain",
       "coverBg": "#0d4f63",
-      "tileCover": "assets/img/owc-tile.jpg",
-      "tileFit": "cover"
+      "tileCover": "assets/img/owc-tile-2.jpg",
+      "tileFit": "cover",
+      "hideDesc": true
     },
     {
       "slug": "exodus",

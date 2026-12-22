@@ -1498,6 +1498,31 @@
     sheet.onload = size; sheet.src = dir + '/wall.jpg';
     window.addEventListener('resize', size); size();
   });
+
+  /* ---- the flat: choose a room on the plan and its moment plays ---- */
+  document.querySelectorAll('.flat').forEach(function (flat) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+    function run() {
+      flat.querySelectorAll('.flat__card').forEach(function (c) {
+        var v = c.querySelector('video'); if (!v) return;
+        if (c.hidden || !seen) { v.pause(); return; }
+        if (!v.src) v.src = v.dataset.src;
+        if (still) { v.controls = true; return; }
+        var p = v.play(); if (p) p.catch(function () { v.controls = true; });
+      });
+    }
+    function open(id) {
+      flat.querySelectorAll('.flat__room').forEach(function (r) { r.setAttribute('aria-pressed', String(r.dataset.room === id)); });
+      flat.querySelectorAll('.flat__card').forEach(function (c) { c.hidden = c.dataset.card !== id; });
+      run();
+    }
+    flat.querySelectorAll('.flat__room').forEach(function (r) {
+      r.addEventListener('click', function () { open(r.dataset.room); });
+      r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(r.dataset.room); } });
+    });
+    flat.querySelectorAll('video').forEach(function (v) { v.addEventListener('click', function () { if (v.controls) return; if (v.paused) v.play(); else v.pause(); }); });
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }, { threshold: .15 }).observe(flat);
+  });
 })();
 
   /* ---------- what a long look earns ----------

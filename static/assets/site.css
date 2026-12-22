@@ -4032,3 +4032,52 @@ body[data-theme="projector"] .beside__fig:hover img { transform: none; box-shado
 .prose .fw__name, .fw__name { margin: .55rem auto 0 !important; max-width: 720px !important; min-height: 1.35em; text-align: center; font: 500 19px/1.35 "Barlow", Heebo, Arial, sans-serif !important; color: var(--ink); }
 .fw__keys { margin-top: .3rem; }
 @media (max-width: 720px) { .fw__name { min-height: 2.7em; font-size: 17px !important; } }
+
+/* ---- One World City: the flat, its history and the way through it ---- */
+body[data-theme="teal"] { --measure: 860px; --rule: rgba(243,252,253,.3); --ink-2: #E3F4F7; --ink-3: #C2E0E7; }
+body[data-theme="teal"] .wrap { width: min(100% - (var(--gutter) * 2), 1160px); }
+body[data-theme="teal"] .phead > *, body[data-theme="teal"] .facts,
+body[data-theme="teal"] .article > .prose, body[data-theme="teal"] .article > .lede, body[data-theme="teal"] .article > h2,
+body[data-theme="teal"] .article > ul, body[data-theme="teal"] .article > ol:not(.years):not(.route), body[data-theme="teal"] .credits { max-width: 860px !important; width: 100%; margin-inline: auto; }
+body[data-theme="teal"] .phead h1 { font-family: "Jost", "Century Gothic", Arial, sans-serif; font-weight: 600; letter-spacing: 0; }
+body[data-theme="teal"] .prose p, body[data-theme="teal"] .article ol, body[data-theme="teal"] .article > .lede { font-family: "Jost", "Century Gothic", Arial, sans-serif; }
+body[data-theme="teal"] .prose p, body[data-theme="teal"] .article ol { font-size: 20px; line-height: 1.55; color: var(--ink); max-width: 860px; }
+body[data-theme="teal"] .article > .lede { font-weight: 500; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.3; }
+body[data-theme="teal"] .article h2 { font-family: "Jost", "Century Gothic", Arial, sans-serif; font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2rem); border: 0; margin-top: 2.4em; }
+body[data-theme="teal"] .beside { max-width: 1000px; margin-inline: auto; align-items: center; }
+body[data-theme="teal"] .beside__fig figcaption { color: var(--ink-2); font: 400 17px/1.45 "Jost", Arial, sans-serif; }
+
+.flat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; margin: 1.6rem 0 1rem; }
+.flat__plan { width: 100%; height: auto; display: block; }
+.flat__room { cursor: pointer; outline: none; }
+.flat__room polygon { fill: rgba(4,34,48,.42); transition: fill .2s; }
+.flat__room text { fill: #fff; font: 500 38px "Jost", Arial, sans-serif; text-anchor: middle; pointer-events: none; }
+.flat__room:hover polygon { fill: rgba(111,234,223,.38); }
+.flat__room[aria-pressed="true"] polygon { fill: #F3FCFD; }
+.flat__room[aria-pressed="true"] text { fill: #06303F; }
+.flat__room:focus-visible polygon { stroke: #fff; stroke-width: 12; }
+.flat__stuff { fill: none; stroke: #7FB9C8; stroke-width: 3; pointer-events: none; }
+.flat__wall { fill: none; stroke: #F3FCFD; stroke-width: 12; stroke-linejoin: miter; pointer-events: none; }
+.flat__card video, .flat__line { width: 100%; aspect-ratio: 16 / 9; display: block; background: #062433; object-fit: cover; }
+.flat__line { display: grid; place-items: center; padding: 1.4rem; }
+.flat__line p { font: 500 clamp(1.3rem, 2.4vw, 1.8rem)/1.35 "Jost", Arial, sans-serif; color: #fff; margin: 0; text-align: center; }
+.flat__card h3 { font: 600 1.5rem/1.2 "Jost", Arial, sans-serif; margin: 1rem 0 .3rem; color: #fff; }
+.flat__card > p { font: 400 20px/1.5 "Jost", Arial, sans-serif; margin: 0; color: var(--ink); min-height: 3em; }
+
+.article .years, .article .route { list-style: none; padding: 0; margin: 1.6rem 0; max-width: none !important; font-family: "Jost", Arial, sans-serif; }
+.years { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0 10px; }
+.years li { border-top: 6px solid var(--c); padding: .7rem 0 0; margin: 0; display: flex; flex-direction: column; gap: .35rem; font-size: 16px; line-height: 1.35; color: #fff; }
+.years b { font-weight: 600; font-size: 18px; }
+.years em { font-style: normal; font-weight: 600; background: #F3FCFD; color: #06303F; padding: .3rem .55rem; align-self: flex-start; margin-top: .3rem; }
+.years__now { --c: #6CC3F0; } .years__green { --c: #B5DC5C; } .years__owc { --c: #C59BE8; } .years__back { --c: #FFFFFF; }
+.route { display: flex; gap: 6px; }
+.route li { flex: var(--m) 1 0; min-width: 0; background: rgba(4,34,48,.5); padding: .9rem 1rem 1.1rem; margin: 0; display: flex; flex-direction: column; gap: .3rem; font-size: 17px; line-height: 1.3; color: #fff; }
+.route b { font-weight: 600; font-size: 1.7rem; line-height: 1; } .route small { font-size: 1rem; font-weight: 500; }
+@media (max-width: 900px) {
+  .flat { grid-template-columns: 1fr; }
+  .years { grid-template-columns: 1fr; }
+  .years li { border-top: 0; border-left: 6px solid var(--c); padding: .7rem 0 .7rem 1rem; }
+  .route { flex-direction: column; }
+  .route li { flex: none; padding-block: calc(.5rem + var(--m) * 1.6px); }
+}
+body[data-theme="teal"] .phead > p { display: none; }

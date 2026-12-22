@@ -291,6 +291,31 @@ function block(b, page) {
   <canvas class="fw__wall" role="img" aria-label="A wall of all the frames in the order of the film"></canvas>
 </div>`;
 
+    /* a flat you can walk through: the plan on one side, the room on the other */
+    case 'plan': {
+      const G = {
+        eliot: ['0,0 370,0 370,392 0,392', 226, 215], kitchen: ['370,0 1000,0 1000,265 370,265', 640, 140],
+        bathroom: ['370,265 800,265 800,392 370,392', 585, 336], hallway: ['0,392 485,392 485,535 0,535', 240, 471],
+        liam: ['0,535 485,535 485,790 0,790', 260, 645], living: ['800,265 1000,265 1000,790 485,790 485,392 800,392', 745, 560] };
+      const F = '<g class="flat__stuff" aria-hidden="true"><rect x="16" y="30" width="72" height="262" rx="10"/><rect x="124" y="28" width="176" height="62" rx="10"/><rect x="18" y="606" width="62" height="168" rx="10"/><rect x="205" y="708" width="262" height="66" rx="10"/><rect x="616" y="690" width="262" height="72" rx="10"/><path d="M840 0v34h76V0"/></g>';
+      const first = b.rooms.find(x => x.id === b.start) || b.rooms[0];
+      return `<div class="flat">
+  <svg class="flat__plan" viewBox="-14 -14 1028 818" role="group" aria-label="Floor plan of the apartment">
+    ${b.rooms.map(x => { const [p, tx, ty] = G[x.id]; return `<g class="flat__room" role="button" tabindex="0" aria-pressed="${x === first}" data-room="${x.id}" aria-label="${esc(x.name)}"><polygon points="${p}"/><text x="${tx}" y="${ty}">${esc(x.name)}</text></g>`; }).join('')}
+    ${F}<path class="flat__wall" d="M0 0H1000V790H0ZM370 0V392H300M0 392H190M370 265H800V392H610M0 535H150M280 535H485V790"/>
+  </svg>
+  <div class="flat__view">${b.rooms.map(x => `<div class="flat__card" data-card="${x.id}"${x === first ? '' : ' hidden'}>${x.clip ? `<video muted loop playsinline preload="none" poster="${u(`assets/owc/${x.clip}.jpg`)}" data-src="${u(`assets/owc/${x.clip}.mp4`)}" aria-label="${esc(x.name)}, from the VR demo"></video>` : `<div class="flat__line"><p>${inline(x.line)}</p></div>`}<h3>${esc(x.name)}</h3><p>${inline(x.text)}</p></div>`).join('')}</div>
+</div>`;
+    }
+
+    /* a history that has not happened yet */
+    case 'years':
+      return `<ol class="years">${b.rows.map(x => `<li class="years__${x.stage}"><b>${esc(x.year)}</b><span>${inline(x.text)}</span>${x.pin ? `<em>${inline(x.pin)}</em>` : ''}</li>`).join('')}</ol>`;
+
+    /* the way through an exhibition, as long as each stop takes */
+    case 'route':
+      return `<ol class="route">${b.rows.map(x => `<li style="--m:${x.n}"><b>${x.n}<small> min</small></b><span>${inline(x.text)}</span></li>`).join('')}</ol>`;
+
     /* how many out of so many: one square each */
     case 'tally':
       return `<div class="tally">${b.rows.map(x => `<div><span class="tally__sq" aria-hidden="true">${Array.from({ length: b.of }, (_, i) => `<i${i < x.n ? ' class="on"' : ''}></i>`).join('')}</span><p><strong>${x.n} of ${b.of}</strong> ${inline(x.text)}</p></div>`).join('')}</div>`;
@@ -443,6 +468,19 @@ export function parseText(md, lang) {
     if (c.startsWith('@frames ')) {
       const [dir, n, cols, start] = c.slice(8).split('|').map(x => x.trim());
       blocks.push({ type: 'frames', dir, n: +n, cols: +cols, start: +start || 0 });
+      continue;
+    }
+    if (c.startsWith('@plan ')) {
+      const [head, ...ls] = c.split('\n');
+      blocks.push({ type: 'plan', start: head.slice(6).trim(), rooms: ls.map(l => { const [id, name, clip, text, line] = l.split('|').map(x => x.trim()); return { id, name, clip, text, line }; }) });
+      continue;
+    }
+    if (c.startsWith('@years')) {
+      blocks.push({ type: 'years', rows: c.split('\n').slice(1).map(l => { const [stage, year, text, pin] = l.split('|').map(x => x.trim()); return { stage, year, text, pin }; }) });
+      continue;
+    }
+    if (c.startsWith('@route')) {
+      blocks.push({ type: 'route', rows: c.split('\n').slice(1).map(l => { const [n, text] = l.split('|').map(x => x.trim()); return { n: +n, text }; }) });
       continue;
     }
     if (c.startsWith('@tally ')) {
@@ -768,7 +806,7 @@ function facts(data, page) {
 }
 
 /* Media and galleries break out of the text measure; prose stays narrow. */
-const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair', 'book', 'dated', 'frames', 'tally']);
+const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair', 'book', 'dated', 'frames', 'tally', 'plan', 'years', 'route']);
 
 export function renderPage(data, page) {
   const s = data.site;
