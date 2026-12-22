@@ -4100,11 +4100,11 @@ body[data-theme="teal"] .beside:has(img[src*="neom"]) p { font-weight: 600; font
 .flat__card video, .flat__line, .route li { background: #0F2A3C; }
 .years em { background: #F3C9A0; color: #10202B; }
 
-/* The board: teal and blue traces in the two margins, drawn by build/make-board.py */
+/* A few thin wires in each corner, as on the original title slide (build/make-board.py) */
 body[data-theme="teal"]::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .62;
-  background: url("board-left.svg") left top / auto max(100vh, 900px) no-repeat, url("board-right.svg") right top / auto max(100vh, 900px) no-repeat;
+  content: ""; position: fixed; inset: 56px 0 0; z-index: -1; pointer-events: none; opacity: .6;
+  background: url("wires-tl.svg") left top, url("wires-tr.svg") right top, url("wires-bl.svg") left bottom, url("wires-br.svg") right bottom;
+  background-repeat: no-repeat; background-size: 170px 300px;
 }
-@media (max-width: 1250px) { body[data-theme="teal"]::after { opacity: .34; } }
-/* one side only where two would meet */
-@media (max-width: 1100px) { body[data-theme="teal"]::after { opacity: .24; background: url("board-right.svg") right top / auto 100vh no-repeat; } }
+@media (max-width: 1250px) { body[data-theme="teal"]::after { opacity: .35; background-size: 119px 210px; } }
+@media (max-width: 760px) { body[data-theme="teal"]::after { top: 87px; opacity: .22; background-size: 102px 180px; } }
