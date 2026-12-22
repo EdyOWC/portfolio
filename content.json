@@ -525,27 +525,13 @@
         "Experimental film",
         "Research"
       ],
-      "description": "An experimental short film about the single frame as the atom of cinema, 840 frames, each the most memorable moment of every film I have seen.",
+      "description": "An experimental short film about the single frame as the atom of cinema: 840 films, one frame from each, in memory of Sapir Banda.",
       "cover": "assets/img/mvp-cover.jpg",
-      "blocks": [
-        {
-          "type": "text",
-          "body": "MVP is an experimental short film. It raises the discussion about the single frame as the atom of cinema. The last version, unavailable due to film festival applications, is a short film containing 840 frames, where each frame shows the most memorable moment of every film I have ever seen.\n\nThe version below (777 frames) has been the subject of cognitive viewer research, examining which frames are the most recognizable and why. Some parameters proved to be the most effective. As a written seminar submitted to Dr. Gal Raz, it received an A+ grade.\n\nMVP was a solo, long-term side project from 2021 to 2024."
-        },
-        {
-          "type": "embed",
-          "src": "https://www-ccv.adobe.io/v1/player/ccv/Tr6MDR7wtvU/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-          "title": "MVP (2023)",
-          "ratio": "16/9",
-          "caption": "MVP (2023). For the intended frame rate, download the file rather than streaming it.",
-          "note": "Adobe-hosted video. Re-host before cancelling the Adobe plan."
-        },
-        {
-          "type": "text",
-          "body": "For more about this project and what came out of it, see [Moving to the Digital Age](/moving-to-the-digital-age-ba-mfa) and [1022 Films](/1022-films)."
-        }
-      ],
-      "coverFit": "cover"
+      "coverFit": "cover",
+      "text": "mvp",
+      "theme": "projector",
+      "opener": false,
+      "hideDesc": true
     },
     {
       "slug": "rokus-basilisk",

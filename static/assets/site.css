@@ -3989,3 +3989,42 @@ body[data-theme="mirror"] .bigbtn a:hover { background: #F3CE80; }
 @media (prefers-reduced-motion: reduce) { .dated.is-armed .dated__dots i { opacity: 1; transition: none !important; } }
 body[data-theme="mirror"] .article > .lede { max-width: var(--measure) !important; width: 100%; margin: 0 auto 1em; letter-spacing: 0; }
 body[data-theme="mirror"] .prose p { unicode-bidi: plaintext; text-align: start; }
+
+/* ---- projector (MVP): the film's own black, and its frames as the only colour ---- */
+body[data-theme="projector"] {
+  --paper: #000; --paper-2: #0E0E0E; --paper-3: #1A1A1A; --stage: #000; --wash: #000;
+  --ink: #F5F3F0; --ink-2: #DAD6D1; --ink-3: #A39E98; --rule: #2B2927; --rule-2: #4A4643;
+  --mark: #E88F88; --off: rgba(255,255,255,.07); --measure: 820px; background: #000;
+}
+body[data-theme="projector"]::before, body[data-theme="projector"]::after { content: none; }
+body[data-theme="projector"] .phead h1 { font-family: "Barlow", Arial, sans-serif; font-weight: 600; text-align: center; max-width: none; letter-spacing: .04em; }
+body[data-theme="projector"] .phead > p { display: none; }
+body[data-theme="projector"] .article, body[data-theme="projector"] .article > *,
+body[data-theme="projector"] .phead > *, body[data-theme="projector"] .facts { margin-inline: auto; }
+body[data-theme="projector"] .prose p { font-family: "Barlow", Arial, Helvetica, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.6; color: var(--ink); max-width: var(--measure); }
+body[data-theme="projector"] .article > .lede { max-width: 760px !important; width: 100%; margin: .5rem auto 1.6rem; text-align: center; font-family: "Barlow", Arial, sans-serif; font-weight: 500; font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.45; letter-spacing: 0; color: var(--ink); }
+body[data-theme="projector"] .article h2 { font-family: "Barlow", Arial, sans-serif; font-weight: 600; font-size: clamp(1.5rem, 2.8vw, 2.1rem); border: 0; max-width: var(--measure); margin-top: 2.6em; color: var(--ink); }
+body[data-theme="projector"] .prose a { color: var(--mark); text-decoration: underline; text-underline-offset: 3px; }
+body[data-theme="projector"] .beside { align-items: center; max-width: 1000px; }
+body[data-theme="projector"] .beside__fig img { border: 0; border-radius: 0; box-shadow: none; }
+body[data-theme="projector"] .beside__fig:hover img { transform: none; box-shadow: none; }
+
+.fw { max-width: 1240px; margin: 1.6rem auto; }
+.fw__screen { position: sticky; top: 66px; z-index: 2; background: #000; text-align: center; padding: 8px 0; }
+.fw__screen img { width: min(560px, 100%); height: auto; aspect-ratio: 16 / 9; display: inline-block; vertical-align: top; background: #000; }
+.fw__keys { display: flex; justify-content: center; gap: .5rem; margin: .7rem 0 1.2rem; }
+.fw__keys button { font: 500 16px/1 "Barlow", Arial, sans-serif; color: var(--ink); background: #141414; border: 1px solid var(--rule-2); border-radius: 4px; padding: 13px 18px; min-width: 46px; cursor: pointer; }
+.fw__keys button:hover { border-color: var(--ink); }
+.fw__keys button[aria-pressed="true"] { background: var(--ink); color: #000; border-color: var(--ink); }
+.fw__wall { display: block; width: 100%; cursor: crosshair; background: #000; touch-action: pan-y; }
+
+.tally { max-width: 820px; margin: 1.2rem auto; display: grid; gap: .9rem; }
+.tally > div { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.tally__sq { display: flex; gap: 5px; }
+.tally__sq i { width: 34px; height: 20px; border: 1px solid var(--rule-2); }
+.tally__sq i.on { background: var(--mark); border-color: var(--mark); }
+.tally p { margin: 0; font: 500 19px/1.4 "Barlow", Arial, sans-serif; color: var(--ink); }
+@media (max-width: 720px) {
+  body[data-theme="projector"] .prose p { font-size: 18px; }
+  .fw__screen { top: 84px; } .tally__sq i { width: 26px; height: 16px; } .tally > div { gap: .5rem 1rem; }
+}

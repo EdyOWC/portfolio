@@ -1455,6 +1455,47 @@
       Array.prototype.forEach.call(g.children, function (x, i) { x.style.setProperty('--i', i); }); io.observe(g);
     });
   });
+
+  /* ---- the wall of frames: point at one to hold it, or let them pass one a second ---- */
+  document.querySelectorAll('.fw').forEach(function (fw) {
+    var dir = fw.dataset.dir, N = +fw.dataset.n, SC = +fw.dataset.cols, img = fw.querySelector('.fw__screen img');
+    var cv = fw.querySelector('canvas'), cx = cv.getContext('2d'), play = fw.querySelector('[data-play]');
+    var at = +img.dataset.at, cols = SC, cw = 0, ch = 0, timer = 0, sheet = new Image(), want = '';
+    function url(i) { return dir + '/' + ('00' + i).slice(-3) + '.jpg'; }
+    function draw() {
+      if (!sheet.naturalWidth || !cw) return;
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < N; i++) cx.drawImage(sheet, (i % SC) * 64, Math.floor(i / SC) * 36, 64, 36, (i % cols) * cw, Math.floor(i / cols) * ch, cw - 1, ch - 1);
+      cx.lineWidth = Math.max(2, cw / 18); cx.strokeStyle = '#fff';
+      cx.strokeRect((at % cols) * cw + 1, Math.floor(at / cols) * ch + 1, cw - 3, ch - 3);
+    }
+    function size() {
+      var w = cv.clientWidth, d = Math.min(window.devicePixelRatio || 1, 2);
+      cols = w < 560 ? 12 : w < 900 ? 24 : SC;
+      cw = Math.floor(w * d / cols); ch = Math.round(cw * 9 / 16);
+      cv.width = cw * cols; cv.height = ch * Math.ceil(N / cols); draw();
+    }
+    function show(i) {
+      i = (i + N) % N; if (i === at) return; at = i; draw();
+      var s = want = url(i), n = new Image();
+      n.onload = function () { if (want === s) img.src = s; }; n.src = s;
+    }
+    function stop() { clearInterval(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.textContent = 'Play slowly'; }
+    function pick(e) {
+      var r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * cols), y = Math.floor((e.clientY - r.top) / r.height * Math.ceil(N / cols)), i = y * cols + x;
+      if (x >= 0 && x < cols && i >= 0 && i < N) { stop(); show(i); }
+    }
+    cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') pick(e); });
+    cv.addEventListener('click', pick);
+    play.addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      play.setAttribute('aria-pressed', 'true'); play.textContent = 'Pause';
+      show(at + 1); timer = setInterval(function () { show(at + 1); (new Image()).src = url((at + 1) % N); }, 1000);
+    });
+    fw.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { stop(); show(at + +b.dataset.go); }); });
+    sheet.onload = size; sheet.src = dir + '/wall.jpg';
+    window.addEventListener('resize', size); size();
+  });
 })();
 
   /* ---------- what a long look earns ----------

@@ -283,6 +283,18 @@ function block(b, page) {
 <div class="bk__turns" dir="rtl"><button type="button" data-turn="-24">כריכה קדמית</button><button type="button" data-turn="-90">שדרה</button><button type="button" data-turn="-180">כריכה אחורית</button></div></div>`;
     }
 
+    /* every frame of a film standing still: a wall of small ones and one large */
+    case 'frames':
+      return `<div class="fw" data-dir="${u(b.dir)}" data-n="${b.n}" data-cols="${b.cols}">
+  <div class="fw__screen"><img alt="A single frame from the film" src="${u(b.dir + '/' + String(b.start).padStart(3, '0') + '.jpg')}" data-at="${b.start}" width="432" height="243"></div>
+  <div class="fw__keys"><button type="button" data-go="-1" aria-label="Previous frame">\u2039</button><button type="button" data-play aria-pressed="false">Play slowly</button><button type="button" data-go="1" aria-label="Next frame">\u203A</button></div>
+  <canvas class="fw__wall" role="img" aria-label="A wall of all the frames in the order of the film"></canvas>
+</div>`;
+
+    /* how many out of so many: one square each */
+    case 'tally':
+      return `<div class="tally">${b.rows.map(x => `<div><span class="tally__sq" aria-hidden="true">${Array.from({ length: b.of }, (_, i) => `<i${i < x.n ? ' class="on"' : ''}></i>`).join('')}</span><p><strong>${x.n} of ${b.of}</strong> ${inline(x.text)}</p></div>`).join('')}</div>`;
+
     /* dated lines; a line that names a number of posts gets one dot per hundred */
     case 'dated':
       return `<div class="dated" dir="rtl"><ol>${b.rows.map(x => `<li${x.n === 0 ? ' class="is-silent"' : ''}><time>${esc(x.date)}</time><div><p>${inline(x.text)}</p>${
@@ -426,6 +438,16 @@ export function parseText(md, lang) {
     if (c.startsWith('@reel ')) {
       const parts = c.slice(6).split('||').map(x => x.trim()).filter(Boolean);
       blocks.push({ type: 'carousel', images: parts.map(x => { const [src, cap] = x.split('|').map(y => y.trim()); return { src, alt: cap || '', caption: cap || '' }; }) });
+      continue;
+    }
+    if (c.startsWith('@frames ')) {
+      const [dir, n, cols, start] = c.slice(8).split('|').map(x => x.trim());
+      blocks.push({ type: 'frames', dir, n: +n, cols: +cols, start: +start || 0 });
+      continue;
+    }
+    if (c.startsWith('@tally ')) {
+      const [head, ...ls] = c.split('\n');
+      blocks.push({ type: 'tally', of: +head.slice(7), rows: ls.map(l => { const [n, text] = l.split('|').map(x => x.trim()); return { n: +n, text }; }) });
       continue;
     }
     if (c.startsWith('@book ')) {
@@ -746,7 +768,7 @@ function facts(data, page) {
 }
 
 /* Media and galleries break out of the text measure; prose stays narrow. */
-const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair', 'book', 'dated']);
+const WIDE = new Set(['embed', 'html', 'youtube', 'vimeo', 'video', 'gallery', 'carousel', 'image', 'widget', 'pair', 'book', 'dated', 'frames', 'tally']);
 
 export function renderPage(data, page) {
   const s = data.site;
