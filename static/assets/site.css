@@ -4081,3 +4081,21 @@ body[data-theme="teal"] .beside__fig figcaption { color: var(--ink-2); font: 400
   .route li { flex: none; padding-block: calc(.5rem + var(--m) * 1.6px); }
 }
 body[data-theme="teal"] .phead > p { display: none; }
+
+/* One flat color, taken from the sea in the picture of The Line; the accents are its sand */
+body[data-theme="teal"] { --paper: #17384E; --mark: #F3C9A0; background: #17384E; }
+body[data-theme="teal"]::before, body[data-theme="teal"]::after { content: none; }
+body[data-theme="teal"] .mast { background: #17384E; box-shadow: none; border-bottom: 1px solid rgba(243,252,253,.22); }
+body[data-theme="teal"] .mast__name { color: #fff; }
+body[data-theme="teal"] .mast__nav a { color: #DCEAF0; }
+body[data-theme="teal"] .mast__nav a:hover, body[data-theme="teal"] .mast__nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--mark); }
+body[data-theme="teal"] .phead h1 { text-shadow: none; }
+body[data-theme="teal"] .beside__fig img { border-radius: 0; box-shadow: none; border: 0; }
+body[data-theme="teal"] .beside:has(img[src*="neom"]) p { font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; text-wrap: balance; }
+.flat__room polygon { fill: #0F2A3C; }
+.flat__room:hover polygon { fill: #2C5873; }
+.flat__room[aria-pressed="true"] polygon { fill: #F3C9A0; }
+.flat__room[aria-pressed="true"] text { fill: #10202B; }
+.flat__stuff { stroke: #7C9FB2; }
+.flat__card video, .flat__line, .route li { background: #0F2A3C; }
+.years em { background: #F3C9A0; color: #10202B; }

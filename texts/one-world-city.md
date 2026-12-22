@@ -1,10 +1,16 @@
 What if we could solve the global environmental crisis by radically changing our lifestyle?
 
-One World City began as my final project for the M.F.A. at Tel Aviv University.
+One World City began in 2023 as my final project for the M.F.A. at Tel Aviv University.
+
+In my view, for humanity to be able to save the planet, it has to gather in one city. The carbon footprint of shipping and transportation is among the most significant causes of the pollution of the Earth. People, food and goods are always on their way from one distant place to another. If all of us lived in one place, most of these journeys would no longer be needed, and nature could have the rest of the planet back.
 
 OWC is a trans-platform experience demonstrating a single situation: the global population moves to one city, reducing the footprint of mankind to a limited, ultra-comfortable space.
 
+@aside right assets/img/owc-neom-the-line.jpg =460 | The Line, NEOM, Saudi Arabia
+
 Are you ready to see what the future holds?
+
+@/aside
 
 ## Welcome to your new home
 
@@ -87,3 +93,9 @@ One path, from entry to exit, in the order of the city's history:
 ## Designing it
 
 @reel assets/img/owc-01.png | Initial blocking for the apartment model in Miro || assets/img/owc-02.png | Narrative Timeline: from 2020 to 2100 || assets/img/owc-04.png | User's flow in the experience space- from entry to end || assets/img/owc-03.png | User Flow- explaining the narrative || assets/img/owc-06.png | Mood board || assets/img/owc-05.png | References
+
+## Why the project was left behind
+
+One World City was called "the most ambitious project ever proposed in the program". Even so, I abandoned it during the war.
+
+Israeli society has gone through a significant change. The project grew out of a philosophy influenced by COVID, by globalist thinking and by the recognition of our own part in the damage to nature. In its place came the philosophy and politics of wartime, in which identities are more tribal and more militant. A story about the brotherhood of nations, told from an ecological angle, no longer seems to match the spirit of the time.
