@@ -1243,7 +1243,7 @@ img { background: var(--paper-2); }
 .tile[data-lang="he"] .tile__meta, .tile[data-lang="he"] .tile__desc {
   font-family: var(--he); direction: rtl; text-align: right;
 }
-.tile[data-lang="he"] .tile__meta { justify-content: flex-end; }
+.tile[data-lang="he"] .tile__meta { direction: ltr; justify-content: flex-start; text-align: left; }  /* the details line is English everywhere */
 
 @media (max-width: 760px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
 @media (max-width: 460px) { .grid--poster .tile__frame { aspect-ratio: 1 / 1; } }
