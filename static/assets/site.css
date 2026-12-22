@@ -3908,3 +3908,5 @@ body[data-theme="eventblue"] .shot:has(img[src$="club7-logo-white.png"]) { margi
 .lb__nav--prev { left: 1rem; } .lb__nav--next { right: 1rem; }
 .lb__nav[hidden] { display: none; }
 body[data-theme="eventblue"] .shot img[src$="club7-logo-white.png"] { background: none; cursor: default; }
+body[data-theme="eventblue"] .shot img[src$="club7-logo.png"] { background: #fff; border-radius: 10px; cursor: default; }
+body[data-theme="eventblue"] .pair:has(img[src*="makor-2022"]) img { width: 100%; max-height: none; }

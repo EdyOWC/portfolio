@@ -8,11 +8,11 @@ Taking part: [Maya Shekel](https://www.linkedin.com/in/maya-shekel-811811144/), 
 
 @pair assets/img/dm10-poster.jpg || short:skLFWX4jxbg
 
-## Club7, the Film Club of the French Institute (2023-2024)
+## Club7, the Film Club of the French Institute (2023-2025)
 
-@image assets/img/club7-logo-white.png =260
+@image assets/img/club7-logo.png =260
 
-During my studies I co-founded Club7, the film club of the French Institute in Tel Aviv, and was part of its management team. The idea came from Guillaume Mainguet, then the Institute's audiovisual attaché. I selected the films, built the programs and moderated the discussions after the screenings.
+During my studies I co-founded Club7, the film club of the French Institute in Tel Aviv, and was part of its management team. The idea came from Guillaume Mainguet, then the Institute's audiovisual attaché. I selected the films, built the programs and moderated the discussions after the screenings. Our guests included leading directors, editors, screenwriters, producers and creators, among them winners of the Ophir and Emmy awards and of many festivals around the world.
 
 @reel assets/img/club7-2023-alice-guy.jpg || assets/img/club7-2023-enfants-du-paradis.jpg || assets/img/club7-2024-sport-etc.jpg || assets/img/club7-2024-toutes-musclees.jpg || assets/img/club7-2024-forever-pure.jpg || assets/img/club7-2024-nuit-court-metrage.jpg || assets/img/club7-2024-nuit-court-metrage-hall.jpg
 
@@ -24,10 +24,10 @@ In 2023, I co-directed the Exhibit and Competition of Digital Media at the Tel A
 
 @image assets/img/tisff-2023-team-crop.jpg =885
 
-@reel assets/img/tisff-2023-team-crop.jpg || assets/img/tisff-2023-hall.jpg || assets/img/tisff-2023-vr-demo.jpg || assets/img/tisff-2023-stations.jpg || assets/img/tisff-2023-vr.jpg
+@reel assets/img/tisff-2023-hall.jpg || assets/img/tisff-2023-vr-demo.jpg || assets/img/tisff-2023-stations.jpg || assets/img/tisff-2023-vr.jpg
 
 ## Comparative Perspectives on the XR Industry (2022)
 
 In 2022 I was the associate producer of the Makor Foundation's Media Incubator. Among other things, we held an open industry day at the Institut Français in Tel Aviv, and visited the offices of YOOM (formerly Tetavi) and the studios of Binyanei HaUma in Jerusalem.
 
-@pair assets/img/makor-2022-xr-industry-day.jpg || assets/img/makor-2022-incubator.jpg
+@pair assets/img/makor-2022-xr-industry-day.jpg || assets/img/makor-2022-incubator-sq.jpg
