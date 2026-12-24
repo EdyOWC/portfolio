@@ -619,6 +619,7 @@ export function parseText(md, lang) {
 export function hydrate(data, texts) {
   data.pages.forEach(p => {
     if (!p.text) return;
+    if (texts[p.text + '.he']) p.blocksHe = parseText(texts[p.text + '.he'], 'he');
     const md = texts[p.text];
     if (md == null) return;
     p.blocks = [...parseText(md, p.lang), ...(p.blocks || []).filter(b => b.type !== 'todo')];
@@ -831,6 +832,30 @@ export function renderPage(data, page) {
           WIDE.has(b.type) ? `<div class="wide">${block(b, page)}</div>` : block(b, page)}</div>`
     ).join('\n  ')}
   <div class="wrap"><a class="crumb crumb--end" href="${navHref}">${esc(section ? section.title : 'Back')}</a></div>
+</main>`,
+      related(data, page),
+      foot(data)
+    ].join('\n');
+  }
+
+  /* a page kept in two languages: both are here, one shows, a button turns */
+  if (page.blocksHe) {
+    const side = (l, title, blocks) => {
+      const pg = l === 'he' ? { ...page, lang: 'he' } : page;
+      return `<div class="tongue" data-tongue="${l}" lang="${l}" dir="${l === 'he' ? 'rtl' : 'ltr'}"${l === 'he' ? ' hidden' : ''}>
+  <div class="phead"><h1>${esc(title)}</h1><button type="button" class="tongue__turn" lang="${l === 'he' ? 'en' : 'he'}" data-turn="${l === 'he' ? 'en' : 'he'}">${l === 'he' ? 'English' : 'עברית'}</button></div>
+  <div class="article">${blocks.map(b => WIDE.has(b.type) ? `<div class="wide">${block(b, pg)}</div>` : block(b, pg)).join('\n    ')}</div>
+  </div>`;
+    };
+    return [
+      head(data, { title: `${page.title}, ${s.name}`, description: page.description || s.description, path: `${page.slug}/index.html`, image: page.cover, theme: page.theme }),
+      mast(data, section ? '/' + section.slug : '/'),
+      `<main id="main">
+  <div class="wrap">
+  <a class="crumb" href="${navHref}">${esc(section ? section.title : 'Back')}</a>
+  ${side('en', page.title, page.blocks || [])}
+  ${side('he', page.titleHe || page.title, page.blocksHe)}
+  </div>
 </main>`,
       related(data, page),
       foot(data)
@@ -1257,12 +1282,12 @@ export function renderAboutIndex(data) {
 export function renderContact(data) {
   const s = data.site;
   return [
-    head(data, { title: `Contact, ${s.name}`, description: `Get in touch with ${s.name}, ${s.location}.`, path: 'contact/index.html' }),
+    head(data, { title: `Contact, ${s.name}`, description: `Get in touch with ${s.name}, ${s.location}.`, path: 'contact/index.html', theme: 'calm' }),
     mast(data, '/contact'),
     `<main id="main"><div class="wrap">
   <div class="phead">
     <h1>Contact</h1>
-    <p>Commissions, virtual tours, festival and programme enquiries, teaching, or a coffee in Tel Aviv.</p>
+    <p>Commissions, virtual tours, festival and program inquiries, teaching, or a coffee in Tel Aviv.</p>
   </div>
   <div class="facts">
     <div><span class="k">Email</span><p class="v"><a href="mailto:${esc(s.email)}" style="color:inherit">${esc(s.email)}</a></p></div>
@@ -1271,22 +1296,17 @@ export function renderContact(data) {
   </div>
   <div class="article" style="padding-top:2rem">
     <div>
-      ${s.formEndpoint
-    ? `<form class="form" method="POST" action="${esc(s.formEndpoint)}">
-        <label>Name <input type="text" name="name" required autocomplete="name"></label>
-        <label>Email <input type="email" name="email" required autocomplete="email"></label>
-        <label>Message <textarea name="message" required></textarea></label>
+      <form class="form" method="POST" action="${esc(s.formEndpoint)}" data-deliver="${esc(s.formEndpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/'))}" data-direct="${esc(s.email)}">
+        <label>Name <input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+        <label>Email address <input type="email" name="email" required autocomplete="email" placeholder="Your email address"></label>
+        <label>Message <textarea name="message" required placeholder="Your message"></textarea></label>
+        <input type="hidden" name="_subject" value="A message from ${esc(s.name)}'s site">
+        <input type="hidden" name="_template" value="box">
+        <input type="hidden" name="_next" value="" data-next="${u('thanks')}">
+        <input type="text" name="_honey" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Send message</button>
-      </form>`
-    /* GitHub Pages has no server, so with no form service configured the form
-       composes the message in the visitor's own mail client instead. */
-    : `<form class="form" data-mailto="${esc(s.email)}">
-        <label>Name <input type="text" name="name" required autocomplete="name"></label>
-        <label>Subject <input type="text" name="subject" required></label>
-        <label>Message <textarea name="message" required></textarea></label>
-        <button type="submit">Write this email</button>
-      </form>`}
-  <p class="contact-aside">${s.formEndpoint ? 'I read everything and answer most of it. If it is time-sensitive, say so in the first line.' : `This opens your own mail app with the message ready to send. Or write straight to <a href="mailto:${esc(s.email)}">${esc(s.email)}</a>.`}</p>
+        <p class="form__say" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </div></main>`,

@@ -127,18 +127,37 @@
     });
   }
 
-  /* ---- contact: compose in the visitor's own mail app ---- */
-  var mf = document.querySelector('form[data-mailto]');
-  if (mf) {
-    mf.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = new FormData(mf);
-      var body = f.get('message') + '\n\n\u2014 ' + f.get('name');
-      window.location.href = 'mailto:' + mf.dataset.mailto +
-        '?subject=' + encodeURIComponent(f.get('subject')) +
-        '&body=' + encodeURIComponent(body);
+  /* ---- contact: send the message without leaving the page ---- */
+  document.querySelectorAll('form[data-deliver]').forEach(function (f) {
+    var say = f.querySelector('.form__say'), btn = f.querySelector('button'), nx = f.querySelector('[data-next]');
+    nx.value = new URL(nx.dataset.next, location.href).href;
+    function trouble() {
+      say.textContent = 'The message did not go through. You can write to me directly: ';
+      var a = document.createElement('a'); a.href = 'mailto:' + f.dataset.direct; a.textContent = f.dataset.direct; say.appendChild(a);
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (btn.disabled || f.elements._honey.value) return;
+      var o = {}; new FormData(f).forEach(function (v, k) { if (k !== '_next' && k !== '_honey') o[k] = v; });
+      btn.disabled = true; say.textContent = 'Sending...';
+      fetch(f.dataset.deliver, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { if (String(r.success) === 'true') { f.reset(); nx.value = new URL(nx.dataset.next, location.href).href; say.textContent = 'Thank you! Your message was sent.'; } else trouble(); })
+        .catch(trouble).then(function () { btn.disabled = false; });
     });
-  }
+  });
+
+  /* ---- two languages: the button turns the page, and the choice is kept ---- */
+  (function () {
+    var sides = document.querySelectorAll('.tongue'); if (!sides.length) return;
+    function turn(l) { sides.forEach(function (s) { s.hidden = s.dataset.tongue !== l; }); }
+    document.querySelectorAll('[data-turn]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        turn(b.dataset.turn); history.replaceState(null, '', b.dataset.turn === 'he' ? '#he' : location.pathname + location.search);
+        var other = document.querySelector('.tongue:not([hidden]) [data-turn]'); if (other) other.focus({ preventScroll: true });
+      });
+    });
+    if (location.hash === '#he') turn('he');
+  })();
 
   /* ---- the chain: fire each station as the wire front reaches it ---- */
 

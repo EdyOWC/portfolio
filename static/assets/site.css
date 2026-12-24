@@ -4137,3 +4137,35 @@ body[data-theme="vigil"] { position: relative; }
 .vigil canvas { position: absolute; left: 0; top: 0; will-change: transform; }
 @media (max-width: 1240px) { .vigil { opacity: .55; } }
 body[data-theme="vigil"] .article, body[data-theme="vigil"] .article > * { margin-inline: auto; }
+
+/* ---- calm (About, Activism, Contact): one quiet blue ---- */
+body[data-theme="calm"] {
+  --paper: #2C5C8F; --paper-2: #265281; --paper-3: #346899; --stage: #214974; --wash: #2C5C8F;
+  --ink: #FFFFFF; --ink-2: #E9F1F9; --ink-3: #CFE0F0; --rule: rgba(255,255,255,.3); --rule-2: rgba(255,255,255,.5);
+  --mark: #FFE2A8; --off: rgba(255,255,255,.1); --measure: 860px; background: #2C5C8F;
+}
+body[data-theme="calm"]::before, body[data-theme="calm"]::after { content: none; }
+body[data-theme="calm"] .mast { background: #2C5C8F; }
+body[data-theme="calm"] .phead > *, body[data-theme="calm"] .facts { max-width: 960px; margin-inline: auto; }
+body[data-theme="calm"] .phead h1 { font-family: "Barlow", Heebo, Arial, sans-serif; font-weight: 600; }
+body[data-theme="calm"] .article, body[data-theme="calm"] .article > * { max-width: 960px !important; width: 100%; margin-inline: auto; }
+body[data-theme="calm"] .article > .lede { font-family: "Barlow", Heebo, Arial, sans-serif; font-weight: 500; font-size: clamp(1.3rem, 2.3vw, 1.7rem); line-height: 1.4; color: #fff; margin-block: 0 1.4rem; }
+body[data-theme="calm"] .prose p { font-family: "Barlow", Heebo, Arial, sans-serif; font-size: 19px; line-height: 1.6; color: #fff; max-width: none; }
+body[data-theme="calm"] .article h2 { font-family: "Barlow", Heebo, Arial, sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.2vw, 1.6rem); border: 0; margin-top: 2em; margin-bottom: .4em; color: #fff; }
+body[data-theme="calm"] :is(.beside__fig, .pair, .shot) img { border: 0; border-radius: 4px; box-shadow: none; }
+.tongue[hidden] { display: none; }
+.tongue .phead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 960px; margin-inline: auto; width: 100%; }
+.tongue .phead > * { margin: 0 !important; }
+.tongue__turn { font: 600 17px/1 "Barlow", Heebo, Arial, sans-serif; color: #2C5C8F; background: #fff; border: 0; border-radius: 4px; padding: 13px 20px; cursor: pointer; flex: none; }
+.tongue__turn:hover { background: #FFE2A8; }
+.tongue__turn:focus-visible { outline: 3px solid #FFE2A8; outline-offset: 3px; }
+body[data-theme="calm"] .form { max-width: 620px; margin-inline: auto; gap: 1.3rem; }
+body[data-theme="calm"] .form label { font: 500 18px/1.4 "Barlow", Arial, sans-serif; color: #fff; gap: .4rem; }
+body[data-theme="calm"] :is(.form input, .form textarea) { font: 400 18px/1.4 "Barlow", Heebo, Arial, sans-serif; background: #fff; color: #16314D; border: 1px solid #fff; border-radius: 4px; padding: .7rem .85rem; }
+body[data-theme="calm"] :is(.form input, .form textarea)::placeholder { color: #66788B; opacity: 1; }
+body[data-theme="calm"] :is(.form input, .form textarea):focus { outline: 3px solid #FFE2A8; outline-offset: 1px; }
+body[data-theme="calm"] .form button { font: 600 18px/1 "Barlow", Arial, sans-serif; background: #14293F; color: #fff; border-radius: 4px; padding: 15px 28px; }
+body[data-theme="calm"] .form button:hover { background: #FFE2A8; color: #14293F; }
+.form button:disabled { opacity: .6; cursor: default; }
+.form .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.form__say { margin: 0; min-height: 1.5em; font: 500 18px/1.5 "Barlow", Arial, sans-serif; color: var(--ink); } .form__say a { color: inherit; }

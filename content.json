@@ -60,7 +60,7 @@
         ],
         [
           "Working in",
-          "WebXR, 360° virtual tours, Unity, interactive narrative, data visualisation"
+          "WebXR, 360° virtual tours, Unity, interactive narrative, data visualization"
         ],
         [
           "Also",
@@ -206,7 +206,8 @@
     },
     "sections_blurb": {},
     "basePath": "",
-    "customDomain": false
+    "customDomain": false,
+    "formEndpoint": "https://formsubmit.co/odedstr95@gmail.com"
   },
   "sections": [
     {
@@ -557,117 +558,28 @@
       "year": "",
       "tags": [],
       "description": "Oded Yaniv (Edy) Strauss is a digital storyteller from the Jezreel Valley, now based in Tel Aviv.",
-      "cover": "assets/img/about-cover.jpg",
-      "blocks": [
-        {
-          "type": "lede",
-          "body": "Oded Yaniv (Edy) Strauss is a digital storyteller from the Jezreel Valley, now based in Tel Aviv."
-        },
-        {
-          "type": "text",
-          "body": "Roaming from filmmaking, curating for festivals and cinema clubs, to the other end of making AI art, rolling out as a creative technologist and UX designer. His work deals with love, fear, the desire for inventions, and the quest for the unknown future.\n\nAfter graduating from Tel Aviv University with a B.A. at the Steve Tisch School of Film and Television, he continued to an M.F.A. in Digital Media directing and producing. While doing so, Oded was a research assistant to Dr. David Gurevitz on his book “Kafka’s America” (2024), a teaching assistant at the College of Management, and a representative of the students’ association at TAU.\n\nRecently he completed two projects: the first is about torture, using a DIY chair, 180-degree film and an eye-tracking controller; the second is an experimental short film containing an enormous number of frames, testing the ability to recognize content and to appreciate the frame as the basic unit of cinema.\n\nAlthough Oded feels festivals are his territory, he won two prizes for a short film at the age of 18, his other nature is experimenting with new ideas about the cinematic world, whether messing with the shape and length of frames or with the affordances of XR and AI.\n\nAs a game developer, Oded led a team to create [Exodus](/exodus), a short video game where we save the Israelites by finding Moses’ staff through conversations with AI NPCs who each tell their version of the biblical exodus. It is not his first time as a team leader."
-        },
-        {
-          "type": "credits",
-          "rows": [
-            [
-              "Roles",
-              "From scriptwriting to code writing and everything in between, turning an idea or a dream into a meaningful experience for a broad audience"
-            ],
-            [
-              "Tools",
-              "Adobe Suite, Unity, C#, Figma, multiple AI tools, UX methods"
-            ]
-          ]
-        },
-        {
-          "type": "gallery",
-          "columns": 3,
-          "images": [
-            {
-              "src": "assets/img/about-01.jpg",
-              "alt": "Oded at work"
-            },
-            {
-              "src": "assets/img/about-02.jpg",
-              "alt": "On set"
-            },
-            {
-              "src": "assets/img/about-03.jpg",
-              "alt": "Exhibition"
-            }
-          ]
-        }
-      ]
+      "cover": "assets/img/about-headset.jpg",
+      "text": "about-1",
+      "theme": "calm",
+      "opener": false,
+      "titleHe": "אודות"
     },
     {
       "slug": "activism",
       "section": "about",
       "title": "Activism",
-      "year": "2024",
+      "year": "",
       "tags": [
         "Community",
         "Research",
         "Teaching"
       ],
-      "description": "Activism and community service: student association work at TAU, COVID-era community theatre, research with Dr. David Gurevitz, and teaching scholarships.",
-      "cover": "assets/img/activism-cover.jpg",
-      "blocks": [
-        {
-          "type": "lede",
-          "body": "My journey in activism and community service has been a defining aspect of my life."
-        },
-        {
-          "type": "heading",
-          "body": "Student Association at Tel Aviv University"
-        },
-        {
-          "type": "text",
-          "body": "2023–2024: representative of the Arts faculty, member of the funding committee.\n\n2024–2025: chairman of the Committee for the Victims of October 7th and the War."
-        },
-        {
-          "type": "heading",
-          "body": "Local entertainment team during COVID-19"
-        },
-        {
-          "type": "text",
-          "body": "During COVID-19 I joined a local group dedicated to lifting spirits in our community. We produced and filmed children’s plays and sketches for our town’s residents."
-        },
-        {
-          "type": "heading",
-          "body": "Work with David Gurevitz"
-        },
-        {
-          "type": "text",
-          "body": "I worked as a research assistant for Dr. David Gurevitz on his book “Kafka’s America”, published by HaKibbutz HaMeuchad in 2024. In 2026 we published “The Revolution Will Not Be Televised”, a book about media and Trumpism, published by Evrit Books. I wrote a chapter about social media, AI and memes, and the way Donald J. Trump uses and shapes them."
-        },
-        {
-          "type": "heading",
-          "body": "Scholarships"
-        },
-        {
-          "type": "text",
-          "body": "During four years of academic study I received several scholarships that let me give back to the community.\n\n2020: Perach, I taught science to children.\n\n2021–2022: Walking Together, tutoring freshmen at TAU.\n\n2023–2024: AICEO, lecturing about cinema to elderly people as part of the Jeckes Organization, where I still help from time to time.\n\nMy contributions were further recognized through scholarships awarded for my service in the IDF as an ex-combat soldier. In 2014, right after Operation Protective Edge, I dedicated half a year to pre-military service in Ashdod as a youth movement guide."
-        },
-        {
-          "type": "gallery",
-          "columns": 3,
-          "images": [
-            {
-              "src": "assets/img/activism-01.jpg",
-              "alt": "Community work"
-            },
-            {
-              "src": "assets/img/activism-02.jpg",
-              "alt": "Student association"
-            },
-            {
-              "src": "assets/img/activism-03.jpg",
-              "alt": "Lecture"
-            }
-          ]
-        }
-      ]
+      "description": "Activism and community service: student association work at TAU, COVID-era community theater, research with Dr. David Gurevitz, and teaching scholarships.",
+      "cover": "assets/img/activism-ceremony.jpg",
+      "text": "activism",
+      "theme": "calm",
+      "opener": false,
+      "titleHe": "אקטיביזם"
     },
     {
       "slug": "virtual-tours",
