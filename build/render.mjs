@@ -629,31 +629,78 @@ export function hydrate(data, texts) {
 
 /* ---------- chrome ---------- */
 
-function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx, frame, veil, wideLines }) {
+/* What the page is, said in the words search engines read (schema.org) */
+function ldFor(data, { page, path, url, og, title, description, he }) {
+  const s = data.site, me = s.origin + '/#oded';
+  const person = { '@type': 'Person', '@id': me, name: s.name, alternateName: s.alternateNames, url: s.origin + '/',
+    image: s.origin + '/assets/img/about-headset.jpg', jobTitle: ['Interactive storyteller', 'Creative technologist', 'Director'],
+    description: s.description, address: { '@type': 'PostalAddress', addressLocality: 'Tel Aviv', addressCountry: 'IL' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tel Aviv University, The Steve Tisch School of Film and Television' },
+    knowsAbout: ['Virtual reality', 'WebXR', '360 virtual tours', 'Interactive film', 'Data visualization', 'Unity', 'Film studies'],
+    knowsLanguage: ['he', 'en'], sameAs: s.social.map(x => x.href) };
+  const g = [];
+  if (path === 'index.html') g.push(person, { '@type': 'WebSite', '@id': s.origin + '/#site', url: s.origin + '/', name: s.name, alternateName: s.nameHe, inLanguage: ['en', 'he'], publisher: { '@id': me } });
+  else if (!page || page.section === 'about') {
+    const about = path.startsWith('about');
+    if (about) g.push(person);
+    g.push({ '@type': about ? 'ProfilePage' : path.startsWith('contact') ? 'ContactPage' : page ? 'WebPage' : 'CollectionPage', url, name: title, description, inLanguage: he ? 'he' : 'en', ...(about ? { mainEntity: { '@id': me } } : { about: { '@id': me } }) });
+  } else {
+    const sec = data.sections.find(x => x.id === page.section);
+    g.push({ '@type': page.section === 'diaries' ? 'Article' : 'CreativeWork', url, mainEntityOfPage: url, name: page.title, headline: page.title, description, image: og,
+      inLanguage: page.lang || s.lang, ...(page.year ? { dateCreated: String(page.year) } : {}), ...(page.tags?.length ? { keywords: page.tags.join(', ') } : {}),
+      author: { '@type': 'Person', '@id': me, name: s.name, url: s.origin + '/' } });
+    if (sec) g.push({ '@type': 'BreadcrumbList', itemListElement: [[s.name, ''], [sec.title, sec.slug + '/'], [page.title, page.slug + '/']].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: s.origin + '/' + h })) });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
+}
+
+function head(data, { title, description, path, image, lang, theme, bg, bgTile, bgMark, bgMarkM, bgMark2, fx, frame, veil, wideLines, htmlLang, alternates }) {
   const s = data.site;
-  const url = s.origin + (path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''));
-  const og = s.origin + '/' + (image || s.ogImage).replace(/^\//, '');
+  /* GitHub serves every page at an address that ends in a slash; the address
+     given to search engines is that one, so it is never a redirect */
+  const at = path === 'index.html' ? '' : path.replace(/index\.html$/, '');
+  const url = s.origin + '/' + at;
+  const slug = at.split('/')[0];
+  const page = data.pages.find(p => p.slug === slug);
+  const he = (htmlLang || lang) === 'he';
+  if (page && page.seo && !he) description = page.seo;
+  if (page && he) description = (page.lang === 'he' ? page.seo : page.seoHe) || description;
+  if (he) title = title.replace(`, ${s.name}`, `, ${s.nameHe}`);
+  const own = `assets/share/${slug}.jpg`;
+  const og = `${s.origin}/${slug && s.assetExists(own) ? own : 'assets/share/default.jpg'}`;
+  const hidden = path === '404.html' || slug === 'thanks';
   return `<!doctype html>
-<html lang="${lang || s.lang}">
+<html lang="${htmlLang || lang || s.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="website">
+${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`}${(alternates || []).map(([l, h]) => `\n<link rel="alternate" hreflang="${l}" href="${esc(s.origin + '/' + h)}">`).join('')}${s.googleVerification ? `\n<meta name="google-site-verification" content="${esc(s.googleVerification)}">` : ''}
+<meta name="author" content="${esc(s.name)}">
+<meta property="og:type" content="${page && page.section !== 'about' ? 'article' : 'website'}">
+<meta property="og:locale" content="${he ? 'he_IL' : 'en_US'}">
 <meta property="og:site_name" content="${esc(s.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(og)}">${hidden ? '' : `
+<script type="application/ld+json">${ldFor(data, { page, path, url, og, title, description, he })}</script>`}
 <meta name="theme-color" content="#FBFAF7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${u('assets/site.css')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.css : ''}">
-<link rel="icon" href="${u('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${u('favicon.ico')}" sizes="48x48">
+<link rel="icon" href="${u('icon-192.png')}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="${u('apple-touch-icon.png')}">
 <script defer src="${u('assets/site.js')}${data.site.assetStamp ? '?v=' + data.site.assetStamp.js : ''}"></script>
 </head>
 <body${theme ? ` data-theme="${esc(theme)}"` : ''}${fx ? ` data-fx="${esc(fx)}"` : ''}${
@@ -842,13 +889,13 @@ export function renderPage(data, page) {
   if (page.blocksHe) {
     const side = (l, title, blocks) => {
       const pg = l === 'he' ? { ...page, lang: 'he' } : page;
-      return `<div class="tongue" data-tongue="${l}" lang="${l}" dir="${l === 'he' ? 'rtl' : 'ltr'}"${l === 'he' ? ' hidden' : ''}>
-  <div class="phead"><h1>${esc(title)}</h1><button type="button" class="tongue__turn" lang="${l === 'he' ? 'en' : 'he'}" data-turn="${l === 'he' ? 'en' : 'he'}">${l === 'he' ? 'English' : 'עברית'}</button></div>
+      return `<div class="tongue" data-tongue="${l}" lang="${l}" dir="${l === 'he' ? 'rtl' : 'ltr'}"${(l === 'he') === !!page.startHe ? '' : ' hidden'}>
+  <div class="phead"><h1>${esc(title)}</h1><a class="tongue__turn" href="${u(page.slug + (l === 'he' ? '' : '/he'))}" lang="${l === 'he' ? 'en' : 'he'}" hreflang="${l === 'he' ? 'en' : 'he'}" data-turn="${l === 'he' ? 'en' : 'he'}">${l === 'he' ? 'English' : 'עברית'}</a></div>
   <div class="article">${blocks.map(b => WIDE.has(b.type) ? `<div class="wide">${block(b, pg)}</div>` : block(b, pg)).join('\n    ')}</div>
   </div>`;
     };
     return [
-      head(data, { title: `${page.title}, ${s.name}`, description: page.description || s.description, path: `${page.slug}/index.html`, image: page.cover, theme: page.theme }),
+      head(data, { title: `${page.startHe ? page.titleHe : page.title}, ${s.name}`, description: page.description || s.description, path: `${page.slug}/${page.startHe ? 'he/' : ''}index.html`, htmlLang: page.startHe ? 'he' : 'en', alternates: [['en', page.slug + '/'], ['he', page.slug + '/he/'], ['x-default', page.slug + '/']], theme: page.theme }),
       mast(data, section ? '/' + section.slug : '/'),
       `<main id="main">
   <div class="wrap">
@@ -1215,7 +1262,7 @@ export function renderHome(data) {
   const diarySection = data.sections.find(x => x.id === 'diaries');
 
   return [
-    head(data, { title: `${s.name}, ${s.tagline}`, description: s.description, path: 'index.html' }),
+    head(data, { title: `${s.name}, ${s.tagline} | ${s.nameHe}`, description: s.description, path: 'index.html' }),
     mast(data, '/'),
     `<main id="main">
   <div class="splat" aria-hidden="true" data-src="${u('assets/video/')}"></div>
@@ -1260,7 +1307,7 @@ export function renderAboutIndex(data) {
   const s = data.site;
   const pages = data.pages.filter(p => p.section === 'about');
   return [
-    head(data, { title: `About, ${s.name}`, description: s.description, path: 'about/index.html' }),
+    head(data, { title: `Hi, I'm Oded, ${s.name}`, description: `Who is Oded Y. Strauss (${s.nameHe}): interactive storyteller and activist from Tel Aviv, B.A. in film and television and M.F.A. in digital media from Tel Aviv University.`, path: 'about/index.html' }),
     mast(data, '/about'),
     `<main id="main"><div class="wrap">
   <div class="phead">
@@ -1282,7 +1329,7 @@ export function renderAboutIndex(data) {
 export function renderContact(data) {
   const s = data.site;
   return [
-    head(data, { title: `Contact, ${s.name}`, description: `Get in touch with ${s.name}, ${s.location}.`, path: 'contact/index.html', theme: 'calm' }),
+    head(data, { title: `Contact, ${s.name}`, description: `Contact ${s.name} in ${s.location} about commissions, 360 virtual tours, VR, festivals, programs and teaching. Hebrew and English.`, path: 'contact/index.html', theme: 'calm' }),
     mast(data, '/contact'),
     `<main id="main"><div class="wrap">
   <div class="phead">
@@ -1344,10 +1391,10 @@ export function render404(data) {
 
 function sitemap(data) {
   const s = data.site;
-  const urls = ['', ...data.sections.map(x => x.slug), 'contact', ...data.pages.map(p => p.slug)];
+  const urls = ['', ...data.sections.map(x => x.slug), 'contact', ...data.pages.flatMap(p => p.blocksHe ? [p.slug, p.slug + '/he'] : [p.slug])];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...new Set(urls)].map(u => `  <url><loc>${s.origin}/${u}</loc></url>`).join('\n')}
+${[...new Set(urls)].map(u => `  <url><loc>${s.origin}/${u ? u + '/' : ''}</loc></url>`).join('\n')}
 </urlset>`;
 }
 
@@ -1362,11 +1409,7 @@ const cname = (data) => data.site.origin.replace(/^https?:\/\//, '').replace(/\/
 
 
 /* A registration mark: the thing a projectionist lines a frame up against. */
-const favicon = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-<rect width="32" height="32" fill="#FBFAF7"/>
-<rect x="5.5" y="5.5" width="21" height="21" fill="none" stroke="#141618" stroke-width="1.5"/>
-<circle cx="16" cy="16" r="4" fill="#7A2029"/>
-</svg>`;
+
 
 /* ---------- the build ---------- */
 
@@ -1388,11 +1431,11 @@ export function buildAll(data) {
        template, the page is the work, not a write-up about it. */
     if (page.rawPage) continue;
     out[`${page.slug}/index.html`] = renderPage(data, page);
+    if (page.blocksHe) out[`${page.slug}/he/index.html`] = renderPage(data, { ...page, startHe: true });
   }
 
   out['sitemap.xml'] = sitemap(data);
   out['robots.txt'] = robots(data);
-  out['assets/favicon.svg'] = favicon();
   /* GitHub Pages: a custom domain needs CNAME in the published output, and
      .nojekyll stops Jekyll from eating folders that begin with an underscore. */
   if (data.site.customDomain) out['CNAME'] = cname(data);

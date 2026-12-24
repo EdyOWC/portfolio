@@ -8,7 +8,7 @@
     "description": "Interactive media by Oded Y. Strauss, Tel Aviv. WebXR, virtual tours, VR installations and data-driven storytelling for cultural and civic projects.",
     "email": "odedstr95@gmail.com",
     "location": "Tel Aviv, Israel",
-    "ogImage": "assets/img/og-default.jpg",
+    "ogImage": "assets/share/default.jpg",
     "epigraph": "“The limit does not exist.”, Cady Heron",
     "social": [
       {
@@ -207,7 +207,16 @@
     "sections_blurb": {},
     "basePath": "",
     "customDomain": false,
-    "formEndpoint": "https://formsubmit.co/odedstr95@gmail.com"
+    "formEndpoint": "https://formsubmit.co/odedstr95@gmail.com",
+    "nameHe": "עודד י. שטראוס",
+    "alternateNames": [
+      "Oded Yaniv Strauss",
+      "Oded Strauss",
+      "Edy Strauss",
+      "עודד יניב שטראוס",
+      "עודד שטראוס",
+      "עודד י. שטראוס"
+    ]
   },
   "sections": [
     {
@@ -265,7 +274,8 @@
         }
       ],
       "rawPage": "raw/dizengoff-center-virtual-tour-demo.html",
-      "newTab": true
+      "newTab": true,
+      "seo": "A 360 virtual tour of Dizengoff Center, Tel Aviv, by Oded Y. Strauss: 25 panoramas, from the street entrance to Lev Cinema."
     },
     {
       "slug": "guess-who-knesset",
@@ -369,7 +379,8 @@
       "theme": "vigil",
       "fx": "candles",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Memory Room is an interactive VR experience by Oded Y. Strauss about bereavement and memory after war: a mother invites you into her son's room. Tel Aviv University final project."
     },
     {
       "slug": "the-revolution-will-not-be-televised",
@@ -390,7 +401,8 @@
       "text": "trumpism-book",
       "theme": "mirror",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "\"המהפכה לא תשודר בטלוויזיה\", ספרו של ד\"ר דוד גורביץ' על הדימויים התרבותיים של הטראמפיזם, עם פרק של עודד י. שטראוס על טראמפ, הרשתות החברתיות והבינה המלאכותית."
     },
     {
       "slug": "past-events",
@@ -411,7 +423,8 @@
       "text": "past-events",
       "theme": "eventblue",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Film and digital media events produced by Oded Y. Strauss: the 10th anniversary conference of the Digital Media track at Tel Aviv University, TISFF, the Club7 film club and Makor."
     },
     {
       "slug": "one-world-city",
@@ -474,7 +487,8 @@
       "theme": "desert",
       "fx": "desert",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Exodus is an open-world PC game by Oded Y. Strauss: talk with the Israelites, played by AI characters, and find Moses' staff before crossing the Red Sea."
     },
     {
       "slug": "mvp",
@@ -510,7 +524,8 @@
       "text": "rokus-basilisk",
       "theme": "checker",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Roko's Basilisk is a short interactive film by Oded Y. Strauss, controlled by the viewer's eyes with a Tobii eye tracker, about technology and morals."
     },
     {
       "slug": "songsnpic",
@@ -531,7 +546,8 @@
       "theme": "oldblue",
       "dir": "rtl",
       "opener": false,
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "שירים בתמונות: תערוכת צילומים ושירים של עודד י. שטראוס, שנוצרה בסוף ימי התיכון והוצגה לראשונה בחנוכה 2017."
     },
     {
       "slug": "old-works",
@@ -549,7 +565,8 @@
       "text": "old-works",
       "theme": "oldblue",
       "hideDesc": true,
-      "opener": false
+      "opener": false,
+      "seo": "Early films, commercials and interactive art by Oded Y. Strauss, from a garage olive oil commercial in 2012 to work in Unity."
     },
     {
       "slug": "about-1",
@@ -563,7 +580,9 @@
       "theme": "calm",
       "opener": false,
       "titleHe": "אודות",
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Oded Yaniv (Edy) Strauss is a digital storyteller from Tel Aviv: filmmaker, creative technologist and UX designer working in VR, interactive film, games and AI.",
+      "seoHe": "עודד יניב שטראוס הוא מספר סיפורים דיגיטלי מתל אביב: יוצר קולנוע, טכנולוג יצירתי ומעצב חוויית משתמש, בין מציאות מדומה, קולנוע אינטראקטיבי, משחקים ובינה מלאכותית."
     },
     {
       "slug": "activism",
@@ -581,7 +600,9 @@
       "theme": "calm",
       "opener": false,
       "titleHe": "אקטיביזם",
-      "hideDesc": true
+      "hideDesc": true,
+      "seo": "Activism and community service by Oded Y. Strauss: the student association at Tel Aviv University, volunteering, scholarships, and books with Dr. David Gurevitz.",
+      "seoHe": "האקטיביזם והשירות הקהילתי של עודד י. שטראוס: אגודת הסטודנטים של אוניברסיטת תל אביב, התנדבות, מלגות וספרים עם ד\"ר דוד גורביץ'."
     },
     {
       "slug": "virtual-tours",
@@ -709,7 +730,8 @@
       ],
       "lang": "he",
       "bg": "assets/img/jeanne-kitchen.jpg",
-      "theme": "cream"
+      "theme": "cream",
+      "seo": "תוכנית הדירה מתוך \"ז'אן דילמן\" של שנטל אקרמן: כל שוט בסרט ממוקם על גבי תוכנית הדירה. פרויקט של עודד י. שטראוס."
     },
     {
       "slug": "the-potatodyssey",
@@ -719,7 +741,7 @@
       "tags": [
         "Cinema"
       ],
-      "description": "Nolan says IMAX 70mm. I say a 256-colour GIF, buried in a chat that will not stop talking.",
+      "description": "Nolan says IMAX 70mm. I say a 256-color GIF, buried in a chat that will not stop talking.",
       "cover": "assets/img/lab-potato-2.jpg",
       "blocks": [
         {
@@ -791,16 +813,12 @@
         "Cinema",
         "Charts"
       ],
-      "description": "Film data visualisation, Best Picture budgets and directors’ runtimes. The charts are live; drag and hover them.",
+      "description": "Film data visualization, Best Picture budgets and directors’ runtimes. The charts are live; drag and hover them.",
       "cover": "assets/img/lab-cutting-room.jpg",
-      "blocks": [
-        {
-          "type": "todo",
-          "body": "Paste the write-up for this project here, or move it into texts/<name>.md and set \"text\" on this page."
-        }
-      ],
+      "blocks": [],
       "href": "https://interactive.odedstrauss.com/",
-      "newTab": true
+      "newTab": true,
+      "text": "the-cutting-room"
     },
     {
       "slug": "360-to-vr",
@@ -1097,7 +1115,8 @@
       ],
       "opener": false,
       "theme": "box",
-      "frame": true
+      "frame": true,
+      "shareFrom": "default"
     },
     {
       "slug": "16a9ea4515d8b8",
@@ -1116,7 +1135,8 @@
       "theme": "violet",
       "dir": "rtl",
       "opener": false,
-      "recommend": 0.2
+      "recommend": 0.2,
+      "seo": "אחר צהריים או שנה שלמה? מאמר של עודד י. שטראוס על יצירה בעידן הבינה המלאכותית: רעיונות שנגמרים בערב אחד ורעיונות ששווים שנה."
     },
     {
       "slug": "donttrusttheirwords",
@@ -1134,7 +1154,8 @@
       ],
       "hideDesc": true,
       "text": "donttrusttheirwords",
-      "opener": false
+      "opener": false,
+      "seo": "פערי דיווח: מאמר של עודד י. שטראוס על מספרים לא אמינים בקולנוע, מ\"ג'אנגו ללא מעצורים\" ועד הקולנוע הישראלי."
     },
     {
       "slug": "16a4650c788ab5",
@@ -1155,7 +1176,8 @@
       "text": "film-funds",
       "bg": "assets/img/diary-16a4650c788ab5.jpg",
       "veil": "rgba(250,247,241,.80)",
-      "theme": "cream"
+      "theme": "cream",
+      "seo": "הבעיה עם קרנות הקולנוע בישראל: מאמר של עודד י. שטראוס על החזון של הקרנות, על ייצוג ועל סוגי הסרטים שלא מקבלים מימון."
     },
     {
       "slug": "art-basterds",
@@ -1213,7 +1235,8 @@
       "dir": "rtl",
       "theme": "protest",
       "opener": false,
-      "wideLines": true
+      "wideLines": true,
+      "seo": "מחאה ב-360 מעלות: עודד י. שטראוס על צילום הפגנה במצלמת 360, ועל מה שקורה כשאין פריים לבחור בו."
     },
     {
       "slug": "heritageoffilm",
@@ -1235,7 +1258,8 @@
       "theme": "reel",
       "opener": false,
       "fx": "film",
-      "wideLines": true
+      "wideLines": true,
+      "seo": "למה סרטים ישראלים עדיין מצולמים ונערכים כאילו הם על פילם? מאמר של עודד י. שטראוס על עריכה, מסורת ושמרנות בקולנוע הישראלי."
     },
     {
       "slug": "169c575dd48513",
@@ -1254,7 +1278,8 @@
       "theme": "green",
       "fx": "rig",
       "opener": false,
-      "wideLines": true
+      "wideLines": true,
+      "seo": "Mechanical Fathers and Virtual Sons: an essay by Oded Y. Strauss on a father who fixes machines, a son who learns interfaces, and the gap between them."
     },
     {
       "slug": "hot-2026",
@@ -1273,7 +1298,8 @@
       "hideDesc": true,
       "dir": "rtl",
       "theme": "hot",
-      "opener": false
+      "opener": false,
+      "seo": "הוט 2026: עודד י. שטראוס מסקר את אירוע חשיפת הסרטים של הוט סינמה, ומציץ מתחת למכסה המנוע של הפצת הסרטים בישראל."
     },
     {
       "slug": "pureimage",
@@ -1292,7 +1318,8 @@
       "text": "pureimage",
       "theme": "whitepage",
       "dir": "rtl",
-      "opener": false
+      "opener": false,
+      "seo": "בעקבות התמונה הטהורה: מאמר של עודד י. שטראוס על צפייה בסרטים בלי כתוביות, על תנועות העיניים שלנו ועל מה שמפריע לתמונה."
     },
     {
       "slug": "memory-room",
@@ -1371,7 +1398,8 @@
       "text": "information-and-media",
       "theme": "racing",
       "bg": "assets/img/racing-bars-bg.jpg",
-      "opener": false
+      "opener": false,
+      "seo": "What racing bar videos can teach us, and what they leave out: an essay by Oded Y. Strauss on data visualization as media without heroes."
     },
     {
       "slug": "1022-films",
@@ -1390,7 +1418,8 @@
       "hideDesc": true,
       "theme": "ledger",
       "bg": "assets/img/films-ledger-bg.jpg",
-      "opener": false
+      "opener": false,
+      "seo": "Every film Oded Y. Strauss has ever seen, 1022 of them, listed and dated, and what the shape of that curve says about film distribution."
     },
     {
       "slug": "all-about-those-hills",
@@ -1450,7 +1479,8 @@
       "veil": "rgba(250,247,240,.84)",
       "theme": "cream",
       "fx": "popcorn",
-      "wideLines": true
+      "wideLines": true,
+      "seo": "How to watch a film: Oded Y. Strauss on the perfect cinema experience, Scorsese's demands, and the exit sign shining under the screen."
     },
     {
       "slug": "moving-to-the-digital-age-ba-mfa",
@@ -1470,7 +1500,8 @@
       "theme": "pixel",
       "fx": "cursor",
       "bg": "assets/img/mda-digits-bg.jpg",
-      "opener": false
+      "opener": false,
+      "seo": "Moving to the Digital Age: insights by Oded Y. Strauss from a B.A. in film and an M.F.A. in digital media, on how the way we consume media has changed."
     },
     {
       "slug": "rokus-basilisk-1",

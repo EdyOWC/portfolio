@@ -151,8 +151,9 @@
     var sides = document.querySelectorAll('.tongue'); if (!sides.length) return;
     function turn(l) { sides.forEach(function (s) { s.hidden = s.dataset.tongue !== l; }); }
     document.querySelectorAll('[data-turn]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        turn(b.dataset.turn); history.replaceState(null, '', b.dataset.turn === 'he' ? '#he' : location.pathname + location.search);
+      b.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+        turn(b.dataset.turn); history.replaceState(null, '', b.getAttribute('href')); document.documentElement.lang = b.dataset.turn;
         var other = document.querySelector('.tongue:not([hidden]) [data-turn]'); if (other) other.focus({ preventScroll: true });
       });
     });
