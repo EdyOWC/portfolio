@@ -18,13 +18,13 @@ During the challenging times of COVID-19, I joined a local group dedicated to li
 
 ## Works with David Gurevitz:
 
-In my professional life, I had the honor of working as a Research Assistant for Dr. David Gurevitz on his book "Kafka's America," published by HaKibutz HaMe'ukhad in 2024. This experience deepened my research skills and my appreciation for literary scholarship. On 2026 we published "The Revolution Will Not Be Televised", a book about the media and the Trumpism, published by Evrit Books. In this book i wrote a chapter about social media, AI and memes, and the way Donald J. Trump is using them and influencing them.
+In my professional life, I had the honor of working as a Research Assistant for Dr. David Gurevitz on his book "Kafka's America," published by Hakibbutz Hameuchad in 2024. This experience deepened my research skills and my appreciation for literary scholarship. In 2026 we published "The Revolution Will Not Be Televised", a book about the media and Trumpism, published by Evrit Books. In this book I wrote a chapter about social media, AI and memes, and the way Donald J. Trump is using them and influencing them.
 
 @pair assets/img/activism-kafkas-america.jpg || assets/img/activism-trumpism-cover.jpg
 
 ## Volunteering:
 
-2026: Volunteer at the Association of Israelis of Central European Origin (the Jeckes Organization).
+2026: General volunteer at the Association of Israelis of Central European Origin (the Jeckes Organization).
 
 ## Scholarships:
 
@@ -34,7 +34,7 @@ During my four years of academic studies, I was fortunate to receive several, al
 
 2021-2022 (2): Walking Together- tutored freshmen at TAU, helping them navigate academic life.
 
-2023-2024 (2): AICEO- I shared my passion for cinema by lecturing to elderly people as part of the Jeckes Organization, where i still help from time to time.
+2023-2024 (2): AICEO- I shared my passion for cinema by lecturing to elderly people as part of the Jeckes Organization, where I still help from time to time.
 
 @image assets/img/activism-ceremony.jpg =760
 

@@ -562,7 +562,8 @@
       "text": "about-1",
       "theme": "calm",
       "opener": false,
-      "titleHe": "אודות"
+      "titleHe": "אודות",
+      "hideDesc": true
     },
     {
       "slug": "activism",
@@ -579,7 +580,8 @@
       "text": "activism",
       "theme": "calm",
       "opener": false,
-      "titleHe": "אקטיביזם"
+      "titleHe": "אקטיביזם",
+      "hideDesc": true
     },
     {
       "slug": "virtual-tours",
